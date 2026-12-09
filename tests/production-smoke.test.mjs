@@ -288,3 +288,20 @@ test('home exposes canonical identity and answers and POS has an inspectable bre
   for (const bot of ['OAI-SearchBot', 'Claude-SearchBot']) assert.ok(robots.includes('User-Agent: ' + bot + '\nAllow: /'));
   for (const bot of ['Google-Extended', 'GPTBot', 'ClaudeBot']) assert.ok(robots.includes('User-Agent: ' + bot + '\nDisallow: /'));
 });
+
+
+test('selected systems cards link to permanent case study pages', async () => {
+  const home = await page('/');
+  const selectedSystems = home.match(/<section class="work-section" id="work">([\s\S]*?)<\/section>/)?.[1] ?? '';
+  assert.match(selectedSystems, /href="\/case-studies\/logistics-quote-comparison\/">Logistics comparison workflow/);
+  assert.match(selectedSystems, /href="\/case-studies\/cited-document-retrieval\/">AI knowledge systems/);
+  assert.match(selectedSystems, /href="\/case-studies\/pos-saas-reporting\/">Multi-location POS reporting/);
+});
+
+
+test('portrait prioritizes the responsive image selected by the browser', async () => {
+  const home = await page('/');
+  assert.match(home, /<source media="\(max-width: 680px\)" srcSet="\/assets\/sheraz-portrait-720\.webp"/);
+  assert.match(home, /<img[^>]*fetchPriority="high"[^>]*src="\/assets\/sheraz-portrait-960\.webp"/);
+  assert.doesNotMatch(home, /<link[^>]*rel="preload"[^>]*href="\/assets\/sheraz-portrait-960\.webp"/);
+});
