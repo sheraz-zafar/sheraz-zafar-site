@@ -60,7 +60,7 @@
 .evidence-heading{display:flex;gap:12px 38px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}
 .evidence-heading h2{font:800 clamp(32px,4vw,51px)/1 var(--sans);letter-spacing:-.065em;margin:0}
 .evidence-heading p{font-size:14px;line-height:1.55;margin:0;color:var(--mute);max-width:440px}
-.evidence-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.evidence-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .evidence-cards article{background:var(--paper);border:1px solid #bdc4c1;padding:21px;position:relative}
 .evidence-cards article:focus-within,.evidence-cards article:hover{border-color:var(--coral-text)}
 .evidence-cards .evidence-label{font:500 10px/1.4 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--coral-text);margin:0 0 13px}
@@ -70,5 +70,5 @@
 .evidence-cards a svg{flex:none;color:var(--coral-text);margin-top:3px}
 .evidence-cards p{font-size:14px;line-height:1.55;margin:0;color:var(--mute)}
 .investigation-row{grid-template-columns:170px minmax(0,1fr)}
-@media(max-width:900px){.portfolio-evidence{padding-inline:6vw}.masthead nav{gap:17px}}
+@media(max-width:900px){.portfolio-evidence{padding-inline:6vw}.evidence-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.masthead nav{gap:17px}}
 @media(max-width:680px){.hero h1{font-size:clamp(39px,9.8vw,64px)}.portfolio-evidence{padding-block:45px}.evidence-cards{grid-template-columns:1fr}.evidence-cards article{padding:18px}.investigation-row{grid-template-columns:1fr}}

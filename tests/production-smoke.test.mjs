@@ -93,6 +93,7 @@ test('all indexable pages have unique titles, self canonicals, index directives,
   const routes = [
     '/',
     '/hire/',
+    '/case-studies/pos-saas-reporting/',
     '/services/product-engineering/',
     '/services/ai-integration/',
     '/services/production-reliability/',
@@ -137,11 +138,11 @@ test('all indexable pages have unique titles, self canonicals, index directives,
       }
     }
     if (route.startsWith('/case-studies/')) {
-      const article = schemas.find(schema => schema['@type'] === 'Article');
+      const article = schemas.find(schema => ['Article', 'TechArticle'].includes(schema['@type']));
       assert.ok(article, 'case study Article entity exists');
       assert.equal(article.author['@id'], 'https://www.sherazdevsolutions.com/#person');
       assert.equal('isBasedOn' in article, false, 'does not use an invalid text-valued isBasedOn property');
-      assert.match(html, /not a client project report/i);
+      if (route === '/case-studies/order-inventory-consistency/') assert.match(html, /not a client project report/i);
     }
     if (route === '/') {
       const graph = schemas.find(schema => Array.isArray(schema['@graph']))['@graph'];
@@ -198,7 +199,7 @@ test('robots and sitemap point crawlers to the canonical host', async () => {
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
   assert.ok(urls.includes('https://www.sherazdevsolutions.com/hire/'));
   assert.ok(urls.includes('https://www.sherazdevsolutions.com/case-studies/realtime-session-recovery/'));
-  assert.equal(urls.length, 8);
+  assert.equal(urls.length, 9);
   assert.doesNotMatch(sitemap, /<lastmod>|\/resume[\/<]/, 'exclude rebuild timestamps and redirect aliases');
   assert.match(robots, /User-Agent: OAI-SearchBot[\s\S]*?Allow: \/\n/);
   assert.match(robots, /User-Agent: Claude-SearchBot[\s\S]*?Allow: \/\n/);
@@ -246,4 +247,19 @@ test('realtime lab is discoverable and links to evidence and contact', async () 
     .map(([, json]) => JSON.parse(json)).find(schema => schema['@type'] === 'TechArticle');
   assert.equal(article?.author['@id'], 'https://www.sherazdevsolutions.com/#person');
   assert.equal(article?.mainEntityOfPage, 'https://www.sherazdevsolutions.com' + route);
+});
+
+test('production POS case is crawlable from home and hire with bounded public evidence', async () => {
+  const route = '/case-studies/pos-saas-reporting/';
+  const [home, hire, study, sitemap] = await Promise.all([page('/'), page('/hire/'), page(route), page('/sitemap.xml')]);
+  assert.ok(home.includes(`href="${route}"`));
+  assert.ok(hire.includes(`href="${route}"`));
+  assert.match(hire, /Ongoing SaaS maintenance/);
+  assert.ok(study.includes(`rel="canonical" href="https://www.sherazdevsolutions.com${route}"`));
+  assert.ok(sitemap.includes(`<loc>https://www.sherazdevsolutions.com${route}</loc>`));
+  assert.match(study, /seven admin reporting screens/);
+  assert.match(study, /The backend and source data were shared team work/);
+  assert.match(study, /uses synthetic data/);
+  assert.ok(study.includes('href="https://github.com/sheraz-zafar/csv-reconcile"'));
+  assert.ok(study.includes('href="/hire/"'));
 });
