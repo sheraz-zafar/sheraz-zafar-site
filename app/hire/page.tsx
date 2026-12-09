@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { siteUrl } from '../../lib/site';
 
-const title = 'Hire Sheraz Zafar | Senior Product Engineer';
-const description = 'Remote engineering engagements for SaaS teams that need a scoped feature, a grounded AI integration, or help diagnosing production software.';
+const title = 'Hire a Remote Full-Stack SaaS Engineer | Sheraz Zafar';
+const description = 'Hire Sheraz Zafar, a remote full-stack engineer based in Pakistan, to build SaaS features or maintain an existing product. Review production work and runnable examples.';
 
 export const metadata: Metadata = {
   title,
@@ -24,14 +24,16 @@ export default function HirePage() {
         <Link href="/#contact" data-analytics-contact="form">Discuss a project →</Link>
       </nav>
       <article>
-        <h1>Hire a senior product engineer for your SaaS</h1>
-        <p className="service-lead">I’m Sheraz Zafar. I work remotely with SaaS teams to design workflows and ship the interface, APIs, and data changes behind them. I’m based in Pakistan and discuss scheduling and availability when we scope the work.</p>
+        <h1>Build or maintain your SaaS with a remote full-stack engineer</h1>
+        <p className="service-lead">I’m Sheraz Zafar, a senior full-stack engineer based in Pakistan. I work remotely with SaaS teams to build new features and maintain existing products, across the interface, APIs and database. We’ll discuss time-zone overlap and availability when we scope the work.</p>
         <h2>Choose a starting point</h2>
         <dl>
           <dt><strong>Paid technical discovery</strong></dt>
           <dd>Useful when the scope is unclear. Expect a workflow map, key risks and decisions, and a proposed first implementation with acceptance criteria.</dd>
           <dt><strong>Scoped feature delivery</strong></dt>
           <dd>Useful when you know what needs to change. Agree on a first slice, reviewable code, validation steps and handover notes before implementation.</dd>
+          <dt><strong>Ongoing SaaS maintenance</strong></dt>
+          <dd>Useful when an existing product needs a steady hand. Start with a review of the most important workflows, then agree on bug fixes, regression checks, and a maintainable backlog.</dd>
           <dt><strong>Production investigation</strong></dt>
           <dd>Useful when symptoms are recurring or hard to reproduce. Bring a sanitized timeline. Expect findings tied to evidence, plus a prioritized correction or remediation plan.</dd>
         </dl>
@@ -43,6 +45,7 @@ export default function HirePage() {
         </ul>
         <h2>Review the engineering evidence</h2>
         <ul>
+          <li><Link href="/case-studies/pos-saas-reporting/">Multi-location POS SaaS reporting</Link> describes the seven admin reporting screens I owned on the frontend, plus a separate runnable CSV example.</li>
           <li><Link href="/case-studies/realtime-session-recovery/">Realtime session recovery</Link> shows how to handle expired tokens and restore the right session in a runnable simulation.</li>
           <li><Link href="/case-studies/order-inventory-consistency/">Payment and inventory consistency</Link> explains the state transitions and links to a runnable public model and tests.</li>
           <li><a href="https://github.com/sheraz-zafar/cited-document-retrieval-reference">Cited document retrieval reference</a> demonstrates ranked passages, citations and abstention on synthetic fixtures.</li>
