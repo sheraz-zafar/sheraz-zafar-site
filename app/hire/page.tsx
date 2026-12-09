@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { siteUrl } from '../../lib/site';
 
-const title = 'Hire Sheraz Zafar | Independent Software & Systems Engineer';
+const title = 'Hire Sheraz Zafar | Senior Product Engineer';
 const description = 'Remote engineering engagements for SaaS teams that need a scoped feature, a grounded AI integration, or help diagnosing production software.';
 
 export const metadata: Metadata = {
@@ -14,13 +15,17 @@ export const metadata: Metadata = {
 export default function HirePage() {
   return (
     <main className="service-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'WebPage', url: `${siteUrl}/hire/`, name: title,
+        description, about: { '@id': `${siteUrl}/#person` }, isPartOf: { '@id': `${siteUrl}/#website` },
+      }) }} />
       <nav className="service-nav" aria-label="Hiring navigation">
         <Link href="/">Sheraz Zafar</Link>
         <Link href="/#contact" data-analytics-contact="form">Discuss a project →</Link>
       </nav>
       <article>
-        <h1>Hire an independent software and systems engineer</h1>
-        <p className="service-lead">I’m Sheraz Zafar. I work remotely with SaaS teams that need someone to own a defined engineering problem from discovery through handover. I’m based in Pakistan and discuss scheduling and availability when we scope the work.</p>
+        <h1>Hire a senior product engineer for your SaaS</h1>
+        <p className="service-lead">I’m Sheraz Zafar. I work remotely with SaaS teams to design workflows and ship the interface, APIs, and data changes behind them. I’m based in Pakistan and discuss scheduling and availability when we scope the work.</p>
         <h2>Choose a starting point</h2>
         <dl>
           <dt><strong>Paid technical discovery</strong></dt>
@@ -38,6 +43,7 @@ export default function HirePage() {
         </ul>
         <h2>Review the engineering evidence</h2>
         <ul>
+          <li><Link href="/case-studies/realtime-session-recovery/">Realtime session recovery</Link> shows how to handle expired tokens and restore the right session in a runnable simulation.</li>
           <li><Link href="/case-studies/order-inventory-consistency/">Payment and inventory consistency</Link> explains the state transitions and links to a runnable public model and tests.</li>
           <li><a href="https://github.com/sheraz-zafar/cited-document-retrieval-reference">Cited document retrieval reference</a> demonstrates ranked passages, citations and abstention on synthetic fixtures.</li>
         </ul>
