@@ -51,10 +51,15 @@ async function page(path) {
   return response.text();
 }
 
-test('homepage renders the current experience wording and www canonical', async () => {
+test('homepage presents the product engineering brand, early evidence and contact', async () => {
   const html = await page('/');
   assert.match(html, /<link rel="canonical" href="https:\/\/www\.sherazdevsolutions\.com\//);
-  assert.match(html, /EMPLOYMENT &amp; FREELANCE SHOWN SEPARATELY/);
+  assert.match(html, /<title>Sheraz Zafar \| Senior Product Engineer<[/]title>/);
+  assert.match(html, /I design workflows/);
+  assert.match(html, /id="case-studies"/);
+  assert.ok(html.indexOf('id="case-studies"') < html.indexOf('id="work"'), 'case studies precede background');
+  assert.match(html, /src="[/]assets[/]sz-monogram\.svg"/);
+  assert.match(html, /How does Sheraz approach product design\?/);
   assert.doesNotMatch(html, /52\+ COMPLETED CLIENT ENGAGEMENTS/);
   if (process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL) {
     assert.match(html, /<input[^>]*type="email"[^>]*required|<input[^>]*required[^>]*type="email"/);
@@ -109,6 +114,10 @@ test('all indexable pages have unique titles, self canonicals, index directives,
     assert.ok(schemas.length > 0, `${route} structured data exists`);
     assert.ok(schemas.every(schema => schema['@context'] === 'https://schema.org'), `${route} JSON-LD parses`);
 
+    if (route !== '/') {
+      assert.ok(schemas.every(schema => !schema['@graph']?.some(entity => entity['@type'] === 'ProfilePage')));
+    }
+
     if (route.startsWith('/services/')) {
       const service = schemas.find(schema => schema['@type'] === 'Service');
       assert.ok(service, `${route} Service entity exists`);
@@ -152,8 +161,8 @@ test('interactive case study renders with its canonical and controls', async () 
   assert.match(html, /Provider timeout|provider timeout/i);
   assert.match(html, /id="validation"/);
   assert.match(html, /automated checks cover the model/);
-  assert.match(html, /github\.com\/sheraz2812\/sheraz-zafar-site\/blob\/main\/lib\/order-inventory-model\.mjs/);
-  assert.match(html, /github\.com\/sheraz2812\/sheraz-zafar-site\/blob\/main\/tests\/order-inventory-model\.test\.mjs/);
+  assert.match(html, /github\.com\/sheraz-zafar\/sheraz-zafar-site\/blob\/main\/lib\/order-inventory-model\.mjs/);
+  assert.match(html, /github\.com\/sheraz-zafar\/sheraz-zafar-site\/blob\/main\/tests\/order-inventory-model\.test\.mjs/);
   assert.match(html, /not test a payment provider, database durability, production concurrency, or any client deployment/i);
 });
 
@@ -195,6 +204,7 @@ test('robots and sitemap point crawlers to the canonical host', async () => {
 test('favicon, profile derivatives, and original image are served with expected types', async () => {
   const checks = [
     ['/favicon.ico', 'image/x-icon'],
+    ['/assets/sz-monogram.svg', 'image/svg+xml'],
     ['/apple-icon.png', 'image/png'],
     ['/assets/sheraz-portrait.png', 'image/png'],
     ['/assets/sheraz-portrait-720.webp', 'image/webp'],
@@ -203,7 +213,7 @@ test('favicon, profile derivatives, and original image are served with expected 
   for (const [route, type] of checks) {
     const response = await fetch(new URL(route, baseUrl));
     assert.equal(response.status, 200, route);
-    assert.match(response.headers.get('content-type') ?? '', new RegExp(type.replace('/', '\\/')));
+    assert.equal(response.headers.get('content-type')?.split(';', 1)[0], type);
     assert.ok((await response.arrayBuffer()).byteLength > 0, `${route} response body`);
   }
 });
