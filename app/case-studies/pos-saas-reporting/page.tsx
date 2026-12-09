@@ -9,11 +9,20 @@ const url = siteUrl + '/case-studies/pos-saas-reporting/';
 const repo = 'https://github.com/sheraz-zafar/csv-reconcile';
 export const metadata: Metadata = {
   title: title + ' | Sheraz Zafar', description, alternates: { canonical: url },
-  openGraph: { title, description, url, type: 'article' },
+  openGraph: { title, description, url, type: 'article', siteName: 'Sheraz Zafar', images: [{ url: '/assets/sheraz-portrait.png', alt: 'Sheraz Zafar' }] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/assets/sheraz-portrait.png'] },
+};
+
+const breadcrumbs = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/' },
+    { '@type': 'ListItem', position: 2, name: title, item: url },
+  ],
 };
 
 const article = {
-  '@context': 'https://schema.org', '@type': 'TechArticle', '@id': url + '#article', url,
+  '@type': 'TechArticle', '@id': url + '#article', url,
   headline: title, description, mainEntityOfPage: url,
   author: { '@type': 'Person', '@id': personId, name: 'Sheraz Zafar', url: siteUrl + '/' },
   isPartOf: { '@id': websiteId }, citation: repo,
@@ -22,7 +31,7 @@ const article = {
 export default function PosSaasReportingCaseStudy() {
   return (
     <main className="case-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': [article, breadcrumbs] }).replace(/</g, '\\u003c') }} />
       <header className="case-masthead">
         <Link className="case-brand" href="/">/ SHERAZ ZAFAR</Link>
         <nav aria-label="Case study navigation">
@@ -65,7 +74,26 @@ export default function PosSaasReportingCaseStudy() {
         </div>
       </section>
       <section className="business-view">
-        <div className="case-section-kicker">03 / PUBLIC EXAMPLE</div>
+        <div className="case-section-kicker">03 / ARCHITECTURE</div>
+        <div className="business-content">
+          <h2>Keep reporting ownership visible.</h2>
+          <div>
+            <figure>
+              <ol>
+                <li><strong>Operator inputs:</strong> choose a report and apply filters.</li>
+                <li><strong>Frontend I owned:</strong> React reporting screens call the reporting endpoints and present the results and CSV controls.</li>
+                <li><strong>Shared team systems:</strong> backend report APIs and source records supply the result set.</li>
+                <li><strong>Operator output:</strong> review the records in the interface or use the CSV export.</li>
+              </ol>
+              <figcaption>High-level interface and ownership map, not the client's private deployment topology.</figcaption>
+            </figure>
+            <h3>Reliability and access boundaries</h3>
+            <p>A filtered screen and its export need to be checked against the same intended data scope. For a location-scoped report, permissions belong on the backend; a location selector is not an access-control boundary. The public example below tests record reconciliation, not the client's permission model or production performance.</p>
+          </div>
+        </div>
+      </section>
+      <section className="business-view">
+        <div className="case-section-kicker">04 / PUBLIC EXAMPLE</div>
         <div className="business-content">
           <h2>Inspect a reporting check.</h2>
           <div>

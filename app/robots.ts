@@ -11,7 +11,8 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: 'ChatGPT-User', allow: '/' },
       { userAgent: 'Claude-SearchBot', allow: '/' },
       { userAgent: 'Claude-User', allow: '/' },
-      { userAgent: 'Google-Extended', allow: '/' },
+      // Google-Extended covers model training and non-Search grounding. Googlebot remains allowed.
+      { userAgent: 'Google-Extended', disallow: '/' },
       { userAgent: 'GPTBot', disallow: '/' },
       { userAgent: 'ClaudeBot', disallow: '/' },
     ],
