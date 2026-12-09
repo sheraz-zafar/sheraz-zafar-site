@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { siteUrl } from '../../../lib/site';
 
-const modelSource = 'https://github.com/sheraz2812/sheraz-zafar-site/blob/712ed8dcf7cb4bbdea6ba97d5919839459810a1c';
+const modelSource = 'https://github.com/sheraz-zafar/sheraz-zafar-site/blob/84595f8bf5922f169992cd5d413163e98b52db1e';
 const paymentEvidence = [
   { href: '/case-studies/order-inventory-consistency/', label: 'Read the payment and inventory consistency analysis' },
   { href: `${modelSource}/lib/order-inventory-model.mjs`, label: 'Inspect the public state model' },
