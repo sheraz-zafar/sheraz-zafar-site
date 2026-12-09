@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${siteUrl}/` },
     { url: `${siteUrl}/hire/` },
+    { url: `${siteUrl}/case-studies/pos-saas-reporting/` },
     { url: `${siteUrl}/case-studies/order-inventory-consistency/` },
     { url: `${siteUrl}/case-studies/realtime-session-recovery/` },
     { url: `${siteUrl}/case-studies/wildlife-detection/` },
