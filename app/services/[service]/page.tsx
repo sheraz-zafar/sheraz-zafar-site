@@ -22,8 +22,12 @@ const services = {
     boundary: 'Work is scoped to one agreed product area or feature. A broader rebuild, unrelated backlog items, or ongoing maintenance are separate scope unless agreed before work starts.',
     start: 'Start with paid technical discovery for an unclear workflow, or a scoped implementation when acceptance criteria are ready. Bring the user journey, current stack and release constraints.',
     expertise: 'For React and Next.js interfaces backed by TypeScript, Node.js or NestJS APIs and PostgreSQL, I can trace the workflow across the UI, API contracts and persisted state. Fit includes checkout, permissions and operational workflows where a change touches several layers.',
-    evidenceNote: 'The public example uses explicit state transitions to coordinate payment and inventory. Tests cover duplicate callbacks, payment timeouts, declined payments and out-of-order events. The executable model is illustrative and provides no validation of a production integration.',
-    evidence: paymentEvidence,
+    evidenceNote: 'The POS case documents my frontend delivery for seven reporting screens while keeping shared backend responsibilities explicit. The logistics case documents quote extraction and comparison with a fictional worked example. The payment and inventory model is a separate illustration, not production validation.',
+    evidence: [
+      { href: '/case-studies/pos-saas-reporting/', label: 'Review the production POS reporting case study' },
+      { href: '/case-studies/logistics-quote-comparison/', label: 'Review the logistics comparison case study' },
+      ...paymentEvidence,
+    ],
   },
   'ai-integration': {
     title: 'AI integration and retrieval systems',
@@ -39,7 +43,7 @@ const services = {
     evidenceNote: 'The independent document retrieval reference ranks synthetic policy passages using sparse TF-IDF, returns verbatim answers with source citations, and abstains when evidence signals are weak. Its runnable tests and fixture evaluation show how these decisions can be checked. The Wildlife case study documents a separate computer-vision workflow.',
     evidence: [
       { href: 'https://github.com/sheraz-zafar/cited-document-retrieval-reference', label: 'Run the cited document retrieval reference on GitHub' },
-      { href: '/#architecture', label: 'See the document ingestion and retrieval architecture' },
+      { href: '/case-studies/cited-document-retrieval/', label: 'Read the cited document retrieval case study' },
       { href: '/case-studies/wildlife-detection/', label: 'Read the computer-vision event processing case study' },
     ],
   },
@@ -54,8 +58,12 @@ const services = {
     boundary: 'Investigation is limited to the system areas and access agreed at the start. 24/7 incident response, uptime guarantees, and work outside the scoped issue require a separate agreement.',
     start: 'Start with a bounded production investigation or a scoped remediation. Bring a sanitized incident timeline, observed versus expected behavior and any relevant logs or traces.',
     expertise: 'I help engineering leads diagnose incidents such as duplicate webhook effects, stalled jobs, stale real-time state and mismatches between an API and its datastore. Relevant tools include Node.js, PostgreSQL, Redis, queues and event streams. I trace the state transitions and define an observable validation and rollback plan.',
-    evidenceNote: 'The public reference keeps inventory reserved after a payment timeout while reconciliation resolves the unknown outcome. Its state model checks that duplicate callbacks and out-of-order events do not introduce invalid transitions. Provider behavior, database concurrency and production recovery are outside these tests.',
-    evidence: paymentEvidence,
+    evidenceNote: 'The public reference keeps inventory reserved after a payment timeout while reconciliation resolves the unknown outcome. Its state model checks that duplicate callbacks and out-of-order events do not introduce invalid transitions. Provider behavior, database concurrency and production recovery are outside these tests. The separate realtime example reproduces a session recovery problem with synthetic traffic and does not claim a customer deployment.',
+    evidence: [
+      { href: '/case-studies/realtime-session-recovery/', label: 'Review the realtime session recovery example' },
+      { href: 'https://github.com/sheraz-zafar/saas-reliability-reference', label: 'Run the synthetic SaaS Reliability Reference' },
+      ...paymentEvidence,
+    ],
   },
 } as const;
 
@@ -91,7 +99,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
     areaServed: 'Worldwide',
   };
   return <main className="service-page">
-    <nav className="service-nav"><Link href="/">Sheraz Zafar</Link><Link href="/#contact" data-analytics-contact="form">Discuss a project →</Link></nav>
+    <nav className="service-nav"><Link href="/">Sheraz Zafar</Link><Link href="/hire/#project-inquiry" data-analytics-contact="form">Discuss a project →</Link></nav>
     <article>
       <span className="section-index">ENGINEERING SERVICES / {service.replaceAll('-', ' ').toUpperCase()}</span>
       <h1>{item.title}</h1>
@@ -104,7 +112,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
       <h2>Engineering evidence</h2><p>{item.evidenceNote}</p>
       <ul>{item.evidence.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
       <h2>How to start</h2><p>{item.start}</p>
-      <Link className="cta-primary" href="/#contact" data-analytics-contact="form">Tell me about your project →</Link>
+      <Link className="cta-primary" href="/hire/#project-inquiry" data-analytics-contact="form">Tell me about your project →</Link>
     </article>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
   </main>;

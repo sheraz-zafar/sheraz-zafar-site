@@ -324,3 +324,20 @@ test('Hire routes founders to bounded project proof, then a working contact entr
     assert.doesNotMatch(html, /<textarea[^>]*required/);
   }
 });
+
+test('service pages connect buyer questions to specific evidence and the founder inquiry', async () => {
+  const evidenceByService = {
+    'product-engineering': ['/case-studies/pos-saas-reporting/', '/case-studies/logistics-quote-comparison/'],
+    'ai-integration': ['/case-studies/cited-document-retrieval/'],
+    'production-reliability': ['/case-studies/realtime-session-recovery/', 'https://github.com/sheraz-zafar/saas-reliability-reference'],
+  };
+  for (const [service, evidence] of Object.entries(evidenceByService)) {
+    const html = await page('/services/' + service + '/');
+    assert.equal((html.match(/href="\/hire\/#project-inquiry"/g) || []).length, 2);
+    for (const href of evidence) {
+      assert.ok(html.includes('href="' + href + '"'), service + ' evidence ' + href);
+      if (href.startsWith('/')) await page(href);
+    }
+  }
+  assert.match(await page('/hire/'), /id="project-inquiry"/);
+});
