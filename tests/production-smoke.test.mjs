@@ -60,6 +60,8 @@ test('homepage presents the product engineering brand, early evidence and contac
   assert.ok(html.indexOf('id="case-studies"') < html.indexOf('id="work"'), 'case studies precede background');
   assert.match(html, /src="[/]assets[/]sz-monogram\.svg"/);
   assert.match(html, /How does Sheraz approach product design\?/);
+  assert.match(html, /id="profile-heading">About Sheraz Zafar/);
+  assert.match(html, /Does Sheraz Zafar work with remote teams\?/);
   assert.doesNotMatch(html, /52\+ COMPLETED CLIENT ENGAGEMENTS/);
   if (process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL) {
     assert.match(html, /<input[^>]*type="email"[^>]*required|<input[^>]*required[^>]*type="email"/);
@@ -197,6 +199,11 @@ test('robots and sitemap point crawlers to the canonical host', async () => {
   assert.ok(urls.includes('https://www.sherazdevsolutions.com/hire/'));
   assert.ok(urls.includes('https://www.sherazdevsolutions.com/case-studies/realtime-session-recovery/'));
   assert.equal(urls.length, 8);
+  assert.doesNotMatch(sitemap, /<lastmod>|\/resume[\/<]/, 'exclude rebuild timestamps and redirect aliases');
+  assert.match(robots, /User-Agent: OAI-SearchBot[\s\S]*?Allow: \/\n/);
+  assert.match(robots, /User-Agent: Claude-SearchBot[\s\S]*?Allow: \/\n/);
+  assert.match(robots, /User-Agent: GPTBot\nDisallow: \//);
+  assert.match(robots, /User-Agent: ClaudeBot\nDisallow: \//);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.every(url => url.startsWith('https://www.sherazdevsolutions.com/')));
 });
@@ -233,4 +240,10 @@ test('realtime lab is discoverable and links to evidence and contact', async () 
   assert.ok(study.includes('href="https://github.com/sheraz-zafar/realtime-session-recovery-lab"'));
   assert.ok(study.includes('href="/#contact"'));
   assert.match(study, /Runnable simulation/);
+  assert.ok(study.includes('href="/#profile"'));
+  assert.match(study, /Why can a connected WebSocket still be signed out\?/);
+  const article = [...study.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+    .map(([, json]) => JSON.parse(json)).find(schema => schema['@type'] === 'TechArticle');
+  assert.equal(article?.author['@id'], 'https://www.sherazdevsolutions.com/#person');
+  assert.equal(article?.mainEntityOfPage, 'https://www.sherazdevsolutions.com' + route);
 });
