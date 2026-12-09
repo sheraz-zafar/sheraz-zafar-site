@@ -66,7 +66,7 @@ export function Analytics() {
   </>;
 }
 
-export function trackSuccessfulLead(submissionId: string) {
-  const event: AnalyticsEvent = { name: 'lead_submission_success', method: 'contact_form', submissionId };
+export function trackSuccessfulLead(submissionId: string, source: 'home' | 'hire') {
+  const event: AnalyticsEvent = { name: 'lead_submission_success', method: 'contact_form', submissionId, source };
   trackAnalyticsEvent(event, window);
 }
