@@ -1,34 +1,44 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { siteUrl } from '../../../lib/site';
-import { personId, websiteId } from '../../../lib/profile';
+import { Architecture, CaseSection, EvidenceCase, RelatedCases, evidenceCaseMetadata } from '../_shared/evidence-case';
 
-const title = 'Realtime Session Recovery Lab';
-const description = 'Sheraz Zafar’s open TypeScript lab shows how to recover a WebSocket session after token expiry without duplicate reconnects or stale responses.';
-const url = siteUrl + '/case-studies/realtime-session-recovery/';
 const repo = 'https://github.com/sheraz-zafar/realtime-session-recovery-lab';
-export const metadata: Metadata = { title: 'WebSocket Session Recovery Lab | Sheraz Zafar', description, alternates: { canonical: url }, openGraph: { title, description, url, type: 'article' } };
-
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'TechArticle',
-  '@id': url + '#article',
-  url,
-  headline: title,
-  description,
-  mainEntityOfPage: url,
-  author: { '@type': 'Person', '@id': personId, name: 'Sheraz Zafar', url: siteUrl + '/' },
-  isPartOf: { '@id': websiteId },
+const poc = 'https://github.com/sheraz-zafar/retell-ai-POC';
+const regression = repo + '/commit/0c2162add7eb5fbf45594905cc9f323cd5967c3f';
+const meta = {
+  slug: 'realtime-session-recovery',
+  title: 'Realtime Session Recovery for WebSocket and Voice Apps',
+  description: 'Sheraz Zafar’s runnable TypeScript lab tests token expiry, duplicate reconnects and stale session acknowledgments, with a separate public voice dashboard proof of concept.',
   citation: repo,
 };
+export const metadata = evidenceCaseMetadata(meta);
 
 export default function RealtimeSessionRecoveryCaseStudy() {
-  return <main className="case-page">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
-    <header className="case-masthead"><Link className="case-brand" href="/">/ SHERAZ ZAFAR</Link><nav aria-label="Case study navigation"><Link href="/#case-studies">Case studies</Link><Link href="/services/production-reliability/">Reliability services</Link><Link className="case-nav-cta" href="/#contact">Discuss a project ↗</Link></nav></header>
-    <section className="case-hero"><div className="case-hero-copy"><Link className="case-back" href="/#case-studies">← Back to case studies</Link><p className="case-eyebrow">OPEN-SOURCE ENGINEERING CASE STUDY</p><h1>{title}</h1><p className="case-eyebrow">By <Link href="/#profile">Sheraz Zafar</Link></p><p className="case-lead">The socket says connected, but the user’s session has expired. This lab makes the mismatch visible and shows how the app can recover without opening duplicate connections or accepting stale responses.</p><div className="case-tags"><span>TypeScript</span><span>Realtime systems</span><span>Session reliability</span></div></div><aside className="evidence-banner" aria-label="Evidence status"><span className="evidence-mark">EVIDENCE BOUNDARY</span><h2>Runnable simulation, not a production authentication library.</h2><p>No real tokens, network services, or customer data. This illustrates behavior, not measured production improvements.</p></aside></section>
-    <section className="business-view"><div className="case-section-kicker">01 / WHY IT MATTERS</div><div className="business-content"><h2>Why can a connected WebSocket still be signed out?</h2><div><p>The connection can open before the backend validates the application session. If the token expired while the browser was disconnected, the app should refresh it and wait until the new session is accepted before showing the user as connected.</p><p>On live dashboards and in collaboration tools, a false connected state can leave people looking at stale data without realizing it. The lab compares an optimistic transport indicator with one that waits for the current application session to be accepted.</p></div></div></section>
-    <section className="decisions-section"><div className="case-section-kicker">02 / DESIGN</div><div className="decisions-heading"><h2>Make recovery<br/><em>an explicit state.</em></h2><p>A pure reducer tracks offline, refresh, reconnect, connected, and blocked states.</p></div><div className="decision-list"><article className="decision-card"><span className="decision-index">01 / OWNERSHIP</span><h3>Reject completions from an outdated attempt.</h3><p>Each attempt gets a generation. A late acceptance cannot mark a newer session connected.</p></article><article className="decision-card"><span className="decision-index">02 / RECOVERY</span><h3>Coalesce retries and surface refresh failures.</h3><p>An in-flight reconnect absorbs duplicate requests. A failed or timed-out refresh exposes a retryable state rather than leaving the interface falsely connected.</p></article></div></section>
-    <section className="business-view"><div className="case-section-kicker">03 / REPRODUCE IT</div><div className="business-content"><h2>Run the lab.<br/><em>Break the session.</em></h2><div><p>With Node.js 24+, run <code>npm start</code> and <code>npm test</code>. Try going offline, expiring the session, then coming online. Next, inject a reconnect race or refresh timeout.</p><p><a href={repo}>View the MIT-licensed lab and run instructions ↗</a></p><p>In production, this pattern still requires transport cancellation, bounded backoff, observability, and server-side authorization.</p><p><Link href="/#contact">Discuss a paid realtime reliability diagnostic ↗</Link></p></div></div></section>
-  </main>;
+  return <EvidenceCase meta={meta} label="OPEN-SOURCE RELIABILITY LAB · SEPARATE VOICE POC"
+    lead="The socket says connected, but the application session is no longer valid. I built a TypeScript lab that makes the difference visible and exercises recovery after token expiry, delayed results and repeated retries."
+    boundaryTitle="Runnable simulation and separate voice proof of concept."
+    boundary="The recovery lab uses no real tokens, network services, audio or customer data. The voice dashboard is separate. Neither artifact demonstrates a production voice deployment or measured customer outcomes."
+    tags={['TypeScript', 'WebSocket sessions', 'Next.js voice PoC', 'Recovery tests']}>
+    <CaseSection n="01" label="WHY IT MATTERS" title="Why can a connected WebSocket still be signed out?">
+      <p>A connection can open before the backend validates the current session. If the token expired while the browser was offline, showing a connected badge immediately can leave a dashboard or voice control surface appearing ready while its events are no longer valid.</p>
+      <p>I built the simulation, side-by-side status indicators, state reducer and tests. The optimistic transport-only indicator is intentionally incorrect. The other shows how a client waits for acceptance of the current session.</p>
+    </CaseSection>
+    <CaseSection n="02" label="ARCHITECTURE" title="Track which reconnect attempt owns the result.">
+      <Architecture title="Simulated client recovery and acceptance" steps={[
+        { title: 'Browser status and controls', detail: 'Inject offline, expired-session and reconnect events.' },
+        { title: 'TypeScript state reducer', detail: 'Choose refresh, reconnect, blocked or connected from explicit state.' },
+        { title: 'Simulated completion', detail: 'Attach a generation identifier to refresh and acceptance events.' },
+        { title: 'Current-session acceptance', detail: 'Reject late acceptance from an earlier attempt and show the current accepted state.' },
+      ]}/>
+      <p>The state lives in memory. There is no database or infrastructure dependency in the lab. Repeated reconnect requests share the in-flight attempt. A failed or timed-out refresh surfaces a retryable state instead of treating transport readiness as authorization.</p>
+      <p>Server-side authorization, transport cancellation, bounded backoff, and structured logs are production requirements, not features proven by a browser simulation. In voice products, failed recovery must not be represented as a live audio session.</p>
+    </CaseSection>
+    <CaseSection n="03" label="SEPARATE VOICE POC" title="Give voice operators a place to inspect calls.">
+      <p>My separate <a href={poc}>Retell API dashboard proof of concept ↗</a> uses Next.js and TypeScript for call history, agent status, and usage views. It includes a server-side integration and mock data for local development. It does not incorporate the recovery lab, demonstrate tenant isolation, or substantiate production voice traffic.</p>
+      <p>A real call-operations dashboard should restrict access to recordings and customer metadata, enforce retention, and establish account boundaries before serving call records. These are design requirements, not claims about the PoC.</p>
+    </CaseSection>
+    <CaseSection n="04" label="REPRODUCE" title="Break a session and inspect the recovery.">
+      <p>With Node.js 24+, run <code>npm start</code> and <code>npm test</code>. Start a session, go offline, expire it, then go online. Inject a reconnect race and observe which status waits for the current acceptance. The <a href={regression}>stale-acknowledgment regression ↗</a> documents that concrete failure mode.</p>
+      <p><a href={repo}>Inspect the MIT-licensed lab, demo controls and tests ↗</a></p>
+      <RelatedCases current={meta.slug} service="/services/production-reliability/" serviceName="Production reliability engineering" />
+    </CaseSection>
+  </EvidenceCase>;
 }
