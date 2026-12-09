@@ -56,8 +56,14 @@ test('homepage renders the current experience wording and www canonical', async 
   assert.match(html, /<link rel="canonical" href="https:\/\/www\.sherazdevsolutions\.com\//);
   assert.match(html, /EMPLOYMENT &amp; FREELANCE SHOWN SEPARATELY/);
   assert.doesNotMatch(html, /52\+ COMPLETED CLIENT ENGAGEMENTS/);
-  assert.match(html, /<input[^>]*type="email"[^>]*required|<input[^>]*required[^>]*type="email"/);
-  assert.match(html, /<textarea[^>]*required/);
+  if (process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL) {
+    assert.match(html, /<input[^>]*type="email"[^>]*required|<input[^>]*required[^>]*type="email"/);
+    assert.match(html, /<textarea[^>]*required/);
+  } else {
+    assert.match(html, /Open email to Sheraz/);
+    assert.match(html, /href="mailto:sherazzafar148@gmail.com\?subject=Project%20inquiry"/);
+    assert.doesNotMatch(html, /Send inquiry/);
+  }
   assert.match(html, /id="services"/);
   assert.match(html, /Engagements start with a defined problem/);
   assert.match(html, /Start with a paid technical discovery/);
@@ -180,7 +186,8 @@ test('robots and sitemap point crawlers to the canonical host', async () => {
   assert.match(sitemap, /https:\/\/www\.sherazdevsolutions\.com\/case-studies\/wildlife-detection\//);
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
   assert.ok(urls.includes('https://www.sherazdevsolutions.com/hire/'));
-  assert.equal(urls.length, 7);
+  assert.ok(urls.includes('https://www.sherazdevsolutions.com/case-studies/realtime-session-recovery/'));
+  assert.equal(urls.length, 8);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.every(url => url.startsWith('https://www.sherazdevsolutions.com/')));
 });
@@ -206,4 +213,14 @@ test('contact endpoint rejects GET and unmatched routes remain 404', async () =>
   assert.equal(contact.status, 405);
   const missing = await fetch(new URL('/not-a-real-route/', baseUrl));
   assert.equal(missing.status, 404);
+});
+
+test('realtime lab is discoverable and links to evidence and contact', async () => {
+  const route = '/case-studies/realtime-session-recovery/';
+  const [home, study] = await Promise.all([page('/'), page(route)]);
+  assert.ok(home.includes(`href="${route}"`));
+  assert.ok(study.includes(`href="https://www.sherazdevsolutions.com${route}"`));
+  assert.ok(study.includes('href="https://github.com/sheraz-zafar/realtime-session-recovery-lab"'));
+  assert.ok(study.includes('href="/#contact"'));
+  assert.match(study, /Runnable simulation/);
 });
