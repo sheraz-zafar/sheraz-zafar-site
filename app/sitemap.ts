@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/` },
     { url: `${siteUrl}/hire/` },
     { url: `${siteUrl}/case-studies/pos-saas-reporting/` },
+    { url: `${siteUrl}/case-studies/logistics-quote-comparison/` },
+    { url: `${siteUrl}/case-studies/cited-document-retrieval/` },
     { url: `${siteUrl}/case-studies/order-inventory-consistency/` },
     { url: `${siteUrl}/case-studies/realtime-session-recovery/` },
     { url: `${siteUrl}/case-studies/wildlife-detection/` },
