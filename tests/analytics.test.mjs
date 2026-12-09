@@ -141,3 +141,16 @@ test('event payloads never include personal form values', () => {
   assert.equal(JSON.stringify(calls).includes('private@example.com'), false);
   assert.equal(JSON.stringify(calls).includes('Confidential project details'), false);
 });
+
+test('hire form conversion uses a bounded source and cannot duplicate or leak submission identifiers', () => {
+  const { target, calls } = makeWindow('accepted');
+  target.gtag = (...args) => calls.push(args);
+  const event = { name: 'lead_submission_success', method: 'contact_form', submissionId: 'private@example.com', source: 'hire' };
+  assert.equal(trackAnalyticsEvent(event, target), true);
+  assert.equal(trackAnalyticsEvent({ ...event, source: 'home' }, target), false);
+  assert.equal(trackAnalyticsEvent({ ...event, submissionId: 'new-id', source: 'private@example.com' }, target), true);
+  assert.deepEqual(calls, [
+    ['event', 'generate_lead', { lead_method: 'contact_form', lead_source: 'hire' }],
+    ['event', 'generate_lead', { lead_method: 'contact_form' }],
+  ]);
+});
