@@ -1,6 +1,6 @@
 # Sheraz Zafar
 
-> Sheraz Zafar is a senior product and systems engineer based in Pakistan, available for selected remote engagements worldwide.
+> Sheraz Zafar is a senior product engineer based in Pakistan, available for selected remote engagements worldwide.
 
 ## Professional focus
 
@@ -8,7 +8,7 @@ Product and SaaS engineering, AI integration and retrieval systems, production r
 
 ## Experience
 
-Five years of software product engineering across SaaS, AI-enabled workflows, integrations, realtime features, and production systems. Technologies used across projects include React, Next.js, TypeScript, Node.js, NestJS, Laravel/PHP, Python/Django, PostgreSQL, MongoDB, Redis, Docker, and cloud platforms.
+5+ years of software engineering across SaaS, AI-enabled workflows, integrations, realtime features, and production systems. Technologies used across projects include React, Next.js, TypeScript, Node.js, NestJS, Laravel/PHP, Python/Django, PostgreSQL, MongoDB, Redis, Docker, and cloud platforms.
 
 ## Services
 
@@ -18,7 +18,7 @@ Five years of software product engineering across SaaS, AI-enabled workflows, in
 
 ## Contact
 
-- [Portfolio and contact form](https://www.sherazdevsolutions.com/)
+- [Portfolio and contact options](https://www.sherazdevsolutions.com/)
 - Email: sherazzafar148@gmail.com
 - [LinkedIn](https://www.linkedin.com/in/sheraz-zafar-3a166321b/)
 - [GitHub](https://github.com/sheraz-zafar)
@@ -30,3 +30,9 @@ Project names and descriptions are generalized where client work is confidential
 ## Illustrative engineering analysis
 
 - [Payment and inventory consistency](https://www.sherazdevsolutions.com/case-studies/order-inventory-consistency/): A generalized, illustrative analysis of order state, payment outcomes, inventory reservations, failure modes, and trade-offs. It is not a client project report, shipped implementation, or production architecture.
+
+## Public engineering evidence
+
+- [Realtime Session Recovery Lab case study](https://www.sherazdevsolutions.com/case-studies/realtime-session-recovery/): Runnable simulation of token refresh and WebSocket reconnection.
+- [Realtime Session Recovery Lab source](https://github.com/sheraz-zafar/realtime-session-recovery-lab): Public code and tests for the simulation.
+- [Wildlife detection investigation](https://www.sherazdevsolutions.com/case-studies/wildlife-detection/): A documented camera-to-event pipeline investigation, not a production deployment claim.
