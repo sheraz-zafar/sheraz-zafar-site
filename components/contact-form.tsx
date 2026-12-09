@@ -8,7 +8,7 @@ import styles from './contact-form.module.css';
 
 type SubmissionState = { kind: 'success' | 'error'; message: string } | null;
 
-export function ContactForm() {
+export function ContactForm({ source = 'home' }: { source?: 'home' | 'hire' } = {}) {
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<SubmissionState>(null);
   const idempotencyKey = useRef<string | null>(null);
@@ -35,7 +35,7 @@ export function ContactForm() {
         company_website: data.get('company_website'),
       }, idempotencyKey.current);
 
-      if (!data.get('company_website')) trackSuccessfulLead(idempotencyKey.current);
+      if (!data.get('company_website')) trackSuccessfulLead(idempotencyKey.current, source);
 
       form.reset();
       idempotencyKey.current = null;

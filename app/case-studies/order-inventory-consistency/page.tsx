@@ -1,3 +1,4 @@
+import './interactive.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ArchitectureExplorer from '../../../components/architecture/architecture-explorer';

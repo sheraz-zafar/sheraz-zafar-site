@@ -305,3 +305,22 @@ test('portrait prioritizes the responsive image selected by the browser', async 
   assert.match(home, /<img[^>]*fetchPriority="high"[^>]*src="\/assets\/sheraz-portrait-960\.webp"/);
   assert.doesNotMatch(home, /<link[^>]*rel="preload"[^>]*href="\/assets\/sheraz-portrait-960\.webp"/);
 });
+
+test('Hire routes founders to bounded project proof, then a working contact entry point', async () => {
+  const html = await page('/hire/');
+  assert.match(html, /Build the next SaaS feature\. Keep the rest working\./);
+  assert.match(html, /remotely from Pakistan/);
+  assert.match(html, /href="#project-inquiry"/);
+  assert.match(html, /id="project-inquiry"/);
+  for (const slug of ['pos-saas-reporting', 'logistics-quote-comparison', 'cited-document-retrieval']) {
+    assert.ok(html.includes('href="/case-studies/' + slug + '/"'));
+  }
+  assert.match(html, /https:\/\/github\.com\/sheraz-zafar\/saas-reliability-reference/);
+  assert.match(html, /not a commercial deployment/);
+  assert.match(html, /href="mailto:sherazzafar148@gmail.com\?subject=Project%20inquiry"/);
+  if (process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL) {
+    assert.match(html, /<textarea[^>]*required/);
+  } else {
+    assert.doesNotMatch(html, /<textarea[^>]*required/);
+  }
+});
