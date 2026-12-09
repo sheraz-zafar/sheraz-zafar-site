@@ -49,3 +49,26 @@
 .wildlife-diagram{margin-top:32px;border:1px solid #c2cbc7;background:#e7e8e3;padding:28px;display:grid;grid-template-columns:1fr auto 1.1fr auto 1.1fr;align-items:center;gap:14px}.wildlife-node,.wildlife-branches>div{background:#f7f7f2;border:1px solid #aeb9b5;padding:18px}.wildlife-node{border-color:var(--case-coral)}.wildlife-node b,.wildlife-branches b{display:block;font:600 16px var(--serif);color:var(--case-ink)}.wildlife-node small,.wildlife-branches small{display:block;color:#5b666a;font-size:9px;line-height:1.5;margin-top:7px}.wildlife-arrow{font-size:22px;color:var(--case-coral);text-align:center}.wildlife-branches{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;border-top:1px solid #aeb9b5;padding-top:22px;margin-top:18px;position:relative}.wildlife-branches:before{content:'';position:absolute;left:50%;top:-23px;height:22px;border-left:2px solid var(--case-coral)}
 .wildlife-case figure{margin:32px 0 0;border:1px solid #c2cbc7;background:#e7e8e3;padding:18px}.wildlife-case figure img{display:block;width:100%;height:auto}.wildlife-case figcaption{font:8px var(--mono);letter-spacing:.06em;color:#68757a;margin-top:10px;text-transform:uppercase}
 @media(max-width:680px){.wildlife-diagram{grid-template-columns:1fr;gap:10px;padding:17px}.wildlife-arrow{transform:rotate(90deg)}.wildlife-branches{grid-template-columns:1fr;margin-top:15px}.wildlife-branches:before{left:50%;top:-16px;height:15px}}
+
+/* A compact identity lockup and navigable proof above general background. */
+.brand{font:700 15px/1.2 var(--sans);letter-spacing:-.025em;white-space:nowrap}
+.brand img{display:block;flex:0 0 36px;border:1px solid #53616a;border-radius:8px}
+.hero-overline{text-transform:uppercase}
+.hero h1{font-size:clamp(40px,5.65vw,80px)}
+.hero-ctas{flex-wrap:wrap;gap:14px 22px}
+.portfolio-evidence{padding:60px max(calc((100vw - 1160px)/2),8vw) 69px;background:#e7e8e3;color:var(--ink)}
+.evidence-heading{display:flex;gap:12px 38px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}
+.evidence-heading h2{font:800 clamp(32px,4vw,51px)/1 var(--sans);letter-spacing:-.065em;margin:0}
+.evidence-heading p{font-size:14px;line-height:1.55;margin:0;color:var(--mute);max-width:440px}
+.evidence-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.evidence-cards article{background:var(--paper);border:1px solid #bdc4c1;padding:21px;position:relative}
+.evidence-cards article:focus-within,.evidence-cards article:hover{border-color:var(--coral-text)}
+.evidence-cards .evidence-label{font:500 10px/1.4 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--coral-text);margin:0 0 13px}
+.evidence-cards h3{font:700 20px/1.3 var(--sans);letter-spacing:-.035em;margin:0 0 10px}
+.evidence-cards h3 a{display:flex;align-items:start;gap:10px;justify-content:space-between}
+.evidence-cards a:after{content:'';position:absolute;inset:0}
+.evidence-cards a svg{flex:none;color:var(--coral-text);margin-top:3px}
+.evidence-cards p{font-size:14px;line-height:1.55;margin:0;color:var(--mute)}
+.investigation-row{grid-template-columns:170px minmax(0,1fr)}
+@media(max-width:900px){.portfolio-evidence{padding-inline:6vw}.masthead nav{gap:17px}}
+@media(max-width:680px){.hero h1{font-size:clamp(39px,9.8vw,64px)}.portfolio-evidence{padding-block:45px}.evidence-cards{grid-template-columns:1fr}.evidence-cards article{padding:18px}.investigation-row{grid-template-columns:1fr}}
