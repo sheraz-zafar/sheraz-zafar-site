@@ -16,10 +16,6 @@ const caseStudies = [
   { label: 'Interactive engineering analysis', title: 'Keep stock and orders consistent', summary: 'Explore what happens when a payment callback is delayed or repeated while the last item is reserved.', href: '/case-studies/order-inventory-consistency/' },
 ];
 
-function Brand() {
-  return <a className="brand" href="#top"><img src="/assets/sz-monogram.svg" width="36" height="36" alt=""/><span>Sheraz Zafar</span></a>;
-}
-
 const projects = [
   { n: '01', name: 'Wildlife detection pipeline', kind: 'Computer vision · Edge workflows', state: 'Implemented prototype · no deployment claim', summary: 'Camera-to-event workflows connecting detection, video capture, event review, notifications, and stored evidence.', role: 'Designed pipeline behavior and investigated detection thresholds, false positives, camera control, and deployment constraints.', stack: 'Python / YOLO / FFmpeg / Docker / Camera workflows', href: '/case-studies/wildlife-detection/' },
   { n: '02', name: 'Partner operations portal', kind: 'Enterprise workflow · Delivery coordination', state: 'Product delivery · generalized', summary: 'Partner onboarding, role-based access, knowledge resources, support workflows, and administrative surfaces.', role: 'Coordinated implementation decisions and delivery quality while contributing to the product workflow.', stack: 'Next.js / APIs / RBAC / Admin workflows' },
@@ -63,7 +59,6 @@ const engagements = [
 export default function Home() {
   return <main id="top">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileStructuredData) }} />
-    <header className="masthead"><Brand/><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#case-studies">Case studies</a><a href="#investigations">Investigations</a><a href="#expertise">Expertise</a><a href="#journey">Journey</a><a href="#services">Engagements</a><a href="#contact" data-analytics-contact="form">Contact</a></nav><a className="masthead-cta" href="#contact" data-analytics-contact="form">Discuss a project <ArrowUpRight size={15}/></a></header>
 
     <section className="hero"><div className="hero-copy"><p className="hero-overline">{homepageRole} <span aria-hidden="true">·</span> Pakistan / Worldwide</p><h1>I design workflows.<br/>I build the systems<br/><em>behind them.</em></h1><p className="hero-summary">I’m Sheraz Zafar, a senior full-stack and systems engineer based in Pakistan. I build product features, applied AI, and backend systems for remote teams, from the first workflow sketch through production support.</p><div className="hero-ctas"><a className="cta-primary" href="#contact" data-analytics-contact="form">Discuss a project <ArrowRight size={16}/></a><a className="cta-secondary" href="#case-studies">Explore case studies <ArrowDownRight size={16}/></a></div><div className="hero-proof"><span>5+ YEARS IN SOFTWARE</span><span>PRODUCT ENGINEERING · APPLIED AI · PRODUCTION SYSTEMS</span><span>DESIGN TO PRODUCTION</span></div></div><div className="hero-visual hero-portrait"><picture className="portrait-picture"><source media="(max-width: 680px)" srcSet="/assets/sheraz-portrait-720.webp" type="image/webp"/><Image src="/assets/sheraz-portrait-960.webp" alt="Sheraz Zafar, product and systems engineer" fill fetchPriority="high" loading="eager" sizes="(max-width: 680px) 85vw, 42vw" className="portrait-image"/></picture><div className="portrait-caption">SHERAZ ZAFAR<br/>{homepageRole.toUpperCase()}</div><span className="portrait-index">PAKISTAN / WORLDWIDE</span></div></section>
 
@@ -102,6 +97,5 @@ export default function Home() {
 
     <section className="contact-section" id="contact"><div className="contact-top"><div><span className="section-index">10 / CONTACT</span><h2>Tell me what’s<br/><em>hard right now.</em></h2></div><p>If a product workflow, system boundary, or production issue needs a senior engineering perspective, send a short note. I’ll reply by email to discuss fit and next steps.</p></div><div className="contact-layout">{process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL ? <ContactForm/> : <div><h3>Email Sheraz about your project</h3><p>The web form is temporarily unavailable. Send a short note with your stack, the problem, and your timing.</p><a href="mailto:sherazzafar148@gmail.com?subject=Project%20inquiry" data-analytics-contact="email">Open email to Sheraz ↗</a></div>}<aside className="contact-aside"><span>DIRECT CONTACT</span><a href="mailto:sherazzafar148@gmail.com" data-analytics-contact="email">sherazzafar148@gmail.com</a><a href="tel:+923080298369" data-analytics-contact="phone">+92 308 0298369</a><div className="contact-availability"><i/> Open to selected remote engagements</div><p>Pakistan · Working with teams worldwide</p></aside></div></section>
 
-    <footer className="footer"><Brand/><span>PRODUCT ENGINEERING / AI SYSTEMS / RELIABILITY</span><span>© 2026 SHERAZ ZAFAR</span><a href="#top">BACK TO TOP ↑</a></footer>
   </main>;
 }
