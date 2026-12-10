@@ -341,3 +341,31 @@ test('service pages connect buyer questions to specific evidence and the founder
   }
   assert.match(await page('/hire/'), /id="project-inquiry"/);
 });
+
+test('homepage leads with varied engineering evidence, with POS retained as supporting proof', async () => {
+  const html = await page('/');
+  const hero = html.match(/<section class="hero">([\s\S]*?)<\/section>/)?.[1] ?? '';
+  assert.match(hero, /Senior Full-Stack &amp; Systems Engineer/);
+  assert.match(hero, /PRODUCT ENGINEERING · APPLIED AI · PRODUCTION SYSTEMS/);
+  assert.doesNotMatch(hero, /\bPOS\b|payment|inventory/i);
+
+  const evidence = html.match(/<section class="portfolio-evidence" id="case-studies"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+  const paths = [...evidence.matchAll(/<h3><a href="([^"]+)"/g)].map(([, path]) => path);
+  assert.deepEqual(paths, [
+    '/case-studies/wildlife-detection/',
+    '/case-studies/logistics-quote-comparison/',
+    '/case-studies/realtime-session-recovery/',
+    '/case-studies/cited-document-retrieval/',
+    'https://github.com/sheraz-zafar/saas-reliability-reference',
+    '/case-studies/pos-saas-reporting/',
+    '/case-studies/order-inventory-consistency/',
+  ]);
+  assert.match(evidence, /Implemented prototype[\s\S]*?Production deployment is not claimed/);
+  assert.match(evidence, /Anonymized client delivery/);
+  assert.match(evidence, /Open-source lab/);
+  assert.match(evidence, /Synthetic reference/);
+
+  const work = html.match(/<section class="work-section" id="work">([\s\S]*?)<\/section>/)?.[1] ?? '';
+  assert.match(work, /<h3>Partner operations portal<\/h3>/);
+  assert.ok(work.indexOf('Wildlife detection pipeline') < work.indexOf('Multi-location POS reporting'));
+});
