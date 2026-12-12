@@ -206,7 +206,10 @@ test('robots and sitemap point crawlers to the canonical host', async () => {
   assert.ok(urls.includes('https://www.sherazdevsolutions.com/case-studies/logistics-quote-comparison/'));
   assert.ok(urls.includes('https://www.sherazdevsolutions.com/case-studies/cited-document-retrieval/'));
   assert.equal(urls.length, 11);
-  assert.doesNotMatch(sitemap, /<lastmod>|\/resume[\/<]/, 'exclude rebuild timestamps and redirect aliases');
+  assert.doesNotMatch(sitemap, /\/resume[\/<]/, 'exclude redirect aliases');
+  const dated = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)];
+  assert.deepEqual(dated.map(match => match[1]), ['https://www.sherazdevsolutions.com/', 'https://www.sherazdevsolutions.com/hire/']);
+  for (const [, , modified] of dated) assert.match(modified, /^2026-12-12/);
   assert.match(robots, /User-Agent: OAI-SearchBot[\s\S]*?Allow: \/\n/);
   assert.match(robots, /User-Agent: Claude-SearchBot[\s\S]*?Allow: \/\n/);
   assert.match(robots, /User-Agent: GPTBot\nDisallow: \//);
@@ -280,7 +283,7 @@ test('home exposes canonical identity and answers and POS has an inspectable bre
   const entities = [...home.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
     .map(([, json]) => JSON.parse(json)).flatMap(schema => schema['@graph'] ?? [schema]);
   const person = entities.find(entity => entity['@type'] === 'Person');
-  assert.equal(person.jobTitle, 'Senior Full-Stack & SaaS Engineer');
+  assert.equal(person.jobTitle, 'Senior Software & Systems Engineer');
   for (const profile of person.sameAs) assert.ok(home.includes('href="' + profile + '"'));
   assert.match(pos, /"@type":"BreadcrumbList"/);
   assert.match(pos, /High-level interface and ownership map/);
