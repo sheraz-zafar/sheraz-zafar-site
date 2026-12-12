@@ -137,3 +137,8 @@ body { line-height: 1.55; }
   .arch-node { min-width: 0; }
   .arch-arrow { transform: rotate(90deg); text-align: center; line-height: 1; }
 }
+
+/* Let the literal hiring headline wrap without changing the shared type scale. */
+.hero .hero-contract-title { font-size: clamp(2rem, 4.65vw, 4.55rem); overflow-wrap: anywhere; }
+.hero-creative-line, .service-page .hire-creative-line { font: 500 clamp(1.15rem, 2vw, 1.5rem)/1.4 var(--serif); margin: .85rem 0 0; }
+.hero-creative-line { color: #d0d9d8; }

@@ -55,7 +55,11 @@ test('homepage presents the product engineering brand, early evidence and contac
   const html = await page('/');
   assert.match(html, /<link rel="canonical" href="https:\/\/www\.sherazdevsolutions\.com\//);
   assert.match(html, /<title>Sheraz Zafar \| Senior Software &amp; Systems Engineer \| Pakistan<[/]title>/);
-  assert.match(html, /I design workflows/);
+  assert.match(html, /<h1[^>]*>Independent Senior Software &amp; Systems Engineer for Remote Contracts\.<\/h1>/);
+  assert.match(html, /I design workflows\. I build the systems behind them\./);
+  assert.match(html, /href="\/hire\/">Hire me for remote contract work/);
+  assert.match(html, /Can founders and CTOs hire Sheraz as an independent remote contractor\?/);
+  assert.match(html, /subject to availability and time-zone fit/);
   assert.match(html, /id="case-studies"/);
   assert.ok(html.indexOf('id="case-studies"') < html.indexOf('id="work"'), 'case studies precede background');
   assert.match(html, /src="[/]assets[/]sz-monogram\.svg"/);
@@ -311,9 +315,10 @@ test('portrait prioritizes the responsive image selected by the browser', async 
 
 test('Hire routes founders to bounded project proof, then a working contact entry point', async () => {
   const html = await page('/hire/');
-  assert.match(html, /Independent senior software engineer for remote contracts/);
+  assert.match(html, /<h1>Hire a Senior Full-Stack &amp; SaaS Engineer for Remote Contract Work\.<\/h1>/);
+  assert.match(html, /Build the next SaaS feature\. Keep the rest working\./);
   assert.match(html, /based in Pakistan/);
-  assert.match(html, /work remotely with founders and engineering teams worldwide/);
+  assert.match(html, /selected remote contracts worldwide, subject to availability/);
   const graph = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .map(match => JSON.parse(match[1])).find(data => data['@graph']?.some(node => node['@type'] === 'Service'))['@graph'];
   const service = graph.find(node => node['@type'] === 'Service');
