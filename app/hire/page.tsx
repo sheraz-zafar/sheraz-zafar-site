@@ -39,8 +39,9 @@ export default function HirePage() {
         <span aria-current="page">Hire Sheraz Zafar</span>
       </nav>
       <article>
-        <h1>Independent senior software engineer for remote contracts</h1>
-        <p className="service-lead">I’m Sheraz Zafar, an independent software and systems engineer based in Pakistan with 5+ years in software engineering. I work remotely with founders and engineering teams worldwide on selected contracts. I build and maintain production SaaS, from Next.js and React interfaces to Node.js APIs, PostgreSQL and external integrations. We’ll confirm scope, availability and time-zone overlap before committing.</p>
+        <h1>Hire a Senior Full-Stack &amp; SaaS Engineer for Remote Contract Work.</h1>
+        <p className="hire-creative-line">Build the next SaaS feature. Keep the rest working.</p>
+        <p className="service-lead">I’m Sheraz Zafar, an independent software and systems engineer based in Pakistan with 5+ years in software engineering. Founders and CTOs can hire me directly for selected remote contracts worldwide, subject to availability and time-zone fit. I build and maintain production SaaS with Next.js, React, Node.js and PostgreSQL. I also help with backend architecture and AI integration.</p>
         <a className="cta-primary" href="#project-inquiry" data-analytics-contact="form">Send a project brief →</a>
         <h2>Where I can help</h2>
         <ul>
