@@ -54,7 +54,7 @@ async function page(path) {
 test('homepage presents the product engineering brand, early evidence and contact', async () => {
   const html = await page('/');
   assert.match(html, /<link rel="canonical" href="https:\/\/www\.sherazdevsolutions\.com\//);
-  assert.match(html, /<title>Sheraz Zafar \| Senior Full-Stack &amp; SaaS Engineer \| Pakistan<[/]title>/);
+  assert.match(html, /<title>Sheraz Zafar \| Senior Software &amp; Systems Engineer \| Pakistan<[/]title>/);
   assert.match(html, /I design workflows/);
   assert.match(html, /id="case-studies"/);
   assert.ok(html.indexOf('id="case-studies"') < html.indexOf('id="work"'), 'case studies precede background');
@@ -308,8 +308,16 @@ test('portrait prioritizes the responsive image selected by the browser', async 
 
 test('Hire routes founders to bounded project proof, then a working contact entry point', async () => {
   const html = await page('/hire/');
-  assert.match(html, /Build the next SaaS feature\. Keep the rest working\./);
-  assert.match(html, /remotely from Pakistan/);
+  assert.match(html, /Independent senior software engineer for remote contracts/);
+  assert.match(html, /based in Pakistan/);
+  assert.match(html, /work remotely with founders and engineering teams worldwide/);
+  const graph = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1])).find(data => data['@graph']?.some(node => node['@type'] === 'Service'))['@graph'];
+  const service = graph.find(node => node['@type'] === 'Service');
+  assert.equal(service.provider['@id'], 'https://www.sherazdevsolutions.com/#person');
+  assert.equal(service.areaServed, 'Worldwide');
+  assert.equal(graph.find(node => node['@type'] === 'BreadcrumbList').itemListElement[1].item, 'https://www.sherazdevsolutions.com/hire/');
+  assert.match(html, /sherazzafar176/);
   assert.match(html, /href="#project-inquiry"/);
   assert.match(html, /id="project-inquiry"/);
   for (const slug of ['pos-saas-reporting', 'logistics-quote-comparison', 'cited-document-retrieval']) {
@@ -345,7 +353,7 @@ test('service pages connect buyer questions to specific evidence and the founder
 test('homepage leads with varied engineering evidence, with POS retained as supporting proof', async () => {
   const html = await page('/');
   const hero = html.match(/<section class="hero">([\s\S]*?)<\/section>/)?.[1] ?? '';
-  assert.match(hero, /Senior Full-Stack &amp; Systems Engineer/);
+  assert.match(hero, /Senior Software &amp; Systems Engineer/);
   assert.match(hero, /PRODUCT ENGINEERING · APPLIED AI · PRODUCTION SYSTEMS/);
   assert.doesNotMatch(hero, /\bPOS\b|payment|inventory/i);
 
