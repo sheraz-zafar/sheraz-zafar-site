@@ -1,6 +1,6 @@
 # Sheraz Zafar
 
-> Sheraz Zafar is a senior product engineer based in Pakistan, available for selected remote engagements worldwide.
+> Sheraz Zafar is an independent Senior Software & Systems Engineer based in Pakistan, available for selected remote contracts worldwide.
 
 ## Professional focus
 
@@ -18,10 +18,13 @@ Product and SaaS engineering, AI integration and retrieval systems, production r
 
 ## Contact
 
-- [Portfolio and contact options](https://www.sherazdevsolutions.com/)
+- [Hire Sheraz: remote contract options and contact](https://www.sherazdevsolutions.com/hire/)
+- [Portfolio](https://www.sherazdevsolutions.com/)
 - Email: sherazzafar148@gmail.com
 - [LinkedIn](https://www.linkedin.com/in/sheraz-zafar-3a166321b/)
 - [GitHub](https://github.com/sheraz-zafar)
+
+- [Fiverr profile and client reviews](https://www.fiverr.com/sherazzafar176)
 
 ## Confidentiality
 
@@ -32,6 +35,9 @@ Project names and descriptions are generalized where client work is confidential
 - [Payment and inventory consistency](https://www.sherazdevsolutions.com/case-studies/order-inventory-consistency/): A generalized, illustrative analysis of order state, payment outcomes, inventory reservations, failure modes, and trade-offs. It is not a client project report, shipped implementation, or production architecture.
 
 ## Public engineering evidence
+
+- [Logistics quote comparison](https://www.sherazdevsolutions.com/case-studies/logistics-quote-comparison/): Anonymized client delivery; public demonstration uses fictional quotes.
+- [Cited document retrieval](https://www.sherazdevsolutions.com/case-studies/cited-document-retrieval/): Runnable reference, not a client deployment.
 
 - [Realtime Session Recovery Lab case study](https://www.sherazdevsolutions.com/case-studies/realtime-session-recovery/): Runnable simulation of token refresh and WebSocket reconnection.
 - [Realtime Session Recovery Lab source](https://github.com/sheraz-zafar/realtime-session-recovery-lab): Public code and tests for the simulation.
