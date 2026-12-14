@@ -3,13 +3,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import ArchitectureExplorer from '../../../components/architecture/architecture-explorer';
 import { orderInventoryAnalysis } from '../../../lib/case-studies';
-import { siteUrl } from '../../../lib/site';
+import { siteUrl, socialImage } from '../../../lib/site';
 
 export const metadata: Metadata = {
   title: 'Payment & Inventory Consistency | Illustrative Engineering Analysis | Sheraz Zafar',
   description: 'Explore an interactive, explicitly illustrative architecture analysis of order, payment, and inventory state consistency, failure paths, and engineering trade-offs.',
   alternates: { canonical: `${siteUrl}/case-studies/${orderInventoryAnalysis.slug}/` },
-  openGraph: {
+  openGraph: { images: [socialImage],
     title: 'Payment & Inventory Consistency — Engineering Analysis',
     description: orderInventoryAnalysis.summary,
     url: `${siteUrl}/case-studies/${orderInventoryAnalysis.slug}/`,
@@ -52,7 +52,14 @@ export default function CaseStudyPage() {
 
     <section className="reflection-section"><div className="case-section-kicker">06 / LIMITATIONS &amp; REFLECTION</div><div className="reflection-grid"><div><h2>Useful models<br/><em>show their limits.</em></h2><p>A sequence can make responsibilities legible, but cannot prove atomicity between separate systems. A real design still needs provider semantics, domain rules, concurrency guarantees, operational ownership, and evidence from implementation.</p></div><div><h3>What this analysis makes visible</h3><ul>{item.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul><h3>What it cannot establish</h3><ul>{item.limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}</ul></div></div></section>
 
-    <section className="case-contact"><div><span className="case-section-kicker">ENGINEERING WORK / SHERAZ ZAFAR</span><h2>Working through a<br/><em>similar system problem?</em></h2><p>Share the workflow, the failure mode, and what is still uncertain. We can scope the right engineering investigation together.</p></div><Link href="/#contact" className="cta-primary" data-analytics-contact="form">Discuss a project ↗</Link></section>
+    <section className="case-contact">
+      <div>
+        <span className="case-section-kicker">PAYMENT AND INVENTORY REVIEW</span>
+        <h2>One payment.<br/><em>Two orders?</em></h2>
+        <p>Tell me what your payment provider recorded and what appeared in your app. Use a made-up example and leave out customer details. We can scope a review of one failed or repeated payment and a test that catches it.</p>
+      </div>
+      <Link href="/hire/#project-inquiry" className="cta-primary" data-analytics-contact="form">Describe the payment issue ↗</Link>
+    </section>
 
     <footer className="case-footer"><Link href="/">Sheraz Zafar</Link><span>ILLUSTRATIVE SYSTEM ANALYSIS · NO CLIENT ARCHITECTURE REPRODUCED</span><Link href="/#top">Back to portfolio ↑</Link></footer>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
