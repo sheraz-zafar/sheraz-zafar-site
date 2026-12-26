@@ -103,7 +103,40 @@
   .prose-copy code { @apply bg-muted rounded-sm px-1.5 py-0.5 text-[0.9em] break-words; }
 }
 
+/* Motion: one quiet entrance per block, plus feedback on what people touch. */
+@media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; --ease: cubic-bezier(0.22, 0.8, 0.3, 1); }
+
+  .hero-in > * { animation: rise 0.8s var(--ease) both; }
+  .hero-in > :nth-child(2) { animation-delay: 0.08s; }
+  .hero-in > :nth-child(3) { animation-delay: 0.16s; }
+  .hero-in > :nth-child(4) { animation-delay: 0.24s; }
+  .portrait { animation: settle 1.4s var(--ease); transform-origin: 50% 100%; }
+
+  .reveal { opacity: 0; transform: translateY(1.25rem); }
+  .reveal-in { opacity: 1; transform: none; transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+
+  details::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size 0.35s var(--ease), opacity 0.35s, content-visibility 0.35s allow-discrete; }
+  details[open]::details-content { block-size: auto; opacity: 1; }
+  summary > span { transition: rotate 0.35s var(--ease); }
+
+  [data-slot='button'] { transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease); }
+  [data-slot='button']:hover { transform: translateY(-2px); }
+  [data-slot='button']:active { transform: translateY(0) scale(0.98); }
+
+  .answer-in { animation: rise 0.45s var(--ease); }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
+  ::view-transition-group(portrait) { animation-duration: 0.45s; animation-timing-function: var(--ease); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(1rem); } }
+@keyframes settle { from { transform: scale(1.06); } }
+
 @media print {
+  .reveal { opacity: 1 !important; transform: none !important; }
   .no-print { display: none !important; }
   body { font-size: 10pt; line-height: 1.4; }
   a { color: inherit !important; }

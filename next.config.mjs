@@ -5,6 +5,17 @@ const nextConfig = {
   async redirects() {
     return [{ source: '/resume/:path*', destination: '/about/', permanent: true }];
   },
+  async rewrites() {
+    const wantsMarkdown = [{ type: 'header', key: 'accept', value: '(.*)text/markdown(.*)' }];
+    return {
+      beforeFiles: [
+        { source: '/index.md', destination: '/md' },
+        { source: '/:path*.md', destination: '/md/:path*' },
+        { source: '/', has: wantsMarkdown, destination: '/md' },
+        { source: '/:path((?!api/|_next/|assets/|md(?:/|$))[^.]*)', has: wantsMarkdown, destination: '/md/:path*' },
+      ],
+    };
+  },
   async headers() {
     return [{
       source: '/:path*',

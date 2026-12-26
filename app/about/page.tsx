@@ -26,7 +26,7 @@ export default function AboutPage() {
     ] }} />
     <PageHero current="About" title="Sheraz Zafar"
       lead={<><p className="font-semibold">{profileRole}</p><p className="mt-4 text-lg">I’m a senior engineer based in Pakistan with 5+ years building full-stack products, realtime systems and applied AI, now a team lead. I handle work from API and data design through release and production debugging. I’m open to full-time remote roles and contracts worldwide.</p><p className="mt-4 text-base"><a className="underline underline-offset-4" href={`mailto:${contactEmail}`} data-analytics-contact="email">{contactEmail}</a>, <a className="underline underline-offset-4" href={contactPhone.href} data-analytics-contact="phone">{contactPhone.label}</a>, <a className="underline underline-offset-4" href={profileLinks.linkedin}>LinkedIn</a>, <a className="underline underline-offset-4" href={profileLinks.github}>GitHub</a></p></>}
-      aside={<Portrait />}>
+      aside={<Portrait className="md:max-w-sm lg:max-w-none" />}>
       <div className="no-print mt-8 flex flex-wrap gap-3">
         <Button asChild size="xl" variant="light"><Link href="/hire/">Hire me</Link></Button>
         <PrintButton />

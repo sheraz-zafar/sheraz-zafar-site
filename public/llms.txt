@@ -18,6 +18,23 @@
 - AI: OpenAI APIs, LangChain, Pinecone, RAG, document extraction, voice assistants (Vapi, Ultravox, Twilio), computer vision (YOLO)
 - Email: sherazzafar148@gmail.com
 
+## Good fit
+
+- Full-time remote roles: senior full-stack engineer, team lead, backend engineer, AI engineer, founding engineer.
+- Remote contracts: a new SaaS feature, an API or integration, document AI or cited search (RAG), a phone voice assistant, a realtime feature, or a production bug nobody has traced.
+- Teams that want one engineer across the interface, backend, data and deployment.
+- Existing codebases that need work without a rewrite.
+
+## Not a fit
+
+- Round-the-clock on-call support, unless agreed separately.
+- Standalone visual design with no engineering.
+
+## Plain-text versions
+
+- Every page is available as Markdown: add `.md` to its address, such as https://www.sherazdevsolutions.com/about.md, or send `Accept: text/markdown`. The homepage is https://www.sherazdevsolutions.com/index.md.
+- [Whole site in one file](https://www.sherazdevsolutions.com/llms-full.txt)
+
 ## Main pages
 
 - [About Sheraz Zafar](https://www.sherazdevsolutions.com/about/): Work history, skills, education and contact details.

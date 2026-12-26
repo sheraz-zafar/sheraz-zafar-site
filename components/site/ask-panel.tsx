@@ -37,10 +37,10 @@ export function AskPanel() {
             ))}
           </ul>
         </div>
-        <div aria-live="polite" className="flex min-h-72 flex-col rounded-lg border bg-white p-6 md:p-9">
+        <div aria-live="polite" data-reveal className="flex min-h-72 flex-col rounded-lg border bg-white p-6 md:p-9">
           <p className="text-muted-foreground">{question}</p>
           {answer ? <>
-            <blockquote className="mt-4 text-lg leading-relaxed md:text-xl md:leading-relaxed">
+            <blockquote key={question} className="answer-in mt-4 text-lg leading-relaxed md:text-xl md:leading-relaxed">
               {answer.sentences.map(({ text, cited }, i) => <span key={i}>{cited ? <mark>{text}</mark> : text} </span>)}
             </blockquote>
             <p className="mt-auto pt-6">Source: <Link href={answer.passage.href} className="text-link underline underline-offset-4">{answer.passage.title}</Link></p>
