@@ -20,10 +20,10 @@ export default function LiveMarketDashboard() {
     </CaseSection>
     <CaseSection title="How the system fits together" wide>
       <SystemMap caption="Simplified diagram. The client’s private architecture is not shown." stages={[
-        { tone: 'sky', name: 'Source', parts: [{ title: 'Market data feed', detail: 'Outside provider of live prices.' }] },
-        { tone: 'cobalt', name: 'Connection', parts: [{ title: 'WebSocket client', detail: 'Receives updates as they happen.' }, { title: 'Reconnect logic', detail: 'Detects a drop and restores the feed.' }] },
-        { tone: 'mint', name: 'Shared state', parts: [{ title: 'Current price', detail: 'One value for each market.' }, { title: 'Freshness', detail: 'Knows if the value is live, loading or old.' }] },
-        { tone: 'sun', name: 'Screens', parts: [{ title: 'Dashboard sections', detail: 'All read the same shared price.' }, { title: 'Watchlist', detail: 'Uses the same state, not its own copy.' }] },
+        { name: 'Source', parts: [{ title: 'Market data feed', detail: 'Outside provider of live prices.' }] },
+        { name: 'Connection', parts: [{ title: 'WebSocket client', detail: 'Receives updates as they happen.' }, { title: 'Reconnect logic', detail: 'Detects a drop and restores the feed.' }] },
+        { name: 'Shared state', parts: [{ title: 'Current price', detail: 'One value for each market.' }, { title: 'Freshness', detail: 'Knows if the value is live, loading or old.' }] },
+        { name: 'Screens', parts: [{ title: 'Dashboard sections', detail: 'All read the same shared price.' }, { title: 'Watchlist', detail: 'Uses the same state, not its own copy.' }] },
       ]} />
     </CaseSection>
     <CaseSection title="Decisions that shaped it">

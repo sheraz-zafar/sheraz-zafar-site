@@ -19,7 +19,7 @@ export default function ArchitectureExplorer({ example }: { example: CaseStudy }
   // forceMount keeps every view in the server-rendered HTML for search and no-JS readers.
   const panel = 'data-[state=inactive]:hidden p-5 md:p-8';
 
-  return <Tabs defaultValue="system" className="gap-0 border">
+  return <Tabs defaultValue="system" className="gap-0 overflow-hidden rounded-lg border">
     <TabsList variant="line" className="!h-auto w-full flex-wrap justify-start gap-x-2 border-b p-2" aria-label="Choose a view">
       {views.map(([value, label]) => <TabsTrigger key={value} value={value} className="h-10 flex-none px-3 text-base data-[state=active]:font-semibold data-[state=active]:underline data-[state=active]:decoration-2 data-[state=active]:underline-offset-8 after:hidden">{label}</TabsTrigger>)}
     </TabsList>
@@ -37,7 +37,7 @@ export default function ArchitectureExplorer({ example }: { example: CaseStudy }
           </div>
         </div>)}
       </div>
-      <div className="bg-muted p-6" aria-live="polite">
+      <div className="bg-muted self-start rounded-lg p-6" aria-live="polite">
         <h3 className="text-xl">{current.label}</h3>
         <p className="mt-2">{current.description}</p>
         <dl className="mt-4 space-y-3">

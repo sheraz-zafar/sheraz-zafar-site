@@ -1,19 +1,18 @@
 import type { ReactNode } from 'react';
-import { tones, type Tone } from '@/lib/tones';
 import { cn } from '@/lib/utils';
 import { Breadcrumb } from './breadcrumb';
 
-/** Full-width colour band that opens every inner page. */
-export function PageHero({ tone, trail, current, title, lead, aside, children }: {
-  tone: Tone; trail?: { href: string; label: string }[]; current: string; title: ReactNode; lead?: ReactNode; aside?: ReactNode; children?: ReactNode;
+/** Navy band that opens every inner page. */
+export function PageHero({ trail, current, title, lead, aside, children }: {
+  trail?: { href: string; label: string }[]; current: string; title: ReactNode; lead?: ReactNode; aside?: ReactNode; children?: ReactNode;
 }) {
   return (
-    <header className={cn(tones[tone], 'print:bg-white print:text-black')}>
-      <div className={cn('shell pt-8 pb-12 md:pt-10 md:pb-16 print:p-0', aside && 'grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-16')}>
+    <header className="on-navy print:bg-white print:text-black">
+      <div className={cn('shell py-10 md:py-14 lg:py-16 print:p-0', aside && 'grid items-center gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-16')}>
         <div>
           <Breadcrumb trail={trail} current={current} />
-          <h1 className="mt-8 max-w-4xl text-4xl md:text-6xl print:mt-0">{title}</h1>
-          {lead && <div className="mt-6 max-w-[58ch] text-lg md:text-xl">{lead}</div>}
+          <h1 className="mt-6 max-w-3xl md:mt-8 print:mt-0">{title}</h1>
+          {lead && <div className="mt-5 max-w-[60ch] text-lg text-white/90 print:text-black">{lead}</div>}
           {children}
         </div>
         {aside}

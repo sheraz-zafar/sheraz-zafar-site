@@ -20,13 +20,13 @@ export default function CaseStudiesPage() {
         mainEntity: { '@type': 'ItemList', itemListElement: written.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: p.href!.startsWith('/') ? siteUrl + p.href : p.href })) } },
       breadcrumbs('/case-studies/', [['Work', '/case-studies/']]),
     ] }} />
-    <PageHero tone="cobalt" current="Work" title="Work by Sheraz Zafar"
+    <PageHero current="Work" title="Work by Sheraz Zafar"
       lead={<p>Client delivery first, then public code and analysis you can inspect. Client names, data and private plans are left out.</p>} />
-    <div className="shell pb-16 md:pb-20">
-    <h2 className="mt-16 mb-6 text-3xl">Client and product work</h2>
-    <WorkList projects={projects.filter((p) => p.kind === 'delivery')} />
-    <h2 className="mt-16 mb-6 text-3xl">Open source, prototypes and analysis</h2>
-    <WorkList projects={projects.filter((p) => p.kind === 'public')} />
+    <div className="shell space-y-14 py-12 md:space-y-20 md:py-16">
+    <section><h2 className="mb-6">Client and product work</h2>
+    <WorkList projects={projects.filter((p) => p.kind === 'delivery')} /></section>
+    <section><h2 className="mb-6">Open source, prototypes and analysis</h2>
+    <WorkList projects={projects.filter((p) => p.kind === 'public')} /></section>
     </div>
   </main>;
 }

@@ -1,4 +1,3 @@
-import type { Tone } from './tones';
 
 const modelSource = 'https://github.com/sheraz-zafar/sheraz-zafar-site/blob/84595f8bf5922f169992cd5d413163e98b52db1e';
 const paymentEvidence = [
@@ -190,16 +189,16 @@ export const services = {
 export type ServiceKey = keyof typeof services;
 
 // Homepage mural order. `area` is the big word on the tile, `tools` its stack.
-const areas: { key: ServiceKey; name: string; area: string; tone: Tone; tools: string }[] = [
-  { key: 'product-engineering', name: 'SaaS product engineering', area: 'Web apps and SaaS', tone: 'cobalt', tools: 'React, Next.js, TypeScript, Node.js, Laravel, Django' },
-  { key: 'ai-integration', name: 'AI integration and retrieval', area: 'AI and documents', tone: 'lilac', tools: 'OpenAI, LangChain, Pinecone, RAG' },
-  { key: 'mobile-apps', name: 'Mobile apps', area: 'Mobile', tone: 'coral', tools: 'React Native, Flutter, Kotlin' },
-  { key: 'voice-ai', name: 'Voice AI', area: 'Voice AI', tone: 'mint', tools: 'Vapi, Ultravox, Twilio, Telnyx' },
-  { key: 'backend-development', name: 'Backend and APIs', area: 'Backend and data', tone: 'sun', tools: 'Node.js, NestJS, Python, PHP, Go, Rust, PostgreSQL, MongoDB' },
-  { key: 'computer-vision', name: 'Computer vision', area: 'Cameras and vision', tone: 'sky', tools: 'YOLO, FFmpeg, FastAPI, Raspberry Pi' },
-  { key: 'realtime-systems', name: 'Realtime systems', area: 'Live and realtime', tone: 'pink', tools: 'WebSockets, WebRTC, Socket.IO, Redis' },
-  { key: 'cloud-devops', name: 'Cloud and DevOps', area: 'Cloud', tone: 'teal', tools: 'AWS, Azure, Docker, Linux, CI/CD' },
-  { key: 'production-reliability', name: 'Production reliability', area: 'Broken in production', tone: 'coral', tools: 'Webhooks, queues, retries, data mismatches' },
+const areas: { key: ServiceKey; name: string; area: string; tools: string }[] = [
+  { key: 'product-engineering', name: 'SaaS product engineering', area: 'Web apps and SaaS', tools: 'React, Next.js, TypeScript, Node.js, Laravel, Django' },
+  { key: 'ai-integration', name: 'AI integration and retrieval', area: 'AI and documents', tools: 'OpenAI, LangChain, Pinecone, RAG' },
+  { key: 'mobile-apps', name: 'Mobile apps', area: 'Mobile', tools: 'React Native, Flutter, Kotlin' },
+  { key: 'voice-ai', name: 'Voice AI', area: 'Voice AI', tools: 'Vapi, Ultravox, Twilio, Telnyx' },
+  { key: 'backend-development', name: 'Backend and APIs', area: 'Backend and data', tools: 'Node.js, NestJS, Python, PHP, Go, Rust, PostgreSQL, MongoDB' },
+  { key: 'computer-vision', name: 'Computer vision', area: 'Cameras and vision', tools: 'YOLO, FFmpeg, FastAPI, Raspberry Pi' },
+  { key: 'realtime-systems', name: 'Realtime systems', area: 'Live and realtime', tools: 'WebSockets, WebRTC, Socket.IO, Redis' },
+  { key: 'cloud-devops', name: 'Cloud and DevOps', area: 'Cloud', tools: 'AWS, Azure, Docker, Linux, CI/CD' },
+  { key: 'production-reliability', name: 'Production reliability', area: 'Broken in production', tools: 'Webhooks, queues, retries, data mismatches' },
 ];
 
 export const serviceList = areas.map((item) => ({ ...item, href: `/services/${item.key}/`, short: services[item.key].short }));
