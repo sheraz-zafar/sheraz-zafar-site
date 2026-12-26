@@ -5,10 +5,10 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ask, buildPassages } from '@/lib/ask';
-import { askExamples, capabilities, faqs, journey, projects } from '@/lib/content';
+import { askExamples, capabilities, education, faqs, journey, projects } from '@/lib/content';
 import { contactEmail } from '@/lib/profile';
 
-const passages = buildPassages({ faqs, projects, journey, capabilities });
+const passages = buildPassages({ faqs, projects, journey, capabilities, education });
 
 export function AskPanel() {
   const [draft, setDraft] = useState('');

@@ -11,7 +11,7 @@ export function SiteFooter() {
       <div className="shell grid gap-10 py-14 md:grid-cols-[2fr_1fr_1.4fr_1fr]">
         <div>
           <p className="text-xl font-semibold">Sheraz Zafar</p>
-          <p className="mt-2 max-w-sm text-white/80">Independent senior software and systems engineer. Based in Pakistan, working with teams worldwide.</p>
+          <p className="mt-2 max-w-sm text-white/80">Senior full-stack and systems engineer. Based in Pakistan, open to remote jobs and contracts worldwide.</p>
           <a href={`mailto:${contactEmail}`} data-analytics-contact="email" className="mt-4 inline-block underline underline-offset-4">{contactEmail}</a>
         </div>
         <nav aria-label="Footer navigation"><ul className="space-y-2">

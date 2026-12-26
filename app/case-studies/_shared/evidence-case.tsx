@@ -128,7 +128,7 @@ export function RelatedCases({ service, serviceName, current }: { service: strin
     <ul>
       <li><Link href={service}>{serviceName}</Link></li>
       {cases.filter(([slug]) => slug !== current).map(([slug, name]) => <li key={slug}><Link href={casePath(slug)}>{name}</Link></li>)}
-      <li><Link href="/hire/">Hire me for a remote contract</Link></li>
+      <li><Link href="/hire/">Hire me for a remote role or contract</Link></li>
     </ul>
   </CaseSection>;
 }

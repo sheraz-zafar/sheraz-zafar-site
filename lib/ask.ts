@@ -10,7 +10,7 @@ const STOP = new Set(('a an and any are as at be been but by can could did do do
 const SYNONYMS: Record<string, string> = {
   nextjs: 'nextjs', node: 'nodejs', postgres: 'postgresql', mongo: 'mongodb', llm: 'ai', gpt: 'openai', chatgpt: 'openai',
   freelance: 'independent', freelancer: 'independent', contractor: 'contract', rate: 'budget', price: 'budget', pricing: 'budget', cost: 'budget', fee: 'budget', charge: 'budget',
-  available: 'availability', timezone: 'zone', live: 'based', located: 'based', location: 'based', country: 'based', job: 'job', maintain: 'maintenance', owned: 'own', built: 'build', delivered: 'deliver', hiring: 'hire', mobile: 'mobile',
+  available: 'availability', timezone: 'zone', live: 'based', located: 'based', location: 'based', country: 'based', job: 'job', maintain: 'maintenance', owned: 'own', built: 'build', delivered: 'deliver', hiring: 'hire', mobile: 'mobile', led: 'lead', managed: 'lead', leadership: 'lead', open: 'availability', fulltime: 'full', position: 'role', permanent: 'full', employee: 'full', degree: 'education', university: 'education', qualification: 'education', study: 'education', studied: 'education',
 };
 
 export function tokenize(text: string): string[] {
@@ -67,15 +67,17 @@ export function ask(question: string, passages: readonly Passage[]): Answer | nu
 type Content = {
   faqs: readonly { q: string; a: string }[];
   projects: readonly { name: string; summary: string; contribution: string; stack: string; href?: string }[];
-  journey: readonly { dates: string; company: string; role: string; body: string }[];
+  journey: readonly { dates: string; company: string; role: string; body: string; points: readonly string[] }[];
   capabilities: readonly { name: string; items: string }[];
+  education: readonly { degree: string; school: string; year: string }[];
 };
 
-export function buildPassages({ faqs, projects, journey, capabilities }: Content): Passage[] {
+export function buildPassages({ faqs, projects, journey, capabilities, education }: Content): Passage[] {
   return [
     ...faqs.map(({ q, a }) => ({ title: q, text: a, href: '/#questions' })),
     ...projects.map((p) => ({ title: p.name, text: `${p.summary} ${p.contribution} Built with ${p.stack}.`, href: p.href ?? '/case-studies/' })),
-    ...journey.map((j) => ({ title: `${j.role}, ${j.company}`, text: `${j.role}, ${j.company}, ${j.dates}. ${j.body}`, href: '/about/#experience' })),
+    ...journey.map((j) => ({ title: `${j.role}, ${j.company}`, text: `${j.role}, ${j.company}, ${j.dates}. ${[j.body, ...j.points].join(' ')}`, href: '/about/#experience' })),
     ...capabilities.map((c) => ({ title: c.name, text: `${c.name}: ${c.items}.`, href: '/about/#skills' })),
+    ...education.map((e) => ({ title: 'Education', text: `${e.degree}, ${e.school}, ${e.year}.`, href: '/about/#education' })),
   ];
 }
