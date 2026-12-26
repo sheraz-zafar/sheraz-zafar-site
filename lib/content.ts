@@ -97,9 +97,10 @@ export const projects: Project[] = [
 
 export type Job = { dates: string; company: string; role: string; body: string; points: string[] };
 
-// Matches the resume dated December 2026.
+// Resume of December 2026, plus the later move from Epicmetry to Airmob.
 export const journey: Job[] = [
-  { dates: 'Nov 2024 to present', company: 'Epicmetry', role: 'Team Lead', body: 'Promoted from Senior Full-Stack Engineer. Leads the engineering team across multiple projects, including an enterprise partner portal, camera monitoring, a football fan product and operational reporting.', points: [
+  { dates: 'Nov 2026 to present', company: 'Airmob', role: 'Team Lead (contract)', body: 'Leads the engineering team across projects. The Epicmetry team moved to Airmob, a company in the same group, and Sheraz continued as team lead.', points: [] },
+  { dates: 'Nov 2024 to Nov 2026', company: 'Epicmetry', role: 'Senior Full-Stack Engineer, then Team Lead', body: 'Promoted to Team Lead. Work covered multiple projects, including an enterprise partner portal, camera monitoring, a football fan product and operational reporting.', points: [
     'Coordinated delivery of an enterprise partner portal. Implemented role-based navigation, authenticated partner profiles, signed image uploads and content administration; verified builds and supported handover.',
     'Built camera registration and monitoring interfaces. Integrated detection webhooks so operators could review face-detection events in the monitoring UI.',
     'Owned web frontend delivery for a football fan product, including multilingual admin features and coordination with the mobile developer.',
@@ -158,7 +159,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Does Sheraz have team lead experience?',
-    a: 'Yes. Sheraz is Team Lead at Epicmetry, promoted from Senior Full-Stack Engineer. He leads the engineering team across multiple projects, and his work there also includes hands-on frontend and integration delivery.',
+    a: 'Yes. Sheraz is Team Lead at Airmob on contract. He was promoted to Team Lead at Epicmetry, a company in the same group, where he also delivered frontend and integration work himself.',
     links: [{ href: '/about/#experience', label: 'Work history' }],
   },
   {
@@ -205,7 +206,7 @@ export const askExamples = [
 
 export const hireFaqs: Faq[] = [
   { q: 'Is Sheraz open to full-time remote jobs?', a: 'Yes. He is available for full-time remote roles with companies anywhere in the world, as well as remote contracts. Send the role, the team’s time zone and the hiring steps by email or through the form on this page.' },
-  { q: 'What roles fit Sheraz best?', a: 'Senior full-stack engineer, team lead, backend or systems engineer, and AI integration engineer. His current role is Team Lead at Epicmetry.' },
+  { q: 'What roles fit Sheraz best?', a: 'Senior full-stack engineer, team lead, backend or systems engineer, and AI integration engineer. He currently works as a team lead.' },
   { q: 'Can I hire Sheraz as a freelance Next.js or Node.js developer?', a: 'Yes. Sheraz takes freelance and contract work directly, mainly with Next.js, React, TypeScript, Node.js and PostgreSQL. He also has a Fiverr profile with client reviews.' },
   { q: 'Can he join an existing codebase?', a: 'Yes. He works inside existing products: adding a feature, connecting an integration, or fixing a production problem without a rewrite.' },
   { q: 'What if the problem is still unclear?', a: 'Start with paid technical discovery. You get a workflow map, the main risks and a proposed first implementation, and you can decide what to build after that.' },

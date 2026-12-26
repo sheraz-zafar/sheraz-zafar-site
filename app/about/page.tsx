@@ -24,7 +24,7 @@ export default function AboutPage() {
       breadcrumbs('/about/', [['About', '/about/']]),
     ] }} />
     <PageHero tone="sun" current="About" title="Sheraz Zafar"
-      lead={<><p className="font-semibold">{profileRole}</p><p className="mt-4 text-lg">I’m a senior engineer based in Pakistan with 5+ years building full-stack products, realtime systems and applied AI, now Team Lead at Epicmetry. I handle work from API and data design through release and production debugging. I’m open to full-time remote roles and contracts worldwide.</p><p className="mt-4 text-base"><a className="underline underline-offset-4" href={`mailto:${contactEmail}`} data-analytics-contact="email">{contactEmail}</a>, <a className="underline underline-offset-4" href={contactPhone.href} data-analytics-contact="phone">{contactPhone.label}</a>, <a className="underline underline-offset-4" href={profileLinks.linkedin}>LinkedIn</a>, <a className="underline underline-offset-4" href={profileLinks.github}>GitHub</a></p></>}
+      lead={<><p className="font-semibold">{profileRole}</p><p className="mt-4 text-lg">I’m a senior engineer based in Pakistan with 5+ years building full-stack products, realtime systems and applied AI, now a team lead. I handle work from API and data design through release and production debugging. I’m open to full-time remote roles and contracts worldwide.</p><p className="mt-4 text-base"><a className="underline underline-offset-4" href={`mailto:${contactEmail}`} data-analytics-contact="email">{contactEmail}</a>, <a className="underline underline-offset-4" href={contactPhone.href} data-analytics-contact="phone">{contactPhone.label}</a>, <a className="underline underline-offset-4" href={profileLinks.linkedin}>LinkedIn</a>, <a className="underline underline-offset-4" href={profileLinks.github}>GitHub</a></p></>}
       aside={<img src="/assets/sheraz-cutout-640.webp" width="640" height="618" alt="Sheraz Zafar" className="-mb-12 w-full max-w-sm self-end md:-mb-16 lg:max-w-none print:hidden" />}>
       <div className="no-print mt-8 flex flex-wrap gap-3">
         <Button asChild className="bg-ink hover:bg-ink/85 h-12 px-6 text-base"><Link href="/hire/">Hire me</Link></Button>
@@ -34,7 +34,7 @@ export default function AboutPage() {
     <div className="shell py-6 print:p-0">
     <section className={section} id="experience"><h2 className="text-2xl md:text-3xl">Experience</h2>
       <ol className="space-y-8 print:space-y-3">{journey.map(({ dates, company, role, body, points }) => <li key={company}>
-        <h3 className="text-xl">{role}, {company}</h3><p className="text-muted-foreground">{dates}</p><p className="mt-2 max-w-[65ch]">{body}</p><ul className="mt-3 max-w-[65ch] list-disc space-y-2 pl-5 print:space-y-0.5">{points.map((point) => <li key={point}>{point}</li>)}</ul>
+        <h3 className="text-xl">{role}, {company}</h3><p className="text-muted-foreground">{dates}</p><p className="mt-2 max-w-[65ch]">{body}</p>{points.length > 0 && <ul className="mt-3 max-w-[65ch] list-disc space-y-2 pl-5 print:space-y-0.5">{points.map((point) => <li key={point}>{point}</li>)}</ul>}
       </li>)}</ol>
     </section>
     <section className={section} id="skills"><h2 className="text-2xl md:text-3xl">Skills</h2>
