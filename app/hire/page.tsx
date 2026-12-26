@@ -10,17 +10,18 @@ import { breadcrumbs, pageMetadata } from '@/lib/metadata';
 import { person, personId, profileLinks, websiteId } from '@/lib/profile';
 import { siteUrl } from '@/lib/site';
 
-const title = 'Hire an Independent Senior Software Engineer | Sheraz Zafar';
+const title = 'Hire a Senior Full-Stack Engineer, Remote | Sheraz Zafar';
 const hireUrl = `${siteUrl}/hire/`;
-const description = 'Hire Sheraz Zafar for remote contract work: production SaaS, Next.js and Node.js engineering, backend integrations, and applied AI. Based in Pakistan; available worldwide.';
+const description = 'Hire Sheraz Zafar for a full-time remote job or a contract: Next.js and Node.js, backend systems and applied AI. Team lead, 5+ years, available worldwide.';
 
 export const metadata: Metadata = pageMetadata({ title, description, path: '/hire/' });
 
 const facts = [
-  ['Role', 'Senior software and systems engineer, full stack'],
+  ['Role', 'Senior full-stack and systems engineer, currently Team Lead'],
   ['Location', 'Pakistan, working remotely worldwide'],
-  ['Engagement', 'Independent contract: discovery, scoped feature, investigation or ongoing product work'],
+  ['Available for', 'Full-time remote jobs, and contracts for discovery, features, investigations or ongoing work'],
   ['Experience', '5+ years in software engineering'],
+  ['Education', 'BS Computer Science, Preston University, 2020'],
   ['Main stack', 'Next.js, React, TypeScript, Node.js, PostgreSQL'],
   ['Also', 'Python, FastAPI, Django, Laravel, Redis, Docker, RAG'],
 ];
@@ -45,7 +46,7 @@ export default function HirePage() {
           person,
           faqSchema(`${hireUrl}#questions`, hireFaqs),
           { '@type': 'Service', '@id': `${hireUrl}#service`, url: hireUrl,
-            name: 'Independent software and systems engineering', provider: { '@id': personId },
+            name: 'Full-stack and systems engineering', provider: { '@id': personId },
             serviceType: ['SaaS product development', 'Backend architecture and integrations', 'Applied AI integration', 'Production reliability'],
             areaServed: 'Worldwide', description },
         ],
@@ -54,10 +55,10 @@ export default function HirePage() {
         <Breadcrumb current="Hire Sheraz Zafar" />
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
           <div>
-            <h1 className="text-4xl md:text-[3.5rem]">Hire a Senior <span className="whitespace-nowrap">Full-Stack</span> &amp; SaaS Engineer for Remote Contract Work.</h1>
+            <h1 className="text-4xl md:text-[3.5rem]">Hire a Senior <span className="whitespace-nowrap">Full-Stack</span> &amp; SaaS Engineer, Full-Time or Contract.</h1>
             <p className="mt-6 text-xl font-medium md:text-2xl">Build the next SaaS feature. Keep the rest working.</p>
-            <p className="mt-4 max-w-[62ch]">I’m Sheraz Zafar, an independent software and systems engineer based in Pakistan. Founders and CTOs can hire me directly for selected remote contracts worldwide, subject to availability and time-zone fit. I build and maintain production SaaS, and help with backend architecture and AI integration.</p>
-            <Button asChild className="mt-8 h-12 px-6 text-base"><a href="#project-inquiry" data-analytics-contact="form">Send a project brief</a></Button>
+            <p className="mt-4 max-w-[62ch]">I’m Sheraz Zafar, a senior full-stack and systems engineer based in Pakistan. You can hire me for a full-time remote job or a remote contract, wherever your company is. I build and maintain production SaaS, and help with backend architecture and AI integration.</p>
+            <Button asChild className="mt-8 h-12 px-6 text-base"><a href="#project-inquiry" data-analytics-contact="form">Send a role or project brief</a></Button>
           </div>
           <dl className="bg-muted self-start p-7 md:p-8">
             {facts.map(([term, detail]) => <div key={term} className="border-b py-3 first:pt-0 last:border-0 last:pb-0"><dt className="text-muted-foreground text-sm">{term}</dt><dd className="font-medium">{detail}</dd></div>)}
@@ -75,7 +76,7 @@ export default function HirePage() {
         </section>
 
         <section className="mt-16 grid gap-x-16 gap-y-6 border-t pt-10 lg:grid-cols-[1fr_2fr]">
-          <h2 className="text-3xl">How it works</h2>
+          <h2 className="text-3xl">How a contract works</h2>
           <ol className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
             {steps.map(([name, body], i) => <li key={name}><h3 className="text-xl">{i + 1}. {name}</h3><p className="mt-2">{body}</p></li>)}
           </ol>
@@ -97,7 +98,7 @@ export default function HirePage() {
           <FaqList faqs={hireFaqs} />
         </section>
       </div>
-      <ContactSection id="project-inquiry" source="hire" title="Tell me what you need to ship or fix" intro="A few sentences are enough to start. Budget and timing are optional." />
+      <ContactSection id="project-inquiry" source="hire" title="Tell me about the role or project" intro="For a job, send the role and your time zone. For a project, a few sentences are enough. Budget and timing are optional." />
     </main>
   );
 }

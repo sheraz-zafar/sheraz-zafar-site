@@ -1,22 +1,24 @@
 # Sheraz Zafar
 
-> Sheraz Zafar is an independent Senior Software & Systems Engineer based in Pakistan with 5+ years of experience. He builds production SaaS with Next.js, React, Node.js and PostgreSQL, adds AI and retrieval (RAG) features to existing products, and fixes reliability problems. He is available for selected remote contracts worldwide, subject to availability and time-zone fit.
+> Sheraz Zafar is a Senior Full-Stack & Systems Engineer and Team Lead based in Pakistan with 5+ years of experience. He builds production SaaS with Next.js, React, Node.js and PostgreSQL, adds AI and retrieval (RAG) features to existing products, and fixes reliability problems. He is available for full-time remote jobs and remote contracts with companies anywhere in the world.
 
 ## Key facts
 
 - Name: Sheraz Zafar
-- Role: Senior Software & Systems Engineer (full stack), independent contractor
+- Role: Senior Full-Stack & Systems Engineer; Team Lead at Epicmetry since a promotion from Senior Full-Stack Engineer
+- Available for: full-time remote jobs and remote contracts, worldwide
+- Education: Bachelor of Science in Computer Science, Preston University, 2020
 - Location: Pakistan, working remotely worldwide
 - Frontend: React, Next.js, TypeScript
-- Backend: Node.js, NestJS, Laravel/PHP, Python, Django, FastAPI
-- Data and infrastructure: PostgreSQL, MongoDB, Redis, Docker, AWS, Azure
-- AI: OpenAI APIs, LangChain, Pinecone, RAG, document extraction
+- Backend: Node.js, NestJS, Express, Laravel/PHP, Python, Django, FastAPI
+- Data and infrastructure: PostgreSQL, MySQL, MongoDB, Redis, Docker, AWS, Azure
+- AI: OpenAI APIs, LangChain, Pinecone, RAG, document extraction, voice assistants (Vapi, Ultravox, Twilio), computer vision (YOLO)
 - Email: sherazzafar148@gmail.com
 
 ## Main pages
 
-- [About Sheraz Zafar](https://www.sherazdevsolutions.com/about/): Work history, skills and contact details.
-- [Hire Sheraz Zafar](https://www.sherazdevsolutions.com/hire/): Engagement types, how it works and the project inquiry form.
+- [About Sheraz Zafar](https://www.sherazdevsolutions.com/about/): Work history, skills, education and contact details.
+- [Hire Sheraz Zafar](https://www.sherazdevsolutions.com/hire/): Full-time and contract availability, how it works and the inquiry form.
 - [Homepage](https://www.sherazdevsolutions.com/): Overview, selected work and answers to common questions.
 
 ## Services

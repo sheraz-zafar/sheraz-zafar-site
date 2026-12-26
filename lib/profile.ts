@@ -1,10 +1,10 @@
 import { siteUrl } from './site';
-import { faqs } from './content';
+import { education, faqs, journey } from './content';
 
 export const personId = `${siteUrl}/#person`;
 export const websiteId = `${siteUrl}/#website`;
 
-export const profileRole = 'Senior Software & Systems Engineer';
+export const profileRole = 'Senior Full-Stack & Systems Engineer';
 export const contactEmail = 'sherazzafar148@gmail.com';
 export const contactPhone = { href: 'tel:+923080298369', label: '+92 308 0298369' };
 export const profileLinks = {
@@ -12,8 +12,8 @@ export const profileLinks = {
   linkedin: 'https://www.linkedin.com/in/sheraz-zafar-3a166321b/',
   fiverr: 'https://www.fiverr.com/sherazzafar176',
 } as const;
-export const profileTitle = 'Sheraz Zafar | Senior Software & Systems Engineer | Pakistan';
-export const profileDescription = 'Sheraz Zafar is an independent senior software and systems engineer based in Pakistan, available for remote contracts worldwide in production SaaS, backend architecture, and applied AI.';
+export const profileTitle = 'Sheraz Zafar | Senior Full-Stack & Systems Engineer | Pakistan';
+export const profileDescription = 'Sheraz Zafar is a senior full-stack engineer and team lead in Pakistan, open to full-time remote jobs and contracts worldwide in SaaS, backend systems and applied AI.';
 
 // Repeated in full wherever a page is about Sheraz, so a crawler that reads one
 // page still gets a complete, consistent identity.
@@ -23,9 +23,11 @@ export const person = {
   image: `${siteUrl}/assets/sheraz-portrait.png`, jobTitle: profileRole, description: profileDescription,
   email: `mailto:${contactEmail}`,
   address: { '@type': 'PostalAddress', addressCountry: 'PK' },
+  worksFor: { '@type': 'Organization', name: journey[0].company },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: education[0].school },
   sameAs: Object.values(profileLinks),
-  hasOccupation: { '@type': 'Occupation', name: 'Software Engineer', skills: 'React, Next.js, TypeScript, Node.js, NestJS, Python, Django, FastAPI, Laravel, PostgreSQL, Redis, Docker, LangChain, RAG' },
-  knowsAbout: ['SaaS product engineering', 'Full-stack engineering', 'Next.js', 'React', 'TypeScript', 'Node.js', 'Python', 'Laravel', 'PostgreSQL', 'Backend architecture', 'Applied AI', 'Retrieval-augmented generation', 'Real-time systems', 'Production reliability'],
+  hasOccupation: { '@type': 'Occupation', name: 'Software Engineer', skills: 'React, Next.js, TypeScript, Node.js, NestJS, Express, Python, Django, FastAPI, Laravel, PostgreSQL, Redis, Docker, AWS, LangChain, RAG' },
+  knowsAbout: ['SaaS product engineering', 'Full-stack engineering', 'Next.js', 'React', 'TypeScript', 'Node.js', 'Python', 'Laravel', 'PostgreSQL', 'Backend architecture', 'Applied AI', 'Retrieval-augmented generation', 'Real-time systems', 'Production reliability', 'AI voice assistants', 'Computer vision', 'Engineering team leadership'],
 };
 
 export const website = { '@type': 'WebSite', '@id': websiteId, url: `${siteUrl}/`, name: 'Sheraz Zafar', description: profileDescription, inLanguage: 'en', publisher: { '@id': personId } };

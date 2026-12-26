@@ -40,6 +40,24 @@ export const projects: Project[] = [
     stack: 'Python, LangChain, Pinecone, OpenAI, RAG',
   },
   {
+    name: 'Multi-tenant resilience platform', kind: 'delivery', status: 'Client MVP, anonymized',
+    summary: 'Tenant and incident workflows with telemetry and health dashboards. Recovery validation was a follow-on design, not a shipped feature.',
+    contribution: 'I built the authentication, workflows and dashboards, and prepared the Docker-based client handover.',
+    stack: 'NestJS, Next.js, PostgreSQL, Docker',
+  },
+  {
+    name: 'Infrastructure monitoring', kind: 'delivery', status: 'Initial build, details withheld',
+    summary: 'A first version of VPS monitoring with host heartbeats, status alerts and an operator dashboard.',
+    contribution: 'I built the system and fixed rejected telemetry by tracing a mismatch between agent payloads and API validation.',
+    stack: 'Monitoring agents, telemetry API, operator dashboard',
+  },
+  {
+    name: 'AI-moderated group rooms', kind: 'delivery', status: 'Product contribution, details withheld',
+    summary: 'Onboarding and live sessions for a group communication product with an AI moderator.',
+    contribution: 'I contributed to the application flow for joining and taking part in live rooms.',
+    stack: 'WebRTC, Socket.IO',
+  },
+  {
     name: 'Realtime session recovery', kind: 'public', status: 'Open-source lab',
     summary: 'A WebSocket client that refreshes an expired token, reconnects, and waits until the right session is accepted.',
     contribution: 'I built the simulation, state reducer, status indicators and tests.',
@@ -64,6 +82,12 @@ export const projects: Project[] = [
     stack: 'YOLO, FastAPI, Next.js, SQLite, Docker', href: '/case-studies/wildlife-detection/',
   },
   {
+    name: 'Camera that follows movement', kind: 'public', status: 'Hardware prototype',
+    summary: 'A Raspberry Pi pan/tilt camera that detects and tracks a moving subject.',
+    contribution: 'I integrated detection and tracking, calibrated the hardware and wrote the rules for how the camera responds.',
+    stack: 'YOLO, Raspberry Pi',
+  },
+  {
     name: 'Payment and inventory consistency', kind: 'public', status: 'Interactive analysis',
     summary: 'Explore what should happen when a payment callback is late or repeated while the last item is reserved.',
     contribution: 'I wrote the analysis and a small tested state model. It is illustrative, not a client system.',
@@ -71,20 +95,39 @@ export const projects: Project[] = [
   },
 ];
 
-export const journey = [
-  { dates: '2021 to present', company: 'Independent client work', role: 'Product & Systems Engineer', body: 'Remote engagements spanning SaaS, AI workflows, data integrations, automation and product delivery. These overlap with the jobs below and are not counted as extra years.' },
-  { dates: 'Nov 2024 to Nov 2026', company: 'Epicmetry', role: 'Senior Full-Stack Engineer', body: 'Enterprise partner operations, camera-monitoring interfaces, a multilingual sports frontend and operational reporting.' },
-  { dates: 'Oct 2023 to Apr 2025', company: 'Voho Ltd', role: 'Full-Stack AI Engineer', body: 'AI-integrated SaaS, document intelligence, retrieval workflows, communication integrations and realtime product features.' },
-  { dates: '2022 to 2023', company: 'Playeon', role: 'Full-Stack Developer', body: 'Production web applications, frontend and backend features, API integrations and database-backed product workflows.' },
+export type Job = { dates: string; company: string; role: string; body: string; points: string[] };
+
+// Matches the resume dated December 2026.
+export const journey: Job[] = [
+  { dates: 'Nov 2024 to present', company: 'Epicmetry', role: 'Team Lead', body: 'Promoted from Senior Full-Stack Engineer. Leads the engineering team across multiple projects, including an enterprise partner portal, camera monitoring, a football fan product and operational reporting.', points: [
+    'Coordinated delivery of an enterprise partner portal. Implemented role-based navigation, authenticated partner profiles, signed image uploads and content administration; verified builds and supported handover.',
+    'Built camera registration and monitoring interfaces. Integrated detection webhooks so operators could review face-detection events in the monitoring UI.',
+    'Owned web frontend delivery for a football fan product, including multilingual admin features and coordination with the mobile developer.',
+    'Delivered seven operational reports with filters, drill-down and CSV export. Traced mismatched totals across source systems and tested reconciliation across date boundaries.',
+  ] },
+  { dates: 'Oct 2023 to Apr 2025', company: 'Voho Ltd', role: 'Full-Stack AI Engineer', body: 'AI voice-assistant management, call workflows and question answering across PDF documents with page-level citations.', points: [
+    'Built AI voice-assistant management and call workflows, integrating Vapi and Ultravox with telephony providers including Twilio, Vonage and Telnyx.',
+    'Implemented PDF ingestion and cross-document question answering with LangChain and Pinecone, returning page-level citations. Worked on backend services, admin tools and deployments.',
+  ] },
+  { dates: '2022 to 2023', company: 'Playeon', role: 'Full-Stack Developer', body: 'Features for an OTT video service across the viewer app, admin panel and Express APIs.', points: [
+    'Worked on authentication, content management and playback, including resuming a video from the last watched position.',
+  ] },
+  { dates: '2021 to present', company: 'Independent client work', role: 'Full-Stack & Systems Engineer', body: 'Custom systems for direct and marketplace clients. This overlaps with the jobs above and is not counted as extra years.', points: [
+    'Scoped and delivered client systems from architecture and milestones through deployment, troubleshooting and handover.',
+  ] },
+];
+
+export const education = [
+  { degree: 'Bachelor of Science in Computer Science', school: 'Preston University', year: '2020' },
 ];
 
 export const capabilities = [
-  { name: 'Frontend and product', items: 'React, Next.js, TypeScript, multi-tenant product interfaces, admin and reporting tools' },
-  { name: 'Backend and APIs', items: 'Node.js, NestJS, Laravel and PHP, Python and Django, FastAPI, REST APIs, third-party integrations' },
-  { name: 'AI and retrieval', items: 'OpenAI APIs, LangChain, Pinecone, RAG, document extraction, agent workflows' },
-  { name: 'Realtime and queues', items: 'WebSockets, Socket.IO, WebRTC, SSE, Redis Pub/Sub, job queues, webhooks' },
-  { name: 'Data', items: 'PostgreSQL, MongoDB, Redis, Prisma, TypeORM, relational modelling' },
-  { name: 'Cloud and operations', items: 'Docker, Linux, Nginx, AWS, Azure, deployment pipelines, production debugging' },
+  { name: 'Frontend and product', items: 'React, Next.js, TypeScript, JavaScript, multi-tenant product interfaces, admin and reporting tools' },
+  { name: 'Backend and APIs', items: 'Node.js, NestJS, Express, Laravel and PHP, Python and Django, FastAPI, REST APIs, third-party integrations' },
+  { name: 'AI, voice and vision', items: 'OpenAI APIs, LangChain, Pinecone, RAG, document extraction, Vapi, Ultravox, YOLO, FFmpeg' },
+  { name: 'Realtime and queues', items: 'WebSockets, Socket.IO, WebRTC, SSE, Redis Pub/Sub, background jobs, webhooks, Twilio, Vonage, Telnyx' },
+  { name: 'Data', items: 'PostgreSQL, MySQL, MongoDB, Redis, Prisma, TypeORM, relational modelling' },
+  { name: 'Cloud and operations', items: 'Docker, Linux, Nginx, AWS, Azure, CI/CD, production debugging' },
   { name: 'Also used', items: 'Go and Rust for backend work; Kotlin, React Native and Flutter for mobile' },
 ];
 
@@ -95,18 +138,23 @@ export const faqs: Faq[] = [
     links: [{ href: '/services/product-engineering/', label: 'SaaS product engineering' }, { href: '/case-studies/', label: 'All work' }],
   },
   {
-    q: 'Can founders and CTOs hire Sheraz as an independent remote contractor?',
-    a: 'Yes. Founders and CTOs can hire Sheraz directly for selected remote contracts worldwide. He works independently from Pakistan and confirms availability, time-zone overlap and scope before accepting a project.',
+    q: 'Can I hire Sheraz for a full-time remote job or a contract?',
+    a: 'Yes, both. Sheraz is available for full-time remote jobs and for remote contracts, with companies anywhere in the world. You can hire Sheraz directly as an employee or as an independent contractor.',
     links: [{ href: '/hire/', label: 'How to hire Sheraz' }],
   },
   {
     q: 'Does Sheraz Zafar work with remote teams?',
-    a: 'Yes. Sheraz is based in Pakistan and works remotely with teams worldwide. A project can start with paid technical discovery, a defined feature or a focused production investigation.',
+    a: 'Yes. Sheraz is based in Pakistan and works remotely with teams worldwide. He is open to full-time remote roles, and contract projects can start with paid discovery, a defined feature or a production investigation.',
   },
   {
     q: 'What engineering work has Sheraz personally owned?',
     a: 'Sheraz delivered logistics extraction and comparison features and owned frontend delivery for seven production reporting screens. The reporting backend and source data were shared team work.',
     links: [{ href: '/case-studies/logistics-quote-comparison/', label: 'Logistics case study' }, { href: '/case-studies/pos-saas-reporting/', label: 'POS reporting case study' }],
+  },
+  {
+    q: 'Does Sheraz have team lead experience?',
+    a: 'Yes. Sheraz is Team Lead at Epicmetry, promoted from Senior Full-Stack Engineer. He leads the engineering team across multiple projects, and his work there also includes hands-on frontend and integration delivery.',
+    links: [{ href: '/about/#experience', label: 'Work history' }],
   },
   {
     q: 'Can Sheraz build and maintain a SaaS product?',
@@ -115,7 +163,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'What AI and backend systems does Sheraz work on?',
-    a: 'His AI work includes document ingestion, extraction and retrieval (RAG) inside existing products. On the backend he builds APIs, integrations and real-time session recovery.',
+    a: 'His AI work includes voice assistants connected to phone providers, and document extraction and retrieval (RAG) with page-level citations. On the backend he builds APIs, integrations and real-time session recovery.',
     links: [{ href: '/services/ai-integration/', label: 'AI integration' }],
   },
   {
@@ -141,11 +189,13 @@ export const faqs: Faq[] = [
 export const askExamples = [
   'Has he worked with Laravel?',
   'What did he own on the POS project?',
-  'Can I hire him directly?',
+  'Is he open to full-time roles?',
   'Does he know COBOL?',
 ];
 
 export const hireFaqs: Faq[] = [
+  { q: 'Is Sheraz open to full-time remote jobs?', a: 'Yes. He is available for full-time remote roles with companies anywhere in the world, as well as remote contracts. Send the role, the team’s time zone and the hiring steps by email or through the form on this page.' },
+  { q: 'What roles fit Sheraz best?', a: 'Senior full-stack engineer, team lead, backend or systems engineer, and AI integration engineer. His current role is Team Lead at Epicmetry.' },
   { q: 'Can I hire Sheraz as a freelance Next.js or Node.js developer?', a: 'Yes. Sheraz takes freelance and contract work directly, mainly with Next.js, React, TypeScript, Node.js and PostgreSQL. He also has a Fiverr profile with client reviews.' },
   { q: 'Can he join an existing codebase?', a: 'Yes. He works inside existing products: adding a feature, connecting an integration, or fixing a production problem without a rewrite.' },
   { q: 'What if the problem is still unclear?', a: 'Start with paid technical discovery. You get a workflow map, the main risks and a proposed first implementation, and you can decide what to build after that.' },

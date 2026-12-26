@@ -18,8 +18,8 @@ export const metadata: Metadata = pageMetadata({ title: profileTitle, descriptio
 
 const facts = [
   ['Based in', 'Pakistan'],
-  ['Works', 'Remotely, with teams worldwide'],
-  ['Experience', '5+ years in software'],
+  ['Available for', 'Full-time remote roles and contracts, worldwide'],
+  ['Experience', '5+ years, now Team Lead'],
   ['Core stack', 'Next.js, React, TypeScript, Node.js, PostgreSQL, Python'],
 ];
 
@@ -34,11 +34,11 @@ export default function Home() {
 
     <section className="hero shell grid gap-8 pt-6 pb-14 md:grid-cols-[1.45fr_1fr] md:gap-10 md:pt-14 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:pb-20">
       <div className="flex flex-col">
-        <h1 className="text-[2.1rem] sm:text-5xl md:text-[2.6rem] lg:text-5xl xl:text-[4.1rem]">Independent Senior Software &amp; Systems Engineer for Remote Contracts.</h1>
+        <h1 className="text-[2.1rem] sm:text-5xl md:text-[2.6rem] lg:text-5xl xl:text-[4.1rem]">Senior Full-Stack &amp; Systems Engineer for Remote Teams.</h1>
         <p className="mt-6 text-xl font-medium md:text-2xl">I design workflows. I build the systems behind them.</p>
-        <p className="mt-4 max-w-[60ch]">I’m Sheraz Zafar. I build and maintain production SaaS with Next.js and Node.js, and help teams with backend architecture and AI integration. I take on selected remote contracts, subject to availability and time-zone fit.</p>
+        <p className="mt-4 max-w-[60ch]">I’m Sheraz Zafar. I build and maintain production SaaS with Next.js and Node.js, and help teams with backend architecture and AI integration. I’m a team lead at Epicmetry, and I’m open to full-time remote roles and contracts anywhere in the world.</p>
         <div className="mt-8 flex flex-wrap gap-3 md:mb-10">
-          <Button asChild className="h-12 px-6 text-base"><Link href="/hire/">Hire me for remote contract work</Link></Button>
+          <Button asChild className="h-12 px-6 text-base"><Link href="/hire/">Hire me</Link></Button>
           <Button asChild variant="outline" className="border-foreground h-12 px-6 text-base shadow-none"><a href="#case-studies">See the work</a></Button>
         </div>
         <dl className="mt-10 grid gap-x-8 gap-y-4 border-t pt-6 sm:grid-cols-2 md:mt-auto">
@@ -47,7 +47,7 @@ export default function Home() {
       </div>
       <picture className="relative order-first aspect-[16/10] overflow-hidden sm:aspect-[2/1] md:order-none md:aspect-[4/5] md:self-start lg:aspect-auto lg:min-h-[36rem] lg:self-stretch">
         <source media="(max-width: 680px)" srcSet="/assets/sheraz-portrait-720.webp" type="image/webp" />
-        <Image src="/assets/sheraz-portrait-960.webp" alt="Sheraz Zafar, senior software and systems engineer" fill fetchPriority="high" loading="eager" sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover object-[50%_12%] md:object-[50%_20%]" />
+        <Image src="/assets/sheraz-portrait-960.webp" alt="Sheraz Zafar, senior full-stack and systems engineer" fill fetchPriority="high" loading="eager" sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover object-[50%_12%] md:object-[50%_20%]" />
       </picture>
     </section>
 
@@ -55,7 +55,7 @@ export default function Home() {
       <div className="shell grid md:grid-cols-2">
         <div className="py-10 md:border-r md:py-12 md:pr-10 lg:pr-16">
           <h2 className="text-2xl">Recruiters and employers</h2>
-          <p className="mt-3 max-w-[48ch]">Work history, skills and selected projects on one page. Save it as a PDF to share with your team.</p>
+          <p className="mt-3 max-w-[48ch]">I’m open to full-time remote roles worldwide. My work history, skills and education are on one page. Save it as a PDF to share with your team.</p>
           <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2"><Link href="/about/" className="text-link underline underline-offset-4">View work history</Link><a href={profileLinks.linkedin} className="text-link underline underline-offset-4">LinkedIn profile</a></p>
         </div>
         <div className="border-t py-10 md:border-t-0 md:py-12 md:pl-10 lg:pl-16">
@@ -116,7 +116,7 @@ export default function Home() {
       <div className="shell grid gap-10 py-20 md:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <div>
           <h2 id="services-heading" className="text-4xl md:text-[2.75rem]">What you can hire me for</h2>
-          <p className="mt-5">Start with a paid technical discovery, one scoped feature, or a focused production investigation. We agree on scope, communication and handover before I begin.</p>
+          <p className="mt-5">I’m open to full-time roles. For contract work, start with a paid technical discovery, one scoped feature, or a focused production investigation. We agree on scope, communication and handover before I begin.</p>
           <p className="mt-5"><Link href="/hire/" className="text-link underline underline-offset-4">How hiring me works</Link></p>
         </div>
         <ul>
@@ -158,6 +158,6 @@ export default function Home() {
       <FaqList faqs={faqs} />
     </section>
 
-    <ContactSection id="contact" source="home" title="Tell me what’s hard right now" intro="A few sentences about the product and the problem are enough. I’ll reply by email to discuss fit and next steps." />
+    <ContactSection id="contact" source="home" title="Tell me what’s hard right now" intro="A few sentences about the role or the project are enough. I’ll reply by email to discuss fit and next steps." />
   </main>;
 }

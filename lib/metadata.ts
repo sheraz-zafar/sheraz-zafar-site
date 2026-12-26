@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { siteUrl } from './site';
 
-export const socialImage = { url: `${siteUrl}/assets/social-card.png`, width: 1200, height: 630, alt: 'Sheraz Zafar, independent senior software and systems engineer' };
+export const socialImage = { url: `${siteUrl}/assets/social-card.png`, width: 1200, height: 630, alt: 'Sheraz Zafar, senior full-stack and systems engineer' };
 
 export function pageMetadata({ title, description, path, type = 'website' }: { title: string; description: string; path: string; type?: 'website' | 'article' | 'profile' }): Metadata {
   const url = siteUrl + path;
