@@ -1,130 +1,123 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { personId, websiteId } from '../../../lib/profile';
-import { siteUrl } from '../../../lib/site';
+import { Button } from '@/components/ui/button';
+import { Breadcrumb } from '@/components/site/breadcrumb';
+import { JsonLd } from '@/components/site/json-ld';
+import { breadcrumbs, pageMetadata, socialImage } from '@/lib/metadata';
+import { personId, websiteId } from '@/lib/profile';
+import { siteUrl } from '@/lib/site';
 
 type CaseMeta = {
   slug: string;
   title: string;
   description: string;
   citation?: string;
+  about?: string[];
+  genre?: string;
 };
 
-function caseUrl(slug: string) {
-  return `${siteUrl}/case-studies/${slug}/`;
-}
+const casePath = (slug: string) => `/case-studies/${slug}/`;
 
 export function evidenceCaseMetadata({ slug, title, description }: CaseMeta): Metadata {
-  const url = caseUrl(slug);
-  const pageTitle = `${title} | Sheraz Zafar`;
-  const images = [{ url: `${siteUrl}/assets/sheraz-portrait.png`, alt: 'Sheraz Zafar' }];
-  return {
-    title: pageTitle,
-    description,
-    alternates: { canonical: url },
-    openGraph: { title: pageTitle, description, url, type: 'article', siteName: 'Sheraz Zafar', images },
-    twitter: { card: 'summary', title: pageTitle, description, images },
-  };
+  return pageMetadata({ title: `${title} | Sheraz Zafar`, description, path: casePath(slug), type: 'article' });
 }
 
-export function EvidenceCase({
-  meta, label, lead, boundaryTitle, boundary, tags, children,
-}: {
+export function EvidenceCase({ meta, status, lead, role, stack, boundary, children }: {
   meta: CaseMeta;
-  label: string;
+  /** What this is: client delivery, open source, prototype or analysis. */
+  status: string;
   lead: string;
-  boundaryTitle: string;
+  role: string;
+  stack: string;
+  /** What the page does not prove. */
   boundary: string;
-  tags: string[];
   children: ReactNode;
 }) {
-  const url = caseUrl(meta.slug);
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'TechArticle', '@id': url + '#article', url, headline: meta.title,
-        description: meta.description, mainEntityOfPage: url,
-        author: { '@type': 'Person', '@id': personId, name: 'Sheraz Zafar', url: siteUrl + '/' },
-        isPartOf: { '@id': websiteId },
-        ...(meta.citation ? { citation: meta.citation } : {}),
-      },
-      {
-        '@type': 'BreadcrumbList', '@id': url + '#breadcrumbs', itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/' },
-          { '@type': 'ListItem', position: 2, name: meta.title, item: url },
-        ],
-      },
-    ],
-  };
-
-  return <main className="case-page">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
-    <header className="case-masthead">
-      <Link className="case-brand" href="/">/ SHERAZ ZAFAR</Link>
-      <nav aria-label="Case study navigation">
-        <Link href="/#case-studies">Case studies</Link>
-        <Link href="/hire/">Hire &amp; engagements</Link>
-        <Link className="case-nav-cta" href="/#contact">Discuss a project ↗</Link>
-      </nav>
-    </header>
-    <header className="case-hero">
-      <div className="case-hero-copy">
-        <nav aria-label="Breadcrumb"><Link className="case-back" href="/">Home</Link> / <span aria-current="page">Case study</span></nav>
-        <p className="case-eyebrow">{label}</p>
-        <h1>{meta.title}</h1>
-        <p className="case-eyebrow">By <Link href="/#profile" rel="author">Sheraz Zafar</Link></p>
-        <p className="case-lead">{lead}</p>
-        <ul className="case-tags" aria-label="Technologies and topics" style={{listStyle: 'none', margin: 0, padding: 0}}>{tags.map((tag) => <li key={tag}><span>{tag}</span></li>)}</ul>
+  const path = casePath(meta.slug);
+  const url = siteUrl + path;
+  return <main>
+    <JsonLd data={{
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'TechArticle', '@id': url + '#article', url, headline: meta.title,
+          description: meta.description, mainEntityOfPage: url, image: socialImage.url, inLanguage: 'en',
+          author: { '@type': 'Person', '@id': personId, name: 'Sheraz Zafar', url: siteUrl + '/' },
+          isPartOf: { '@id': websiteId },
+          ...(meta.citation && { citation: meta.citation }),
+          ...(meta.about && { about: meta.about }),
+          ...(meta.genre && { genre: meta.genre }),
+        },
+        breadcrumbs(path, [['Work', '/case-studies/'], [meta.title, path]]),
+      ],
+    }} />
+    <article className="shell py-12 md:py-16">
+      <Breadcrumb trail={[{ href: '/case-studies/', label: 'Work' }]} current="Case study" />
+      <header className="mt-8 grid gap-10 pb-14 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
+        <div>
+          <h1 className="text-4xl md:text-[3.5rem]">{meta.title}</h1>
+          <p className="text-muted-foreground mt-5">By <Link href="/about/" rel="author" className="underline underline-offset-4">Sheraz Zafar</Link></p>
+          <p className="mt-6 max-w-[60ch] text-xl">{lead}</p>
+        </div>
+        <dl className="bg-muted space-y-4 self-start p-7">
+          <div><dt className="text-muted-foreground text-sm">What this is</dt><dd className="font-semibold"><mark>{status}</mark></dd></div>
+          <div><dt className="text-muted-foreground text-sm">My part</dt><dd>{role}</dd></div>
+          <div><dt className="text-muted-foreground text-sm">Built with</dt><dd>{stack}</dd></div>
+          <div><dt className="text-muted-foreground text-sm">What it doesn’t prove</dt><dd>{boundary}</dd></div>
+        </dl>
+      </header>
+      {children}
+    </article>
+    <section className="bg-muted">
+      <div className="shell flex flex-col items-start gap-6 py-16 md:flex-row md:items-center md:justify-between">
+        <div><h2 className="text-3xl">Working on something similar?</h2><p className="mt-3 max-w-[56ch]">Share the workflow, what goes wrong, and what is still uncertain. I’ll reply by email.</p></div>
+        <Button asChild className="h-12 px-6 text-base"><Link href="/hire/#project-inquiry" data-analytics-contact="form">Discuss a project</Link></Button>
       </div>
-      <aside className="evidence-banner" aria-label="Evidence status">
-        <span className="evidence-mark">EVIDENCE BOUNDARY</span>
-        <h2>{boundaryTitle}</h2><p>{boundary}</p>
-      </aside>
-    </header>
-    {children}
+    </section>
   </main>;
 }
 
-export function CaseSection({ n, label, title, children }: {
-  n: string; label: string; title: string; children: ReactNode;
-}) {
-  return <section className="business-view">
-    <p className="case-section-kicker">{n} / {label}</p>
-    <div className="business-content"><h2>{title}</h2><div>{children}</div></div>
+export function CaseSection({ id, title, wide = false, children }: { id?: string; title: string; wide?: boolean; children: ReactNode }) {
+  return <section id={id} className={wide ? 'border-t py-10 md:py-12' : 'grid gap-x-16 gap-y-5 border-t py-10 md:py-12 lg:grid-cols-[1fr_2fr]'}>
+    <h2 className="max-w-2xl text-2xl md:text-3xl">{title}</h2>
+    {wide ? <div className="mt-6">{children}</div> : <div className="prose-copy min-w-0">{children}</div>}
   </section>;
 }
 
-export function Architecture({ title, steps }: {
-  title: string;
-  steps: readonly { title: string; detail: string }[];
-}) {
-  return <figure aria-label={title} style={{marginInline: 0}}>
-    <figcaption><strong>{title}</strong></figcaption>
-    <svg aria-hidden="true" viewBox={`0 0 320 ${steps.length * 62 - 8}`} width="320" height={steps.length * 62 - 8} style={{display: 'block', maxWidth: '100%', marginBlockStart: '1rem'}}>
+export function Points({ items }: { items: readonly { title: string; body: string }[] }) {
+  return <dl className="space-y-6">{items.map(({ title, body }) => <div key={title}><dt className="text-lg font-semibold">{title}</dt><dd className="mt-1">{body}</dd></div>)}</dl>;
+}
+
+export function Architecture({ title, steps }: { title: string; steps: readonly { title: string; detail: string }[] }) {
+  return <figure aria-label={title}>
+    <svg aria-hidden="true" viewBox={`0 0 320 ${steps.length * 62 - 8}`} width="320" height={steps.length * 62 - 8} className="max-w-full">
       {steps.map((step, i) => <g key={step.title} transform={`translate(0 ${i * 62})`}>
-        <rect x="8" y="1" width="304" height="45" rx="8" fill="none" stroke="currentColor" opacity="0.55"/>
-        <text x="160" y="28" textAnchor="middle" fill="currentColor" fontSize="14">{step.title}</text>
-        {i < steps.length - 1 && <path d="M160 46v13m-4-5 4 5 4-5" stroke="currentColor" fill="none"/>}
+        <rect x="1" y="1" width="318" height="45" rx="4" fill="#f1f4f8" stroke="#18213b"/>
+        <text x="16" y="29" fill="currentColor" fontSize="15" fontWeight="600">{step.title}</text>
+        {i < steps.length - 1 && <path d="M24 46v13m-4-5 4 5 4-5" stroke="currentColor" fill="none"/>}
       </g>)}
     </svg>
-    <ol style={{paddingInlineStart: '1.5rem', marginBlockEnd: 0}}>
-      {steps.map((step) => <li key={step.title} style={{paddingBlock: '0.35rem'}}><strong>{step.title}:</strong> {step.detail}</li>)}
-    </ol>
+    <ol className="mt-6">{steps.map((step) => <li key={step.title}><strong>{step.title}:</strong> {step.detail}</li>)}</ol>
+    <figcaption className="text-muted-foreground mt-4 text-sm">{title}</figcaption>
   </figure>;
 }
 
+const cases = [
+  ['logistics-quote-comparison', 'Logistics quote comparison'],
+  ['pos-saas-reporting', 'Production POS reporting'],
+  ['cited-document-retrieval', 'Cited document retrieval reference'],
+  ['realtime-session-recovery', 'Realtime session recovery lab'],
+  ['wildlife-detection', 'Wildlife detection prototype'],
+  ['order-inventory-consistency', 'Payment and inventory analysis'],
+];
+
 export function RelatedCases({ service, serviceName, current }: { service: string; serviceName: string; current: string }) {
-  return <nav aria-label="Related engineering work">
+  return <CaseSection title="Related work">
     <ul>
-      <li><Link href={service}>{serviceName} ↗</Link></li>
-      {current !== 'logistics-quote-comparison' && <li><Link href="/case-studies/logistics-quote-comparison/">Logistics quote comparison ↗</Link></li>}
-      {current !== 'cited-document-retrieval' && <li><Link href="/case-studies/cited-document-retrieval/">Cited document retrieval reference ↗</Link></li>}
-      {current !== 'realtime-session-recovery' && <li><Link href="/case-studies/realtime-session-recovery/">Realtime session recovery lab ↗</Link></li>}
-      <li><Link href="/case-studies/pos-saas-reporting/">Production POS reporting case study ↗</Link></li>
-      <li><Link href="/case-studies/wildlife-detection/">Wildlife detection prototype case study ↗</Link></li>
-      <li><Link href="/hire/">Discuss a remote engineering engagement ↗</Link></li>
+      <li><Link href={service}>{serviceName}</Link></li>
+      {cases.filter(([slug]) => slug !== current).map(([slug, name]) => <li key={slug}><Link href={casePath(slug)}>{name}</Link></li>)}
+      <li><Link href="/hire/">Hire me for a remote contract</Link></li>
     </ul>
-  </nav>;
+  </CaseSection>;
 }

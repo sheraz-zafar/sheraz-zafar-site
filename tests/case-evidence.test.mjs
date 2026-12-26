@@ -38,7 +38,7 @@ test('statically built evidence pages include canonicals, architecture and attri
     const path = `/case-studies/${slug}/`;
     const canonical = host + path;
     const html = await readFile(new URL(`case-studies/${slug}.html`, root), 'utf8');
-    assert.match(html, /<h1>/);
+    assert.match(html, /<h1[^>]*>/);
     assert.match(html, /<figure[^>]+aria-label=/);
     assert.match(html, /<figure[\s\S]+?<svg/);
     assert.ok(html.includes(`rel="canonical" href="${canonical}"`));

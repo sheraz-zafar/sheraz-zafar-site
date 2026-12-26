@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { initializeAnalytics, isAnalyticsConfigured, trackAnalyticsEvent, trackContactClickFromTarget, updateAnalyticsConsent } from '../lib/analytics.mjs';
 import type { AnalyticsEvent } from '../lib/analytics.mjs';
-import styles from './analytics.module.css';
+import { Button } from '@/components/ui/button';
 
 const consentKey = 'sheraz-analytics-consent-v1';
 const provider = process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER;
@@ -58,10 +58,10 @@ export function Analytics() {
   }
 
   return <>
-    {consent !== null && !showPreferences && <button className={styles.preferences} type="button" onClick={() => setShowPreferences(true)}>Analytics preferences</button>}
-    {(consent === null || showPreferences) && <aside className={styles.notice} aria-label="Analytics preferences">
+    {consent !== null && !showPreferences && <Button variant="outline" size="sm" className="no-print fixed right-4 bottom-4 z-30" type="button" onClick={() => setShowPreferences(true)}>Analytics preferences</Button>}
+    {(consent === null || showPreferences) && <aside className="no-print bg-background fixed right-4 bottom-4 z-30 w-[min(28rem,calc(100vw-2rem))] rounded-md border p-5 text-sm shadow-lg" aria-label="Analytics preferences">
       <p>Optional site analytics help measure visits and successful inquiries. Form details are never sent to analytics.</p>
-      <div><button type="button" onClick={() => chooseConsent('rejected')}>Reject analytics</button><button type="button" onClick={() => chooseConsent('accepted')}>Allow analytics</button></div>
+      <div className="mt-4 flex flex-wrap gap-2"><Button variant="outline" type="button" onClick={() => chooseConsent('rejected')}>Reject analytics</Button><Button variant="outline" type="button" onClick={() => chooseConsent('accepted')}>Allow analytics</Button></div>
     </aside>}
   </>;
 }

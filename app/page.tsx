@@ -1,101 +1,157 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
-import { ArrowDownRight, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { GitHubMark, LinkedInMark } from '../components/brand-icons';
-import { ContactForm } from '../components/contact-form';
-import { profileLinks, profileRole, profileStructuredData } from '../lib/profile';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { AskPanel } from '@/components/site/ask-panel';
+import { ContactSection } from '@/components/site/contact-section';
+import { JsonLd } from '@/components/site/json-ld';
+import { WorkList } from '@/components/site/work-list';
+import { faqs, journey, projects } from '@/lib/content';
+import { pageMetadata } from '@/lib/metadata';
+import { profileDescription, profileLinks, profileStructuredData, profileTitle } from '@/lib/profile';
+import { serviceList } from '@/lib/services';
+import { compareFixtureQuotes, formatFixtureUSD, syntheticQuotes } from './case-studies/logistics-quote-comparison/quote-fixture';
 
+export const metadata: Metadata = pageMetadata({ title: profileTitle, description: profileDescription, path: '/', type: 'profile' });
 
-
-const caseStudies = [
-  { label: 'Computer vision · Implemented prototype', title: 'Turn camera detections into reviewable events', summary: 'Follow the detection, recording, and review pipeline built with YOLO, FastAPI, and Next.js. Production deployment is not claimed.', href: '/case-studies/wildlife-detection/' },
-  { label: 'Data workflows · Anonymized client delivery', title: 'Compare logistics quotes on a like-for-like basis', summary: 'See how I separated document extraction from deterministic quote comparison. The walkthrough uses fictional quotes.', href: '/case-studies/logistics-quote-comparison/' },
-  { label: 'Real-time systems · Open-source lab', title: 'Keep real-time sessions recoverable', summary: 'See how a WebSocket client refreshes an expired token, reconnects, and restores the right session.', href: '/case-studies/realtime-session-recovery/' },
-  { label: 'Document intelligence · Open-source reference', title: 'Return document answers with citations', summary: 'Inspect retrieval, stable evidence links, and examples where the system abstains.', href: '/case-studies/cited-document-retrieval/' },
-  { label: 'Systems architecture · Synthetic reference', title: 'Keep tenant data and subscription jobs isolated', summary: 'Run the Next.js and PostgreSQL workspace to check tenant boundaries, roles, duplicate billing callbacks, and job recovery.', href: 'https://github.com/sheraz-zafar/saas-reliability-reference' },
-  { label: 'Operational reporting · Production frontend', title: 'Reporting for a multi-location POS', summary: 'Seven admin reporting screens with filters and CSV exports. See the frontend work I owned and a separate runnable reporting check.', href: '/case-studies/pos-saas-reporting/' },
-  { label: 'Interactive engineering analysis', title: 'Keep stock and orders consistent', summary: 'Explore what happens when a payment callback is delayed or repeated while the last item is reserved.', href: '/case-studies/order-inventory-consistency/' },
+const facts = [
+  ['Based in', 'Pakistan'],
+  ['Works', 'Remotely, with teams worldwide'],
+  ['Experience', '5+ years in software'],
+  ['Core stack', 'Next.js, React, TypeScript, Node.js, PostgreSQL, Python'],
 ];
 
-const projects = [
-  { n: '01', name: 'Wildlife detection pipeline', kind: 'Computer vision · Edge workflows', state: 'Implemented prototype · no deployment claim', summary: 'Camera-to-event workflows connecting detection, video capture, event review, notifications, and stored evidence.', role: 'Designed pipeline behavior and investigated detection thresholds, false positives, camera control, and deployment constraints.', stack: 'Python / YOLO / FFmpeg / Docker / Camera workflows', href: '/case-studies/wildlife-detection/' },
-  { n: '02', name: 'Partner operations portal', kind: 'Enterprise workflow · Delivery coordination', state: 'Product delivery · generalized', summary: 'Partner onboarding, role-based access, knowledge resources, support workflows, and administrative surfaces.', role: 'Coordinated implementation decisions and delivery quality while contributing to the product workflow.', stack: 'Next.js / APIs / RBAC / Admin workflows' },
-  { n: '03', name: 'AI knowledge systems', kind: 'Applied AI · Retrieval', state: 'Reported · client details generalized', summary: 'Document intelligence workflows that turn PDFs and business files into structured, searchable context for practical product experiences.', role: 'Implemented ingestion, extraction, retrieval, and AI integrations across existing products and client systems.', stack: 'Python / LangChain / Pinecone / OpenAI / RAG', href: '/case-studies/cited-document-retrieval/' },
-  { n: '04', name: 'Logistics comparison workflow', kind: 'SaaS · Data integration', state: 'Independent engagement · generalized', summary: 'A workflow for ingesting PDF and spreadsheet data, comparing logistics options, and preparing usable follow-up.', role: 'Delivered deterministic comparison and extraction features across a client product workflow.', stack: 'Web application / PDF & Excel ingestion / AI extraction', href: '/case-studies/logistics-quote-comparison/' },
-  { n: '05', name: 'Multi-location POS reporting', kind: 'Client product work · SaaS', state: 'Production frontend work · Anonymized', summary: 'Admin and merchant reporting workflows for a production point-of-sale platform.', role: 'Owned frontend delivery for seven admin reports, including filters and CSV exports.', stack: 'Reporting UI / API integration / CSV exports', href: '/case-studies/pos-saas-reporting/' },
-];
-
-const investigations = [
-  ['01 / CONCURRENCY', 'When the browser makes overlapping requests', 'Stale responses, token refresh races, and cache refetches can overwrite newer UI state. The useful work is tracing request ownership, cancellation, retry boundaries, and the exact source of truth.'],
-  ['02 / RETRIEVAL', 'When AI answers need business context', 'Document retrieval quality depends on ingestion, chunking, metadata, retrieval strategy, and the product workflow around the model—not only the model call.'],
-  ['03 / OPERATIONS', 'When a job restarts halfway through', 'Queue retries and worker restarts demand idempotent effects, observable progress, and recovery paths operators can trust. These patterns recur across data processing and product automation.'],
-  ['04 / CONSISTENCY', 'When payment and inventory state diverge', 'Reservation, payment, and inventory transitions create failure windows. The investigation centers on explicit state transitions, idempotent callbacks, safe release rules, and reconciliation. Public notes describe the engineering problem; they do not claim a universal fix.'],
-];
-
-const journey = [
-  ['Nov 2024 – Nov 2026', 'Epicmetry', 'Senior Full-Stack Engineer', 'Enterprise partner operations, camera-monitoring interfaces, multilingual sports frontend, and operational reporting.'],
-  ['Oct 2023 — Apr 2025', 'Voho Ltd', 'Full-Stack AI Engineer', 'AI-integrated SaaS, document intelligence, retrieval workflows, communication integrations, and realtime product features.'],
-  ['2022 — 2023', 'Playeon', 'Full-Stack Developer', 'Production web applications, frontend and backend features, API integrations, and database-backed product workflows.'],
-  ['2021 – Present · concurrent', 'Independent client work', 'Product & Systems Engineer', 'Remote engagements spanning SaaS, AI workflows, data integrations, automation, and product delivery. Engagements overlap with employment and are not added as separate full-time tenure.'],
-];
-
-const capabilities = [
-  ['Product & SaaS engineering', 'Requirements, domain workflows, multi-tenant product surfaces, and end-to-end feature delivery.'],
-  ['Backend systems & APIs', 'Node.js, NestJS, Laravel/PHP, Python/Django, REST APIs, integrations, and application boundaries.'],
-  ['AI applications & retrieval', 'OpenAI APIs, LangChain, Pinecone, RAG, document intelligence, extraction, and agent workflows.'],
-  ['Real-time & event workflows', 'WebSockets, Socket.IO, WebRTC, SSE, queues, Redis Pub/Sub, webhooks, and recovery behavior.'],
-  ['Data & persistence', 'PostgreSQL, MongoDB, Redis, Prisma, TypeORM, relational modeling, and cross-system data flows.'],
-  ['Cloud & reliability', 'Docker, Linux, Nginx, AWS/Azure, deployment pipelines, production debugging, and operational handover.'],
-  ['Additional languages and mobile frameworks', 'I also work with Go and Rust for backend and systems development, and Kotlin, React Native, and Flutter for mobile development.'],
-];
-
-const engagements = [
-  ['Product engineering', 'Own a defined product area from technical discovery through implementation and handover.', '/services/product-engineering/'],
-  ['Complex feature delivery', 'Build cross-layer workflows involving APIs, permissions, queues, realtime updates, or external services.', '/services/production-reliability/'],
-  ['AI integration', 'Add retrieval, extraction, or model-assisted workflows to an existing product with clear system boundaries.', '/services/ai-integration/'],
-  ['Technical discovery', 'Review a product problem, map constraints and risks, and provide an actionable implementation direction.', '/services/product-engineering/'],
-  ['Modernization & reliability', 'Investigate a production issue or aging system and deliver a bounded improvement plan or implementation.', '/services/production-reliability/'],
-];
+const featured = ['Logistics quote comparison', 'Realtime session recovery'];
 
 export default function Home() {
+  const totals = compareFixtureQuotes(syntheticQuotes);
+  const rest = projects.filter(({ name }) => !featured.includes(name));
+
   return <main id="top">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileStructuredData) }} />
+    <JsonLd data={profileStructuredData} />
 
-    <section className="hero"><div className="hero-copy"><p className="hero-overline">{profileRole} <span aria-hidden="true">·</span> Pakistan / Worldwide</p><h1 className="hero-contract-title">Independent Senior Software &amp; Systems Engineer for Remote Contracts.</h1><p className="hero-creative-line">I design workflows. I build the systems behind them.</p><p className="hero-summary">I’m Sheraz Zafar, an independent senior software and systems engineer based in Pakistan. I take on selected remote contracts with teams worldwide, subject to availability and time-zone fit. I build and maintain production SaaS with Next.js and Node.js, and help teams with backend architecture and AI integration.</p><div className="hero-ctas"><a className="cta-primary" href="/hire/">Hire me for remote contract work <ArrowRight size={16} aria-hidden="true"/></a><a className="cta-secondary" href="#case-studies">Explore case studies <ArrowDownRight size={16}/></a></div><div className="hero-proof"><span>5+ YEARS IN SOFTWARE</span><span>PRODUCT ENGINEERING · APPLIED AI · PRODUCTION SYSTEMS</span><span>DESIGN TO PRODUCTION</span></div></div><div className="hero-visual hero-portrait"><picture className="portrait-picture"><source media="(max-width: 680px)" srcSet="/assets/sheraz-portrait-720.webp" type="image/webp"/><Image src="/assets/sheraz-portrait-960.webp" alt="Sheraz Zafar, product and systems engineer" fill fetchPriority="high" loading="eager" sizes="(max-width: 680px) 85vw, 42vw" className="portrait-image"/></picture><div className="portrait-caption">SHERAZ ZAFAR<br/>{profileRole.toUpperCase()}</div><span className="portrait-index">PAKISTAN / WORLDWIDE</span></div></section>
-
-    <section className="portfolio-evidence" id="case-studies" aria-labelledby="evidence-heading">
-      <div className="evidence-heading"><h2 id="evidence-heading">See how I work</h2><p>Computer vision, real-time systems, document intelligence, and client delivery. Each case distinguishes production work from prototypes and runnable examples.</p></div>
-      <div className="evidence-cards">{caseStudies.map(study => <article key={study.href}>
-        <p className="evidence-label">{study.label}</p>
-        <h3><a href={study.href}>{study.title} <ArrowUpRight size={18} aria-hidden="true"/></a></h3>
-        <p>{study.summary}</p>
-      </article>)}</div>
+    <section className="hero shell grid gap-10 pt-10 pb-16 md:pt-14 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:pb-20">
+      <div className="flex flex-col">
+        <h1 className="text-[2.35rem] sm:text-5xl xl:text-[4.1rem]">Independent Senior Software &amp; Systems Engineer for Remote Contracts.</h1>
+        <p className="mt-6 text-xl font-medium md:text-2xl">I design workflows. I build the systems behind them.</p>
+        <p className="mt-4 max-w-[60ch]">I’m Sheraz Zafar. I build and maintain production SaaS with Next.js and Node.js, and help teams with backend architecture and AI integration. I take on selected remote contracts, subject to availability and time-zone fit.</p>
+        <div className="mt-8 flex flex-wrap gap-3 lg:mb-10">
+          <Button asChild className="h-12 px-6 text-base"><Link href="/hire/">Hire me for remote contract work</Link></Button>
+          <Button asChild variant="outline" className="border-foreground h-12 px-6 text-base shadow-none"><a href="#case-studies">See the work</a></Button>
+        </div>
+        <dl className="mt-10 grid gap-x-8 gap-y-4 border-t pt-6 sm:grid-cols-2 lg:mt-auto">
+          {facts.map(([term, detail]) => <div key={term}><dt className="text-muted-foreground text-sm">{term}</dt><dd className="font-medium">{detail}</dd></div>)}
+        </dl>
+      </div>
+      <picture className="relative order-first aspect-square overflow-hidden sm:aspect-[4/3] lg:order-none lg:aspect-auto lg:min-h-[36rem]">
+        <source media="(max-width: 680px)" srcSet="/assets/sheraz-portrait-720.webp" type="image/webp" />
+        <Image src="/assets/sheraz-portrait-960.webp" alt="Sheraz Zafar, senior software and systems engineer" fill fetchPriority="high" loading="eager" sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover object-[50%_20%]" />
+      </picture>
     </section>
 
-    <section className="statement-band" id="profile" aria-labelledby="profile-heading">
-      <span className="section-index">01 / ENGINEER PROFILE</span>
-      <h2 id="profile-heading">About Sheraz Zafar</h2>
-      <p>I build SaaS workflows, backend systems, and applied AI features for remote teams. My work spans product design, implementation and production support, with a clear boundary between my ownership and team delivery.</p>
+    <AskPanel />
+
+    <section className="shell py-20 md:py-28" id="case-studies" aria-labelledby="work-heading">
+      <h2 id="work-heading" className="max-w-3xl text-4xl md:text-[3.25rem]">Client work and code you can run yourself</h2>
+      <p className="mt-5 max-w-[62ch]">Every project says what it is: delivered client work, open source, prototype or analysis. Client names stay private.</p>
+
+      <article className="mt-14 grid items-center gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+        <div>
+          <h3 className="text-2xl md:text-3xl"><Link href="/case-studies/logistics-quote-comparison/" className="decoration-link decoration-2 underline-offset-4 hover:underline">The cheapest quote was missing a fee</Link></h3>
+          <p className="mt-4">A logistics client compared quotes that arrived as PDFs and spreadsheets. I built the extraction and the comparison rules. When a charge is missing, the quote goes to a person instead of winning on price.</p>
+          <p className="text-muted-foreground mt-4">Client delivery, anonymized. The figures here are fictional.</p>
+        </div>
+        <div className="bg-muted min-w-0 p-5 md:p-8">
+          <Table className="text-base">
+            <TableCaption className="text-left">Fictional quotes for one shipment, in USD</TableCaption>
+            <TableHeader><TableRow><TableHead scope="col">Quote</TableHead><TableHead scope="col" className="text-right">Freight</TableHead><TableHead scope="col" className="text-right">Surcharge</TableHead><TableHead scope="col" className="text-right">Total</TableHead></TableRow></TableHeader>
+            <TableBody>{syntheticQuotes.map((quote, i) => {
+              const { total } = totals[i];
+              return <TableRow key={quote.supplier} className="tabular-nums">
+                <TableHead scope="row">{quote.supplier}</TableHead>
+                <TableCell className="py-3 text-right">{formatFixtureUSD(quote.freight)}</TableCell>
+                <TableCell className="py-3 text-right">{quote.surcharge === null ? 'Missing' : formatFixtureUSD(quote.surcharge)}</TableCell>
+                <TableCell className="py-3 text-right font-semibold">{total === null ? <mark>Needs review</mark> : formatFixtureUSD(total)}</TableCell>
+              </TableRow>;
+            })}</TableBody>
+          </Table>
+        </div>
+      </article>
+
+      <article className="mt-16 grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+        <dl className="bg-muted order-last grid gap-px p-5 md:p-8 lg:order-first">
+          {[['Socket', 'Connected', false], ['Token', 'Refreshed', false], ['Session', 'Waiting for the server to accept it', true], ['Show the user', 'Reconnecting, not “live”', false]].map(([term, state, pending]) => (
+            <div key={String(term)} className="flex flex-wrap justify-between gap-x-6 border-b py-3 last:border-0"><dt className="text-muted-foreground">{term}</dt><dd className="font-semibold">{pending ? <mark>{state}</mark> : state}</dd></div>
+          ))}
+        </dl>
+        <div>
+          <h3 className="text-2xl md:text-3xl"><Link href="/case-studies/realtime-session-recovery/" className="decoration-link decoration-2 underline-offset-4 hover:underline">Connected, but signed out</Link></h3>
+          <p className="mt-4">A WebSocket can reopen while the session behind it is dead. This lab shows how a client refreshes the token, reconnects, and only says “connected” once the current session is accepted.</p>
+          <p className="text-muted-foreground mt-4">Open-source simulation with tests. Not a customer deployment.</p>
+        </div>
+      </article>
+
+      <h3 className="mt-20 mb-6 text-2xl">More work</h3>
+      <WorkList projects={rest} heading="h4" />
     </section>
 
-    <section className="work-section" id="work"><div className="section-heading"><div><span className="section-index">02 / ENGINEERING WORK</span><h2>Selected systems<br/><em>and product work.</em></h2></div><p>These projects reflect the kinds of problems I have worked on. Names and details are generalized where the underlying work is confidential; descriptions focus on my contribution without exposing client-specific plans.</p></div><div className="work-list">{projects.map(p=><article className="work-row" key={p.n}><div className="work-number">{p.n}</div><div className="work-main"><div className="work-meta"><span>{p.kind}</span><span>{p.state}</span></div><h3>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3><p className="work-summary">{p.summary}</p><div className="work-detail"><p><b>My contribution</b>{p.role}</p><p><b>Systems &amp; tools</b>{p.stack}</p></div></div><span className="work-divider" aria-hidden="true"/></article>)}</div><p className="confidentiality-note"><span>CONFIDENTIALITY</span>Client and product names are generalized. Project summaries describe my work without sharing private plans, customer data, or proprietary implementation details.</p></section>
+    <section className="border-t" id="services" aria-labelledby="services-heading">
+      <div className="shell grid gap-10 py-20 md:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+        <div>
+          <h2 id="services-heading" className="text-4xl md:text-[2.75rem]">What you can hire me for</h2>
+          <p className="mt-5">Start with a paid technical discovery, one scoped feature, or a focused production investigation. We agree on scope, communication and handover before I begin.</p>
+          <p className="mt-5"><Link href="/hire/" className="text-link underline underline-offset-4">How hiring me works</Link></p>
+        </div>
+        <ul>
+          {serviceList.map(({ name, href, short }) => (
+            <li key={href} className="border-b py-7 first:pt-0 last:border-0">
+              <h3 className="text-2xl"><Link href={href} className="decoration-link decoration-2 underline-offset-4 hover:underline">{name}</Link></h3>
+              <p className="mt-2 max-w-[60ch]">{short}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
 
-    <section className="investigations-section" id="investigations"><div className="section-heading inverse"><div><span className="section-index">03 / ENGINEERING INVESTIGATIONS</span><h2>Hard problems<br/><em>leave traces.</em></h2></div><p>Short field notes on the failure modes and decisions that matter in production. Each describes a recurring engineering problem, not a claim that every instance was resolved the same way.</p></div><div className="investigation-list">{investigations.map(([tag,title,body])=><article className="investigation-row" key={tag}><span className="investigation-tag">{tag}</span><div><h3>{title}</h3><p>{body}</p></div></article>)}</div></section>
+    <section className="bg-primary text-primary-foreground" id="journey" aria-labelledby="journey-heading">
+      <div className="shell grid gap-10 py-20 md:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-20" id="profile">
+        <div>
+          <h2 id="journey-heading" className="text-4xl md:text-[2.75rem]">About Sheraz Zafar</h2>
+          <p className="mt-5 text-white/85">I started in full-stack product work and moved toward the places where product decisions and system behavior meet. I like clear state, honest failure messages, and code the next engineer can maintain.</p>
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            <li><Link href="/about/" className="underline underline-offset-4">Full profile and skills</Link></li>
+            <li><a href={profileLinks.linkedin} className="underline underline-offset-4">LinkedIn</a></li>
+            <li><a href={profileLinks.github} className="underline underline-offset-4">GitHub</a></li>
+            <li><a href={profileLinks.fiverr} className="underline underline-offset-4">Fiverr reviews</a></li>
+          </ul>
+        </div>
+        <ol>
+          {journey.map(({ dates, company, role, body }) => (
+            <li key={company} className="grid gap-x-8 gap-y-1 border-b border-white/25 py-6 first:pt-0 last:border-0 sm:grid-cols-[9rem_1fr]">
+              <p className="text-white/75">{dates}</p>
+              <div><h3 className="text-xl">{role}, {company}</h3><p className="mt-2 text-white/85">{body}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
 
+    <section className="shell grid gap-10 py-20 md:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-20" id="questions" aria-labelledby="questions-heading">
+      <h2 id="questions-heading" className="text-4xl md:text-[2.75rem]">Questions people ask before hiring</h2>
+      <div className="border-t">
+        {faqs.map(({ q, a, links }) => (
+          <details key={q} className="group border-b">
+            <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">{q}<span aria-hidden="true" className="text-muted-foreground text-2xl leading-none font-normal group-open:rotate-45">+</span></summary>
+            <div className="max-w-[65ch] pb-6">
+              <p>{a}</p>
+              {links && <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1">{links.map(({ href, label }) => <Link key={href} href={href} className="text-link underline underline-offset-4">{label}</Link>)}</p>}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
 
-
-    <section className="architecture-section" id="architecture"><div className="section-heading"><div><span className="section-index">04 / SYSTEMS &amp; ARCHITECTURE</span><h2>Make the flow<br/><em>visible.</em></h2></div><p>A high-level view of a documented AI knowledge workflow. It shows product boundaries and data movement without pretending to describe a specific client’s full deployment topology.</p></div><div className="architecture-board"><div className="arch-topline"><span>REFERENCE FLOW / AI KNOWLEDGE WORKFLOW</span><span>ILLUSTRATIVE SYSTEM VIEW</span></div><div className="arch-flow"><div className="arch-group"><span className="arch-group-label">INPUTS</span><div className="arch-node">Documents<br/><small>PDF · business files</small></div><div className="arch-node">Product data<br/><small>structured context</small></div></div><div className="arch-arrow">→</div><div className="arch-node arch-stage">Ingestion<br/><small>parse · normalize</small></div><div className="arch-arrow">→</div><div className="arch-node arch-stage">Retrieval<br/><small>metadata · vectors</small></div><div className="arch-arrow">→</div><div className="arch-group"><span className="arch-group-label">PRODUCT USE</span><div className="arch-node arch-accent">Grounded response<br/><small>context · source links</small></div><div className="arch-node">Human review<br/><small>when needed</small></div></div></div><div className="arch-foot"><span>MODEL CALLS SIT INSIDE PRODUCT POLICY</span><span>NO UNSOURCED PERFORMANCE CLAIMS</span></div></div><div className="architecture-legend"><span><i className="legend-dot dot-source"/> Data source</span><span><i className="legend-dot dot-process"/> Processing boundary</span><span><i className="legend-dot dot-human"/> Product or human decision</span></div></section>
-
-    <section className="expertise-section" id="expertise"><div className="section-heading"><div><span className="section-index">05 / ENGINEERING CAPABILITIES</span><h2>Tools follow<br/><em>the system.</em></h2></div><p>Project-backed skills are grouped by the work they support. Additional languages and mobile frameworks are listed separately.</p></div><div className="capability-table">{capabilities.map(([name,desc],i)=><article key={name}><span>0{i+1}</span><h3>{name}</h3><p>{desc}</p></article>)}</div></section>
-
-    <section className="journey-section" id="journey"><div className="section-heading inverse"><div><span className="section-index">06 / PROFESSIONAL JOURNEY</span><h2>Different contexts.<br/><em>One craft.</em></h2></div><p>Employment and independent client engagements overlap in time. This timeline preserves that distinction and avoids adding overlapping periods together.</p></div><div className="journey-list">{journey.map(([date,company,role,body],i)=><article className="journey-row" key={company}><span className="journey-date">{date}</span><div className="journey-marker"><i/></div><div className="journey-content"><span className="journey-company">{company}</span><h3>{role}</h3><p>{body}</p></div><span className="journey-count">0{i+1}</span></article>)}</div></section>
-
-    <section className="about-section"><div className="about-mark"><span className="about-name">Sheraz<br/>Zafar</span><span className="about-role">PRODUCT &amp; SYSTEMS<br/>ENGINEERING</span></div><div><span className="section-index">07 / HOW I WORK</span><h2>Understand the operation.<br/><em>Then engineer the software.</em></h2><p>I started in full-stack product delivery and gradually moved toward the parts of software where product decisions and system behavior meet. I like work where the requirements are real, the constraints are visible, and the people using the system need it to be dependable.</p><p>My default is to make the flow legible: clarify state, name boundaries, keep failure behavior explicit, and leave enough context for another engineer to maintain the result.</p><div className="about-links"><a href={profileLinks.linkedin} target="_blank" rel="noreferrer"><LinkedInMark/> LinkedIn <ArrowUpRight size={13}/></a><a href={profileLinks.github} target="_blank" rel="noreferrer"><GitHubMark/> GitHub <ArrowUpRight size={13}/></a><a href={profileLinks.fiverr} target="_blank" rel="noreferrer">Fiverr reviews <ArrowUpRight size={13}/></a></div></div></section>
-
-    <section className="services-section" id="services"><div className="section-heading"><div><span className="section-index">08 / SERVICES &amp; CONSULTING</span><h2>Useful work,<br/><em>clearly scoped.</em></h2></div><p>Engagements start with a defined problem, expected collaboration, and a clear boundary for delivery. Scope and availability are agreed before work begins.</p></div><p className="engagement-options">Start with a paid technical discovery, a clearly scoped feature, or a bounded production investigation. For ongoing product work, agree the area of ownership, communication cadence, and handover before implementation. <a href="/hire/">See independent engineering contract options →</a></p><div className="service-list">{engagements.map(([title,desc,href],i)=><a className="service-row" href={href} key={title}><span>0{i+1}</span><h3>{title}</h3><p>{desc}</p><ArrowUpRight size={16}/></a>)}</div></section>
-
-    <section className="faq-section" id="questions"><div className="section-heading"><div><span className="section-index">09 / PROJECT QUESTIONS</span><h2>Clear answers<br/><em>before we talk.</em></h2></div><p>A few practical details for teams looking for senior software engineering help. Every engagement starts with the problem and its constraints.</p></div><div className="faq-list"><details><summary>What does Sheraz Zafar build?</summary><p>Sheraz designs and builds SaaS workflows that cross the UI, API, and database. His work includes role-based tools, integrations, backend services, and real-time session recovery. See the <a href="/services/product-engineering/">SaaS product engineering service</a> and the <a href="/case-studies/realtime-session-recovery/">open-source WebSocket session recovery lab</a>.</p></details><details><summary>Does Sheraz Zafar work with remote teams?</summary><p>Yes. Sheraz is based in Pakistan and works remotely with teams worldwide. A project can start with paid technical discovery, a defined feature, or a focused production investigation. See <a href="/hire/">remote contract engagement options</a>.</p></details><details><summary>Can founders and CTOs hire Sheraz as an independent remote contractor?</summary><p>Yes. Founders and CTOs can hire Sheraz directly for selected remote contracts worldwide. He works independently from Pakistan and confirms availability, time-zone overlap, and scope before accepting a project. See <a href="/hire/">how to hire Sheraz for remote contract work</a>.</p></details><details><summary>What engineering work has Sheraz personally owned?</summary><p>Sheraz delivered <a href="/case-studies/logistics-quote-comparison/">logistics extraction and comparison features</a> and owned frontend delivery for <a href="/case-studies/pos-saas-reporting/">seven production reporting screens</a>. The reporting backend and source data were shared team work.</p></details><details><summary>Can Sheraz build and maintain a SaaS product?</summary><p>Yes. He takes on scoped SaaS builds and ongoing improvements, including workflow design, React and Next.js interfaces, Node.js APIs, integrations, and production troubleshooting. <a href="/hire/">Explore SaaS engineering contracts</a> or send a short description of your product and the work you need.</p></details><details><summary>What AI and backend systems does Sheraz work on?</summary><p>His work includes document ingestion and retrieval, backend APIs, and real-time session recovery. The <a href="/case-studies/cited-document-retrieval/">cited document retrieval reference</a> and <a href="/case-studies/realtime-session-recovery/">WebSocket recovery lab</a> show testable designs, not client deployments.</p></details><details><summary>How does Sheraz approach product design?</summary><p>He maps what users and operators need to do, makes complex states clear in the interface, and builds the backend and recovery behavior to support the workflow. His background is in engineering and implementation, not standalone visual design.</p></details><details><summary>What kinds of projects are a good fit?</summary><p>Defined product areas, cross-layer features, integrations, retrieval and document workflows, production investigations, and modernization work where engineering decisions need to account for real operational constraints.</p></details><details><summary>Which technologies does he use?</summary><p>His project experience includes React, Next.js, TypeScript, Node.js, NestJS, Laravel and PHP, Python and Django, PostgreSQL, MongoDB, Redis, Docker, cloud platforms, and applied AI tools such as LangChain and Pinecone. See <a href="#expertise">engineering capabilities</a> for additional languages and mobile frameworks.</p></details><details><summary>Are the portfolio diagrams and case analysis client deployments?</summary><p>Not necessarily. The computer vision case is an implemented prototype, the real-time and retrieval projects are runnable references, and the order consistency analysis is illustrative. Client delivery is labelled separately without exposing deployment details.</p></details><details><summary>How can a team start a conversation?</summary><p>Send a short description of the product, the problem, and what decision or delivery help is needed through the contact form or email. Scope, collaboration, timing, and budget can then be discussed directly.</p></details></div></section>
-
-    <section className="contact-section" id="contact"><div className="contact-top"><div><span className="section-index">10 / CONTACT</span><h2>Tell me what’s<br/><em>hard right now.</em></h2></div><p>If a product workflow, system boundary, or production issue needs a senior engineering perspective, send a short note. I’ll reply by email to discuss fit and next steps.</p></div><div className="contact-layout">{process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL ? <ContactForm/> : <div><h3>Email Sheraz about your project</h3><p>The web form is temporarily unavailable. Send a short note with your stack, the problem, and your timing.</p><a href="mailto:sherazzafar148@gmail.com?subject=Project%20inquiry" data-analytics-contact="email">Open email to Sheraz ↗</a></div>}<aside className="contact-aside"><span>DIRECT CONTACT</span><a href="mailto:sherazzafar148@gmail.com" data-analytics-contact="email">sherazzafar148@gmail.com</a><a href="tel:+923080298369" data-analytics-contact="phone">+92 308 0298369</a><div className="contact-availability"><i/> Open to selected remote engagements</div><p>Pakistan · Working with teams worldwide</p></aside></div></section>
-
+    <ContactSection id="contact" source="home" title="Tell me what’s hard right now" intro="A few sentences about the product and the problem are enough. I’ll reply by email to discuss fit and next steps." />
   </main>;
 }

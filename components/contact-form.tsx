@@ -1,10 +1,13 @@
 'use client';
 
 import { useRef, useState, type FormEvent } from 'react';
-import { Mail } from 'lucide-react';
-import { sendContactRequest } from '../lib/contact-request.mjs';
+import { sendContactRequest } from '@/lib/contact-request.mjs';
 import { trackSuccessfulLead } from './analytics';
-import styles from './contact-form.module.css';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
+import { Textarea } from '@/components/ui/textarea';
 
 type SubmissionState = { kind: 'success' | 'error'; message: string } | null;
 
@@ -57,36 +60,32 @@ export function ContactForm({ source = 'home' }: { source?: 'home' | 'hire' } = 
     idempotencyKey.current = null;
   }
 
+  const control = 'h-11 bg-white text-base md:text-base';
+  const select = (name: string, options: string[], fallback?: string) => (
+    <div className="[&>[data-slot=native-select-wrapper]]:w-full">
+      <NativeSelect id={name} name={name} defaultValue={fallback ?? ''} onChange={resetSubmissionKey} className={control}>
+        {fallback === undefined && <NativeSelectOption value="">Choose a project type</NativeSelectOption>}
+        {options.map((option) => <NativeSelectOption key={option}>{option}</NativeSelectOption>)}
+      </NativeSelect>
+    </div>
+  );
+
   return (
-    <form onSubmit={handleSubmit} className={styles.form}>
-      <div className={styles.honeypot} aria-hidden="true">
+    <form onSubmit={handleSubmit} className="relative grid gap-x-5 gap-y-6 sm:grid-cols-2">
+      <div className="sr-only" aria-hidden="true">
         <label htmlFor="company_website">Leave this field empty</label>
         <input id="company_website" name="company_website" tabIndex={-1} autoComplete="off" />
       </div>
-      <div className="form-row">
-        <label>Your name<input name="name" autoComplete="name" maxLength={120} required placeholder="Name" onChange={resetSubmissionKey}/></label>
-        <label>Work email<input name="email" type="email" autoComplete="email" maxLength={254} required placeholder="you@company.com" onChange={resetSubmissionKey}/></label>
-      </div>
-      <div className="form-row">
-        <label>Company<input name="company" autoComplete="organization" maxLength={160} placeholder="Company (optional)" onChange={resetSubmissionKey}/></label>
-        <label>Project type<select name="project" defaultValue="" onChange={resetSubmissionKey}>
-          <option value="">Choose a project type</option><option>Product engineering</option><option>Complex feature implementation</option><option>AI integration</option><option>Technical discovery</option><option>Modernization or reliability</option><option>Other</option>
-        </select></label>
-      </div>
-      <label>What are you trying to solve?<textarea name="problem" required maxLength={3000} rows={5} placeholder="A few sentences about the product, the problem, and what you need help deciding or building." onChange={resetSubmissionKey}/></label>
-      <div className="form-row">
-        <label>Budget range <small>Optional</small><select name="budget" defaultValue="Prefer not to say" onChange={resetSubmissionKey}>
-          <option>Prefer not to say</option><option>Under $5,000</option><option>$5,000–$15,000</option><option>$15,000–$40,000</option><option>$40,000+</option><option>To be discussed</option>
-        </select></label>
-        <label>Timeline <small>Optional</small><select name="timeline" defaultValue="Flexible / to be discussed" onChange={resetSubmissionKey}>
-          <option>Flexible / to be discussed</option><option>Within 2 weeks</option><option>Within a month</option><option>1–3 months</option><option>Researching options</option>
-        </select></label>
-      </div>
-      <p className="privacy-note">Your inquiry is emailed to Sheraz. You’ll receive a confirmation at the work email you provide. The site does not store form submissions.</p>
-      {status && <p className={`${styles.status} ${status.kind === 'success' ? styles.success : styles.error}`} role={status.kind === 'error' ? 'alert' : 'status'} aria-live="polite">{status.message}</p>}
-      <button className="cta-primary" type="submit" disabled={sending}>
-        {sending ? 'Sending…' : 'Send inquiry'} <Mail size={15}/>
-      </button>
+      <div className="grid gap-2"><Label htmlFor="name">Your name</Label><Input id="name" name="name" autoComplete="name" maxLength={120} required onChange={resetSubmissionKey} className={control} /></div>
+      <div className="grid gap-2"><Label htmlFor="email">Work email</Label><Input id="email" name="email" type="email" autoComplete="email" maxLength={254} required onChange={resetSubmissionKey} className={control} /></div>
+      <div className="grid gap-2"><Label htmlFor="company">Company (optional)</Label><Input id="company" name="company" autoComplete="organization" maxLength={160} onChange={resetSubmissionKey} className={control} /></div>
+      <div className="grid gap-2"><Label htmlFor="project">Project type (optional)</Label>{select('project', ['Product engineering', 'Complex feature implementation', 'AI integration', 'Technical discovery', 'Modernization or reliability', 'Other'])}</div>
+      <div className="grid gap-2 sm:col-span-2"><Label htmlFor="problem">What are you trying to solve?</Label><Textarea id="problem" name="problem" required maxLength={3000} rows={5} placeholder="The product, the problem, and what a useful first result would look like." onChange={resetSubmissionKey} className="min-h-36 bg-white text-base md:text-base" /></div>
+      <div className="grid gap-2"><Label htmlFor="budget">Budget range (optional)</Label>{select('budget', ['Prefer not to say', 'Under $5,000', '$5,000–$15,000', '$15,000–$40,000', '$40,000+', 'To be discussed'], 'Prefer not to say')}</div>
+      <div className="grid gap-2"><Label htmlFor="timeline">Timeline (optional)</Label>{select('timeline', ['Flexible / to be discussed', 'Within 2 weeks', 'Within a month', '1–3 months', 'Researching options'], 'Flexible / to be discussed')}</div>
+      <p className="text-muted-foreground text-sm sm:col-span-2">Your inquiry is emailed to me and you’ll get a confirmation. The site does not store form submissions.</p>
+      {status && <p className={`border-l-4 bg-white px-4 py-3 sm:col-span-2 ${status.kind === 'success' ? 'border-ring' : 'border-destructive text-destructive'}`} role={status.kind === 'error' ? 'alert' : 'status'} aria-live="polite">{status.message}</p>}
+      <Button type="submit" disabled={sending} className="h-12 px-7 text-base sm:col-span-2 sm:w-fit">{sending ? 'Sending…' : 'Send inquiry'}</Button>
     </form>
   );
 }

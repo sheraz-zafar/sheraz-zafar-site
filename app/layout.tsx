@@ -1,68 +1,41 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import type { Metadata, Viewport } from 'next';
+import { Archivo } from 'next/font/google';
 import './globals.css';
-import './brand.css';
 import { siteUrl } from '../lib/site';
 import { Analytics } from '../components/analytics';
+import { SiteFooter } from '../components/site/footer';
+import { SiteHeader } from '../components/site/header';
 import { profileTitle, profileDescription } from '../lib/profile';
 
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' });
+
 export const metadata: Metadata = {
+  // Canonical and social URLs are set per page; a default here would make the
+  // 404 page claim to be the homepage.
   metadataBase: new URL(siteUrl),
   title: profileTitle,
   description: profileDescription,
-  applicationName: 'Sheraz Zafar | SaaS Engineering Portfolio',
+  applicationName: 'Sheraz Zafar',
   icons: { icon: [{ url: '/assets/sz-monogram.svg', type: 'image/svg+xml' }] },
   authors: [{ name: 'Sheraz Zafar', url: siteUrl }],
   creator: 'Sheraz Zafar',
   publisher: 'Sheraz Zafar',
   category: 'technology',
-  alternates: { canonical: '/' },
-  openGraph: { title: profileTitle, description: profileDescription, url: `${siteUrl}/`, siteName: 'Sheraz Zafar', locale: 'en_US', type: 'profile', images: [{ url: '/assets/sheraz-portrait.png', width: 1254, height: 1254, alt: 'Sheraz Zafar, senior full-stack and SaaS engineer' }] },
-  twitter: { card: 'summary_large_image', title: profileTitle, description: profileDescription, images: ['/assets/sheraz-portrait.png'] },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
 };
 
-const navigation = [
-  { label: 'Case studies', href: '/#case-studies' },
-  { label: 'Services', href: '/#services' },
-  { label: 'About', href: '/#profile' },
-];
-
-function Wordmark() {
-  return <Link className="site-wordmark" href="/" aria-label="Sheraz Zafar, home">
-    <img src="/assets/sz-monogram.svg" width="40" height="40" alt="" />
-    <span>Sheraz Zafar<small>Product &amp; Systems Engineering</small></span>
-  </Link>;
-}
-
-function SiteHeader() {
-  return <header className="site-header" id="page-top">
-    <div className="site-inner">
-      <Wordmark />
-      <nav className="site-nav" aria-label="Main navigation">
-        {navigation.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
-      </nav>
-      <Link className="site-cta" href="/hire/" data-analytics-contact="form">
-        Discuss a project <ArrowUpRight size={17} aria-hidden="true" />
-      </Link>
-    </div>
-  </header>;
-}
-
-function SiteFooter() {
-  return <footer className="site-footer">
-    <div className="site-inner">
-      <Wordmark />
-      <nav aria-label="Footer navigation">
-        {navigation.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
-        <a href="https://github.com/sheraz-zafar">GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
-      </nav>
-      <a className="site-top" href="#page-top">Back to top ↑</a>
-    </div>
-  </footer>;
-}
+export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><SiteHeader />{children}<SiteFooter /><Analytics /></body></html>;
+  return (
+    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
+      <body>
+        <a href="#main" className="bg-primary text-primary-foreground sr-only z-50 px-4 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+        <SiteHeader />
+        <div id="main" tabIndex={-1} className="outline-none">{children}</div>
+        <SiteFooter />
+        <Analytics />
+      </body>
+    </html>
+  );
 }
