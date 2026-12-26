@@ -38,7 +38,7 @@ export default async function ServicePage({ params }: Props) {
     <JsonLd data={{
       '@context': 'https://schema.org', '@type': 'Service', '@id': `${url}#service`, name: item.title,
       serviceType: item.title, description: item.summary, url,
-      provider: { '@type': 'Person', '@id': personId, name: 'Sheraz Zafar', jobTitle: profileRole, url: `${siteUrl}/`, sameAs: Object.values(profileLinks) },
+      provider: { '@type': 'Person', '@id': personId, name: 'Sheraz Zafar', jobTitle: profileRole, url: `${siteUrl}/`, address: { '@type': 'PostalAddress', addressCountry: 'PK' }, sameAs: Object.values(profileLinks) },
       areaServed: 'Worldwide',
     }} />
     <JsonLd data={{ '@context': 'https://schema.org', ...breadcrumbs(path, [['Services', '/services/'], [item.title, path]]) }} />
@@ -48,6 +48,7 @@ export default async function ServicePage({ params }: Props) {
     </PageHero>
     <div className="shell">
     <section className="split"><h2>How I can help</h2><div className="prose-copy"><p>{item.detail.replace('Sheraz Zafar works', 'I work')}</p><p>{item.expertise}</p></div></section>
+    <section className="split"><h2>Who you work with</h2><div className="prose-copy"><p>{item.who}</p><p>You can hire me for a <Link href="/hire/">freelance contract</Link> or a <Link href="/hire/full-time/">full-time remote role</Link>. Every role is listed in my <Link href="/about/#experience">work history</Link>.</p></div></section>
     <section className="split"><h2>When this is a fit</h2><div className="prose-copy"><p>{item.fit}</p></div></section>
     <section className="split"><h2>What’s included</h2>
       <div className="grid gap-10 md:grid-cols-2">
