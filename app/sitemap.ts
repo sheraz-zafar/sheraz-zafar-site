@@ -25,7 +25,6 @@ const pages: [path: string, lastModified: string][] = [
   ['/case-studies/pos-saas-reporting/', '2026-12-26'],
   ['/case-studies/cited-document-retrieval/', '2026-12-26'],
   ['/case-studies/realtime-session-recovery/', '2026-12-26'],
-  ['/case-studies/wildlife-detection/', '2026-12-26'],
   ['/case-studies/order-inventory-consistency/', '2026-12-26'],
 ];
 

@@ -24,12 +24,11 @@ const published: Record<string, string> = {
   'pos-saas-reporting': '2026-12-09',
   'cited-document-retrieval': '2026-12-09',
   'realtime-session-recovery': '2026-12-09',
-  'wildlife-detection': '2026-11-23',
   'order-inventory-consistency': '2026-11-18',
 };
 const caseTones: Record<string, Tone> = {
   'logistics-quote-comparison': 'lilac', 'pos-saas-reporting': 'cobalt', 'cited-document-retrieval': 'mint',
-  'realtime-session-recovery': 'pink', 'wildlife-detection': 'sky', 'order-inventory-consistency': 'coral',
+  'realtime-session-recovery': 'pink', 'order-inventory-consistency': 'coral',
 };
 const modified = '2026-12-26';
 
@@ -118,7 +117,6 @@ const cases = [
   ['pos-saas-reporting', 'Production POS reporting'],
   ['cited-document-retrieval', 'Cited document retrieval reference'],
   ['realtime-session-recovery', 'Realtime session recovery lab'],
-  ['wildlife-detection', 'Wildlife detection prototype'],
   ['order-inventory-consistency', 'Payment and inventory analysis'],
 ];
 

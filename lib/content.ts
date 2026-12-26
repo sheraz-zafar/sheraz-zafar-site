@@ -40,12 +40,6 @@ export const projects: Project[] = [
     stack: 'Python, LangChain, Pinecone, OpenAI, RAG',
   },
   {
-    name: 'Multi-tenant resilience platform', kind: 'delivery', status: 'Client MVP, anonymized',
-    summary: 'Tenant and incident workflows with telemetry and health dashboards. Recovery validation was a follow-on design, not a shipped feature.',
-    contribution: 'I built the authentication, workflows and dashboards, and prepared the Docker-based client handover.',
-    stack: 'NestJS, Next.js, PostgreSQL, Docker',
-  },
-  {
     name: 'Infrastructure monitoring', kind: 'delivery', status: 'Initial build, details withheld',
     summary: 'A first version of VPS monitoring with host heartbeats, status alerts and an operator dashboard.',
     contribution: 'I built the system and fixed rejected telemetry by tracing a mismatch between agent payloads and API validation.',
@@ -74,18 +68,6 @@ export const projects: Project[] = [
     summary: 'A runnable multi-tenant workspace for checking tenant boundaries, roles, duplicate billing callbacks and job recovery.',
     contribution: 'I built it as a public reference. It is not a commercial deployment.',
     stack: 'Next.js, PostgreSQL', href: 'https://github.com/sheraz-zafar/saas-reliability-reference',
-  },
-  {
-    name: 'Wildlife detection pipeline', kind: 'public', status: 'Implemented prototype',
-    summary: 'Turns camera detections into recorded events a person can review. Production deployment is not claimed.',
-    contribution: 'I built the camera, detection, deduplication, recording, storage, notification, API and dashboard components.',
-    stack: 'YOLO, FastAPI, Next.js, SQLite, Docker', href: '/case-studies/wildlife-detection/',
-  },
-  {
-    name: 'Camera that follows movement', kind: 'public', status: 'Hardware prototype',
-    summary: 'A Raspberry Pi pan/tilt camera that detects and tracks a moving subject.',
-    contribution: 'I integrated detection and tracking, calibrated the hardware and wrote the rules for how the camera responds.',
-    stack: 'YOLO, Raspberry Pi',
   },
   {
     name: 'Payment and inventory consistency', kind: 'public', status: 'Interactive analysis',
@@ -276,7 +258,7 @@ const cv = (label: string): LinkRef => ({ href: '/about/#experience', label });
 export const expertise: { group: string; items: Tech[] }[] = [
   { group: 'Programming languages', items: [
     { name: 'TypeScript and JavaScript', use: 'Web apps, APIs, realtime clients and tooling', seen: { href: '/case-studies/realtime-session-recovery/', label: 'Realtime recovery lab' } },
-    { name: 'Python', use: 'AI pipelines, document extraction, computer vision, APIs', seen: { href: '/case-studies/wildlife-detection/', label: 'Wildlife detection' } },
+    { name: 'Python', use: 'AI pipelines, document extraction, computer vision, APIs' },
     { name: 'PHP', use: 'Laravel applications and existing business systems' },
     { name: 'Go', use: 'Small, fast backend services' },
     { name: 'Rust', use: 'Backend work where memory safety and speed matter' },
@@ -289,15 +271,15 @@ export const expertise: { group: string; items: Tech[] }[] = [
   ] },
   { group: 'Backend frameworks', items: [
     { name: 'Node.js and Express', use: 'APIs, integrations and background jobs', seen: cv('Playeon video service') },
-    { name: 'NestJS', use: 'Structured, multi-tenant backends', seen: { href: '/case-studies/', label: 'Multi-tenant platform MVP' } },
-    { name: 'Django and FastAPI', use: 'Python products and AI services', seen: { href: '/case-studies/wildlife-detection/', label: 'Wildlife detection API' } },
+    { name: 'NestJS', use: 'Structured, multi-tenant backends' },
+    { name: 'Django and FastAPI', use: 'Python products and AI services' },
     { name: 'Laravel', use: 'PHP products, admin systems and APIs' },
   ] },
   { group: 'AI, voice and vision', items: [
     { name: 'OpenAI APIs and LangChain', use: 'Extraction, assistants and document questions', seen: cv('Voho Ltd') },
     { name: 'RAG and Pinecone', use: 'Search and answers that cite the page they came from', seen: { href: '/case-studies/cited-document-retrieval/', label: 'Cited retrieval' } },
     { name: 'Vapi and Ultravox', use: 'AI voice assistants for phone calls', seen: cv('Voho Ltd') },
-    { name: 'YOLO', use: 'Object detection and tracking from cameras', seen: { href: '/case-studies/wildlife-detection/', label: 'Wildlife detection' } },
+    { name: 'YOLO', use: 'Object detection and tracking from cameras' },
     { name: 'FFmpeg', use: 'Video and audio processing' },
   ] },
   { group: 'Data and realtime', items: [
@@ -309,7 +291,7 @@ export const expertise: { group: string; items: Tech[] }[] = [
   ] },
   { group: 'Cloud and hardware', items: [
     { name: 'AWS and Azure', use: 'Hosting, storage and deployment' },
-    { name: 'Docker, Linux and CI/CD', use: 'Repeatable builds, releases and handovers', seen: { href: '/case-studies/', label: 'Client platform handover' } },
-    { name: 'Raspberry Pi', use: 'Cameras and motors controlled by software', seen: { href: '/case-studies/', label: 'Camera that follows movement' } },
+    { name: 'Docker, Linux and CI/CD', use: 'Repeatable builds, releases and handovers' },
+    { name: 'Raspberry Pi', use: 'Cameras and motors controlled by software' },
   ] },
 ];

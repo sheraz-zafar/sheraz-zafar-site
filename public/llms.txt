@@ -48,7 +48,6 @@ These are not client deployments.
 
 - [Cited document retrieval](https://www.sherazdevsolutions.com/case-studies/cited-document-retrieval/): Runnable reference that cites a source or abstains.
 - [Realtime session recovery](https://www.sherazdevsolutions.com/case-studies/realtime-session-recovery/): Runnable simulation of token refresh and WebSocket reconnection.
-- [Wildlife detection](https://www.sherazdevsolutions.com/case-studies/wildlife-detection/): Implemented computer-vision prototype.
 - [Payment and inventory consistency](https://www.sherazdevsolutions.com/case-studies/order-inventory-consistency/): Illustrative engineering analysis with a tested state model.
 - [SaaS reliability reference](https://github.com/sheraz-zafar/saas-reliability-reference): Synthetic Next.js and PostgreSQL workspace.
 

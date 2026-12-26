@@ -100,8 +100,6 @@ export const orderInventoryAnalysis = {
 
 export const caseStudyInventory = [
   { title: orderInventoryAnalysis.title, publication: 'public-safe', evidence: 'illustrative', note: 'Published as a generic engineering analysis; not attributed to a client.' },
-  { title: 'Cyber resilience and infrastructure validation', publication: 'private-review', evidence: 'reported', note: 'Keep private until contribution scope and which capabilities shipped are verified; exclude future validation modules from delivered architecture.' },
-  { title: 'Computer vision and camera monitoring', publication: 'private-review', evidence: 'reported', note: 'Do not split overlapping camera and wildlife workstreams into separate case studies until engagement boundaries and ownership are resolved.' },
   { title: 'AI knowledge and document intelligence', publication: 'private-review', evidence: 'reported', note: 'Technology exposure is reported; confirm project-specific implementation and safe detail before presenting as an attributable case.' },
   { title: 'Real-time infrastructure monitoring', publication: 'private-review', evidence: 'unknown', note: 'Needs a source-backed delivery record and confidentiality review.' },
   { title: 'Streaming and real-time product engineering', publication: 'private-review', evidence: 'unknown', note: 'Needs verification of personal contribution, delivered scope, and safe public details.' },
