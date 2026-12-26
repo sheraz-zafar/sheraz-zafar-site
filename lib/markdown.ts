@@ -14,7 +14,7 @@ export async function pageMarkdown(path: string, origin: string): Promise<string
   const response = await fetch(origin + path, { headers: { accept: 'text/html' } });
   if (!response.ok) throw new Error(`${path} returned ${response.status}`);
   const html = await response.text();
-  const main = html.match(/<main[\s\S]*<\/main>/)?.[0].replace(/<script[\s\S]*?<\/script>/g, '').replace(/<!-- -->/g, '');
+  const main = html.match(/<main[\s\S]*<\/main>/)?.[0].replace(/<script[\s\S]*?<\/script>/g, '').replace(/<!-- -->/g, '').replace(/<span aria-hidden="true"[^>]*>[^<]*<\/span>/g, '');
   if (!main) throw new Error(`${path} has no main content`);
   const body = converter.translate(main).replace(/\]\(\//g, `](${siteUrl}/`).replace(/\]\(#/g, `](${siteUrl}${path}#`).trim();
   return `Source: ${siteUrl}${path}\nUpdated: ${page[1]}\n\n${body}\n`;
