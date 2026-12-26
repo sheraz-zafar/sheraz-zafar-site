@@ -16,7 +16,7 @@ export default function CaseStudyPage() {
     lead={item.summary}
     role="I wrote the analysis, the interactive explorer, and the tested state model behind it."
     stack="Architecture concepts and a small JavaScript state model"
-    boundary="Anything about a real deployment. This is not a client project report, and no client architecture is shown.">
+    boundary="This is not a client project report, and no client architecture is shown.">
     <CaseSection title="One checkout, several sources of truth">
       <p>{item.problem}</p>
       <p>The questions this page works through:</p>

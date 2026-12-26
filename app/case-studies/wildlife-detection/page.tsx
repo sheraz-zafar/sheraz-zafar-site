@@ -13,7 +13,7 @@ export default function WildlifeDetectionCaseStudy() {
     lead="A detector that fires on every frame is not useful to a person. This system watches a camera stream, groups detections into events, records them, and puts them in a dashboard for review."
     role="I wrote the camera, detector, deduplication, recording, storage, notification, settings, API and dashboard components shown here."
     stack="YOLO, FastAPI, Next.js, SQLite, Docker"
-    boundary="Production deployment, scale, detection accuracy or commercial results. None is claimed.">
+    boundary="Production deployment is not claimed, nor is any scale, detection accuracy or commercial result.">
     <CaseSection title="Turn detections into something a person can review">
       <p>Frame-level predictions are not yet an operational event. The implementation connects a camera source to a bounded pipeline that can persist an event, produce a clip, store metadata and notify a reviewer.</p>
     </CaseSection>

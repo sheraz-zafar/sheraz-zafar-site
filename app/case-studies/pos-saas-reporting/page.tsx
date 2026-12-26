@@ -15,7 +15,7 @@ export default function PosSaasReportingCaseStudy() {
     lead="I owned frontend delivery for seven admin reporting screens in a production point-of-sale platform. Operators got views they could filter and CSV exports they could review separately."
     role="Frontend delivery for the seven reports. The backend and source data were shared team work."
     stack="React, reporting APIs, CSV exports"
-    boundary="Measured production outcomes. The public example uses synthetic data and is not customer code or private architecture.">
+    boundary="No measured production outcomes are claimed. The public example uses synthetic data and is not customer code or private architecture.">
     <CaseSection title="Make operational records useful outside a dashboard">
       <p>A multi-location POS generates data across stores. Admin users needed practical ways to narrow what they were viewing and export records for review, without starting from a separate reporting tool.</p>
       <p>The delivery covered seven admin reporting screens with filters and CSV export. I also contributed to merchant overview and reporting interfaces.</p>

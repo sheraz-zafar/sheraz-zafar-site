@@ -64,7 +64,7 @@ export function EvidenceCase({ meta, status, lead, role, stack, boundary, childr
           <div><dt className="text-muted-foreground text-sm">What this is</dt><dd className="font-semibold"><mark>{status}</mark></dd></div>
           <div><dt className="text-muted-foreground text-sm">My part</dt><dd>{role}</dd></div>
           <div><dt className="text-muted-foreground text-sm">Built with</dt><dd>{stack}</dd></div>
-          <div><dt className="text-muted-foreground text-sm">What it doesn’t prove</dt><dd>{boundary}</dd></div>
+          <div><dt className="text-muted-foreground text-sm">Limits of this page</dt><dd>{boundary}</dd></div>
         </dl>
       </header>
       {children}
