@@ -6,15 +6,15 @@ export function ContactSection({ id, source, title, intro }: { id: string; sourc
   const formReady = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL);
   const mailto = `mailto:${contactEmail}?subject=Project%20inquiry`;
   return (
-    <section className="bg-muted" id={id} aria-labelledby={`${id}-title`}>
+    <section className="bg-sky text-ink" id={id} aria-labelledby={`${id}-title`}>
       <div className="shell grid gap-12 py-20 md:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <div>
-          <h2 id={`${id}-title`} className="text-3xl md:text-[2.75rem]">{title}</h2>
+          <h2 id={`${id}-title`} className="text-4xl md:text-5xl">{title}</h2>
           <p className="mt-5 max-w-[46ch]">{intro}</p>
           <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
-            <dt className="text-muted-foreground">Email</dt><dd className="break-all"><a href={mailto} data-analytics-contact="email" className="text-link underline underline-offset-4">{contactEmail}</a></dd>
-            <dt className="text-muted-foreground">Phone</dt><dd><a href={contactPhone.href} data-analytics-contact="phone" className="text-link underline underline-offset-4">{contactPhone.label}</a></dd>
-            <dt className="text-muted-foreground">LinkedIn</dt><dd><a href={profileLinks.linkedin} className="text-link underline underline-offset-4">Sheraz Zafar</a></dd>
+            <dt className="text-ink/80">Email</dt><dd className="break-all"><a href={mailto} data-analytics-contact="email" className="underline underline-offset-4">{contactEmail}</a></dd>
+            <dt className="text-ink/80">Phone</dt><dd><a href={contactPhone.href} data-analytics-contact="phone" className="underline underline-offset-4">{contactPhone.label}</a></dd>
+            <dt className="text-ink/80">LinkedIn</dt><dd><a href={profileLinks.linkedin} className="underline underline-offset-4">Sheraz Zafar</a></dd>
           </dl>
         </div>
         {formReady ? <ContactForm source={source} /> : (

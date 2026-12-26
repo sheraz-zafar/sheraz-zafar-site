@@ -7,7 +7,7 @@ const link = 'underline-offset-4 hover:underline';
 
 export function SiteFooter() {
   return (
-    <footer className="no-print bg-primary text-primary-foreground">
+    <footer className="no-print bg-ink text-white">
       <div className="shell grid gap-10 py-14 md:grid-cols-[2fr_1fr_1.4fr_1fr]">
         <div>
           <p className="text-xl font-semibold">Sheraz Zafar</p>
@@ -15,7 +15,7 @@ export function SiteFooter() {
           <a href={`mailto:${contactEmail}`} data-analytics-contact="email" className="mt-4 inline-block underline underline-offset-4">{contactEmail}</a>
         </div>
         <nav aria-label="Footer navigation"><ul className="space-y-2">
-          {[...navigation, { href: '/hire/', label: 'Hire me' }].map(({ href, label }) => <li key={href}><Link href={href} className={link}>{label}</Link></li>)}
+          {[...navigation, { href: '/hire/full-time/', label: 'Hire full-time' }, { href: '/hire/', label: 'Hire for a contract' }].map(({ href, label }) => <li key={href}><Link href={href} className={link}>{label}</Link></li>)}
         </ul></nav>
         <nav aria-label="Services"><ul className="space-y-2">
           {serviceList.map(({ href, name }) => <li key={href}><Link href={href} className={link}>{name}</Link></li>)}

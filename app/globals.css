@@ -2,33 +2,42 @@
 @import 'tw-animate-css';
 
 /*
- * Palette comes from the portrait (navy blazer, cool grey backdrop) plus one
- * highlighter yellow. Yellow means "this is the evidence": cited passages and
- * the ask panel. Do not use it for ordinary emphasis.
+ * Colour is the map of the site: every area of work owns one tone (see
+ * lib/tones.ts) and keeps it on the homepage mural, its service page and links.
+ * Sun belongs to Sheraz himself: hero, hire pages, social card.
  */
 :root {
   color-scheme: light;
   --radius: 0.375rem;
   --background: #ffffff;
-  --foreground: #18213b;
+  --foreground: #12183a;
   --card: #ffffff;
-  --card-foreground: #18213b;
+  --card-foreground: #12183a;
   --popover: #ffffff;
-  --popover-foreground: #18213b;
-  --primary: #18213b;
+  --popover-foreground: #12183a;
+  --primary: #2338e0;
   --primary-foreground: #ffffff;
   --secondary: #e9edf4;
-  --secondary-foreground: #18213b;
-  --muted: #f1f4f8;
+  --secondary-foreground: #12183a;
+  --muted: #f2f4fb;
   --muted-foreground: #4d5873;
   --accent: #e9edf4;
-  --accent-foreground: #18213b;
+  --accent-foreground: #12183a;
   --destructive: #b3261e;
   --border: #d3dae6;
   --input: #8b96ad;
-  --ring: #2b50d8;
-  --link: #2443bd;
-  --evidence: #ffe14d;
+  --ring: #2338e0;
+  --link: #2338e0;
+  --evidence: #ffd34d;
+  --ink: #12183a;
+  --sun: #ffb900;
+  --cobalt: #2338e0;
+  --coral: #ff7a59;
+  --mint: #4fe0b0;
+  --sky: #86ccff;
+  --lilac: #c5b3ff;
+  --pink: #ff9fc9;
+  --teal: #00655a;
 }
 
 @theme inline {
@@ -53,6 +62,16 @@
   --color-ring: var(--ring);
   --color-link: var(--link);
   --color-evidence: var(--evidence);
+  --color-ink: var(--ink);
+  --color-sun: var(--sun);
+  --color-cobalt: var(--cobalt);
+  --color-coral: var(--coral);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-lilac: var(--lilac);
+  --color-pink: var(--pink);
+  --color-teal: var(--teal);
+
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 2px);
@@ -62,7 +81,7 @@
   * { @apply border-border outline-ring/50; }
   html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   body { @apply bg-background text-foreground font-sans text-[1.0625rem] leading-[1.6] antialiased; }
-  h1, h2, h3 { font-stretch: 112%; font-weight: 650; text-wrap: balance; }
+  h1, h2, h3 { font-stretch: 116%; font-weight: 750; text-wrap: balance; }
   h1 { letter-spacing: -0.03em; line-height: 1.04; }
   h2 { letter-spacing: -0.022em; line-height: 1.12; }
   h3 { letter-spacing: -0.01em; line-height: 1.25; }

@@ -13,7 +13,7 @@ export const profileLinks = {
   fiverr: 'https://www.fiverr.com/sherazzafar176',
 } as const;
 export const profileTitle = 'Sheraz Zafar | Senior Full-Stack & Systems Engineer | Pakistan';
-export const profileDescription = 'Sheraz Zafar is a senior full-stack engineer and team lead in Pakistan, open to full-time remote jobs and contracts worldwide in SaaS, backend systems and applied AI.';
+export const profileDescription = 'Sheraz Zafar is a senior full-stack engineer and team lead in Pakistan. Web, mobile, backend, AI, voice and cloud. Open to remote jobs and contracts worldwide.';
 
 // Repeated in full wherever a page is about Sheraz, so a crawler that reads one
 // page still gets a complete, consistent identity.
@@ -23,11 +23,12 @@ export const person = {
   image: `${siteUrl}/assets/sheraz-portrait.png`, jobTitle: profileRole, description: profileDescription,
   email: `mailto:${contactEmail}`,
   address: { '@type': 'PostalAddress', addressCountry: 'PK' },
+  disambiguatingDescription: 'Software engineer and team lead from Pakistan, sherazdevsolutions.com',
   worksFor: { '@type': 'Organization', name: journey[0].company },
   alumniOf: { '@type': 'CollegeOrUniversity', name: education[0].school },
   sameAs: Object.values(profileLinks),
   hasOccupation: { '@type': 'Occupation', name: 'Software Engineer', skills: 'React, Next.js, TypeScript, Node.js, NestJS, Express, Python, Django, FastAPI, Laravel, PostgreSQL, Redis, Docker, AWS, LangChain, RAG' },
-  knowsAbout: ['SaaS product engineering', 'Full-stack engineering', 'Next.js', 'React', 'TypeScript', 'Node.js', 'Python', 'Laravel', 'PostgreSQL', 'Backend architecture', 'Applied AI', 'Retrieval-augmented generation', 'Real-time systems', 'Production reliability', 'AI voice assistants', 'Computer vision', 'Engineering team leadership'],
+  knowsAbout: ['SaaS product engineering', 'Full-stack engineering', 'Next.js', 'React', 'TypeScript', 'Node.js', 'Python', 'Laravel', 'PostgreSQL', 'Backend architecture', 'Applied AI', 'Retrieval-augmented generation', 'Real-time systems', 'Production reliability', 'AI voice assistants', 'Computer vision', 'Mobile app development', 'Cloud and DevOps', 'API development', 'WebRTC', 'PHP', 'Go', 'Rust', 'Kotlin', 'Flutter', 'React Native', 'Engineering team leadership'],
 };
 
 export const website = { '@type': 'WebSite', '@id': websiteId, url: `${siteUrl}/`, name: 'Sheraz Zafar', description: profileDescription, inLanguage: 'en', publisher: { '@id': personId } };
