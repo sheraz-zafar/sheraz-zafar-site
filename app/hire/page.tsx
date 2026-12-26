@@ -1,82 +1,103 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ContactForm } from '../../components/contact-form';
-import { personId, profileLinks, websiteId } from '../../lib/profile';
-import { siteUrl } from '../../lib/site';
+import { Button } from '@/components/ui/button';
+import { Breadcrumb } from '@/components/site/breadcrumb';
+import { ContactSection } from '@/components/site/contact-section';
+import { FaqList, faqSchema } from '@/components/site/faq-list';
+import { JsonLd } from '@/components/site/json-ld';
+import { hireFaqs } from '@/lib/content';
+import { breadcrumbs, pageMetadata } from '@/lib/metadata';
+import { person, personId, profileLinks, websiteId } from '@/lib/profile';
+import { siteUrl } from '@/lib/site';
 
 const title = 'Hire an Independent Senior Software Engineer | Sheraz Zafar';
 const hireUrl = `${siteUrl}/hire/`;
 const description = 'Hire Sheraz Zafar for remote contract work: production SaaS, Next.js and Node.js engineering, backend integrations, and applied AI. Based in Pakistan; available worldwide.';
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: '/hire/' },
-  openGraph: { title, description, url: '/hire/', type: 'website' },
-};
+export const metadata: Metadata = pageMetadata({ title, description, path: '/hire/' });
+
+const facts = [
+  ['Role', 'Senior software and systems engineer, full stack'],
+  ['Location', 'Pakistan, working remotely worldwide'],
+  ['Engagement', 'Independent contract: discovery, scoped feature, investigation or ongoing product work'],
+  ['Experience', '5+ years in software engineering'],
+  ['Main stack', 'Next.js, React, TypeScript, Node.js, PostgreSQL'],
+  ['Also', 'Python, FastAPI, Django, Laravel, Redis, Docker, RAG'],
+];
+
+const steps = [
+  ['You send a short brief', 'The problem, your current stack, and what a useful first result would look like. Leave out credentials and private customer data.'],
+  ['I reply by email', 'We check fit, availability and time-zone overlap, and I ask about anything unclear.'],
+  ['We agree the first slice', 'Paid discovery if the problem is uncertain, or a scoped piece of work with acceptance checks if it isn’t.'],
+  ['I build it and hand it over', 'You get the agreed changes, validation notes, open risks and next steps.'],
+];
 
 export default function HirePage() {
   return (
-    <main className="service-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+    <main>
+      <JsonLd data={{
         '@context': 'https://schema.org',
         '@graph': [
           { '@type': 'WebPage', '@id': hireUrl, url: hireUrl, name: title, description,
             about: { '@id': personId }, isPartOf: { '@id': websiteId },
-            breadcrumb: { '@id': `${hireUrl}#breadcrumb` }, mainEntity: { '@id': `${hireUrl}#service` } },
-          { '@type': 'BreadcrumbList', '@id': `${hireUrl}#breadcrumb`, itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
-            { '@type': 'ListItem', position: 2, name: 'Hire Sheraz Zafar', item: hireUrl },
-          ] },
+            breadcrumb: { '@id': `${hireUrl}#breadcrumbs` }, mainEntity: { '@id': `${hireUrl}#service` } },
+          breadcrumbs('/hire/', [['Hire Sheraz Zafar', '/hire/']]),
+          person,
+          faqSchema(`${hireUrl}#questions`, hireFaqs),
           { '@type': 'Service', '@id': `${hireUrl}#service`, url: hireUrl,
             name: 'Independent software and systems engineering', provider: { '@id': personId },
             serviceType: ['SaaS product development', 'Backend architecture and integrations', 'Applied AI integration', 'Production reliability'],
             areaServed: 'Worldwide', description },
         ],
-      }) }} />
-      <nav className="service-nav" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
-        <span aria-current="page">Hire Sheraz Zafar</span>
-      </nav>
-      <article>
-        <h1>Hire a Senior Full-Stack &amp; SaaS Engineer for Remote Contract Work.</h1>
-        <p className="hire-creative-line">Build the next SaaS feature. Keep the rest working.</p>
-        <p className="service-lead">I’m Sheraz Zafar, an independent software and systems engineer based in Pakistan with 5+ years in software engineering. Founders and CTOs can hire me directly for selected remote contracts worldwide, subject to availability and time-zone fit. I build and maintain production SaaS with Next.js, React, Node.js and PostgreSQL. I also help with backend architecture and AI integration.</p>
-        <a className="cta-primary" href="#project-inquiry" data-analytics-contact="form">Send a project brief →</a>
-        <h2>Where I can help</h2>
-        <ul>
-          <li><strong>Ship a feature:</strong> reporting, customer workflows, permissions, or document automation. Agree on a first slice and acceptance checks before building.</li>
-          <li><strong>Ongoing SaaS maintenance:</strong> diagnose production bugs, fix fragile integrations, add regression coverage, and leave clear handover notes.</li>
-          <li><strong>Add AI to an existing product:</strong> build document extraction, cited retrieval (RAG), or voice workflows, with acceptance checks for what the system should do when it cannot give a reliable answer.</li>
-          <li><strong>Scope an uncertain problem:</strong> start with paid technical discovery and get a workflow map, the main risks, and a proposed first implementation.</li>
-        </ul>
-        <h2>Review the engineering evidence</h2>
-        <ul>
-          <li><Link href="/case-studies/pos-saas-reporting/">Multi-location POS SaaS reporting</Link>: I owned the frontend implementation of seven reporting screens. The public CSV example is a separate reproducible check.</li>
-          <li><Link href="/case-studies/logistics-quote-comparison/">Logistics quote comparison</Link>: I implemented extraction and deterministic comparison features. The public example uses fictional quotes.</li>
-          <li><Link href="/case-studies/cited-document-retrieval/">Document retrieval with citations</Link>: a public reference that shows how to cite source passages or abstain. It is not a claim about a customer deployment.</li>
-          <li><a href="https://github.com/sheraz-zafar/saas-reliability-reference">SaaS Reliability Reference on GitHub</a>: run the synthetic Next.js and PostgreSQL workspace to check tenant boundaries, roles, and job recovery. It is not a commercial deployment.</li>
-        </ul>
-        <h2>Check my professional profiles</h2>
-        <p>Browse <a href={profileLinks.github}>my GitHub repositories</a> for runnable examples and tests, <a href={profileLinks.linkedin}>my LinkedIn profile</a> for work history, or <a href={profileLinks.fiverr}>my Fiverr profile and client reviews</a> for feedback on independent delivery.</p>
-        <h2>How the first conversation works</h2>
-        <p>Send a short brief with the problem, your current stack, and what a useful first result would look like. I’ll reply by email to discuss fit and scope before any work begins. Leave out credentials and private customer data.</p>
-      </article>
-      <section className="contact-section" id="project-inquiry" aria-labelledby="project-inquiry-title">
-        <header className="contact-top">
-          <h2 id="project-inquiry-title">Tell me what you need to ship or fix.</h2>
-          <p>A few sentences are enough to start. Budget and timing are optional.</p>
-        </header>
-        <div className="contact-layout">
-          {process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL
-            ? <ContactForm source="hire" />
-            : <p>The form is currently unavailable. Email me your project brief directly.</p>}
-          <aside className="contact-aside">
-            <h3>Prefer email?</h3>
-            <a href="mailto:sherazzafar148@gmail.com?subject=Project%20inquiry" data-analytics-contact="email">Open email to Sheraz →</a>
-          </aside>
+      }} />
+      <div className="shell py-12 md:py-16">
+        <Breadcrumb current="Hire Sheraz Zafar" />
+        <div className="mt-8 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
+          <div>
+            <h1 className="text-4xl md:text-[3.5rem]">Hire a Senior <span className="whitespace-nowrap">Full-Stack</span> &amp; SaaS Engineer for Remote Contract Work.</h1>
+            <p className="mt-6 text-xl font-medium md:text-2xl">Build the next SaaS feature. Keep the rest working.</p>
+            <p className="mt-4 max-w-[62ch]">I’m Sheraz Zafar, an independent software and systems engineer based in Pakistan. Founders and CTOs can hire me directly for selected remote contracts worldwide, subject to availability and time-zone fit. I build and maintain production SaaS, and help with backend architecture and AI integration.</p>
+            <Button asChild className="mt-8 h-12 px-6 text-base"><a href="#project-inquiry" data-analytics-contact="form">Send a project brief</a></Button>
+          </div>
+          <dl className="bg-muted self-start p-7 md:p-8">
+            {facts.map(([term, detail]) => <div key={term} className="border-b py-3 first:pt-0 last:border-0 last:pb-0"><dt className="text-muted-foreground text-sm">{term}</dt><dd className="font-medium">{detail}</dd></div>)}
+          </dl>
         </div>
-      </section>
+
+        <section className="mt-20 grid gap-x-16 gap-y-6 border-t pt-10 lg:grid-cols-[1fr_2fr]">
+          <h2 className="text-3xl">Where I can help</h2>
+          <div className="prose-copy"><ul>
+            <li><strong>Ship a feature:</strong> reporting, customer workflows, permissions, or document automation. We agree on a first slice and acceptance checks before building.</li>
+            <li><strong>Ongoing SaaS maintenance:</strong> diagnose production bugs, fix fragile integrations, add regression coverage, and leave clear handover notes.</li>
+            <li><strong>Add AI to an existing product:</strong> document extraction, cited retrieval (RAG), or voice workflows, with checks for what the system should do when it cannot give a reliable answer.</li>
+            <li><strong>Scope an uncertain problem:</strong> start with paid technical discovery and get a workflow map, the main risks, and a proposed first implementation.</li>
+          </ul><p><Link href="/services/">Read what each service includes</Link></p></div>
+        </section>
+
+        <section className="mt-16 grid gap-x-16 gap-y-6 border-t pt-10 lg:grid-cols-[1fr_2fr]">
+          <h2 className="text-3xl">How it works</h2>
+          <ol className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
+            {steps.map(([name, body], i) => <li key={name}><h3 className="text-xl">{i + 1}. {name}</h3><p className="mt-2">{body}</p></li>)}
+          </ol>
+        </section>
+
+        <section className="mt-16 grid gap-x-16 gap-y-6 border-t pt-10 lg:grid-cols-[1fr_2fr]">
+          <h2 className="text-3xl">Check my work first</h2>
+          <div className="prose-copy"><ul>
+            <li><Link href="/case-studies/pos-saas-reporting/">Multi-location POS reporting</Link>: I owned the frontend for seven production reporting screens.</li>
+            <li><Link href="/case-studies/logistics-quote-comparison/">Logistics quote comparison</Link>: I built the extraction and deterministic comparison features. The public example uses fictional quotes.</li>
+            <li><Link href="/case-studies/cited-document-retrieval/">Document retrieval with citations</Link>: a public reference that cites its source or abstains.</li>
+            <li><a href="https://github.com/sheraz-zafar/saas-reliability-reference">SaaS Reliability Reference on GitHub</a>: a synthetic Next.js and PostgreSQL workspace for checking tenant boundaries, roles and job recovery. It is not a commercial deployment.</li>
+          </ul>
+          <p>For everything else, see <a href={profileLinks.github}>my GitHub repositories</a>, <a href={profileLinks.linkedin}>my LinkedIn profile</a>, <a href={profileLinks.fiverr}>my Fiverr profile and client reviews</a>, or <Link href="/about/">my full work history</Link>, which you can save as a PDF.</p></div>
+        </section>
+
+        <section id="questions" className="mt-16 grid gap-x-16 gap-y-6 border-t pt-10 lg:grid-cols-[1fr_2fr]">
+          <h2 className="text-3xl">Common questions</h2>
+          <FaqList faqs={hireFaqs} />
+        </section>
+      </div>
+      <ContactSection id="project-inquiry" source="hire" title="Tell me what you need to ship or fix" intro="A few sentences are enough to start. Budget and timing are optional." />
     </main>
   );
 }

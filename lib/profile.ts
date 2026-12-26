@@ -1,9 +1,12 @@
 import { siteUrl } from './site';
+import { faqs } from './content';
 
 export const personId = `${siteUrl}/#person`;
 export const websiteId = `${siteUrl}/#website`;
 
 export const profileRole = 'Senior Software & Systems Engineer';
+export const contactEmail = 'sherazzafar148@gmail.com';
+export const contactPhone = { href: 'tel:+923080298369', label: '+92 308 0298369' };
 export const profileLinks = {
   github: 'https://github.com/sheraz-zafar',
   linkedin: 'https://www.linkedin.com/in/sheraz-zafar-3a166321b/',
@@ -12,8 +15,25 @@ export const profileLinks = {
 export const profileTitle = 'Sheraz Zafar | Senior Software & Systems Engineer | Pakistan';
 export const profileDescription = 'Sheraz Zafar is an independent senior software and systems engineer based in Pakistan, available for remote contracts worldwide in production SaaS, backend architecture, and applied AI.';
 
+// Repeated in full wherever a page is about Sheraz, so a crawler that reads one
+// page still gets a complete, consistent identity.
+export const person = {
+  '@type': 'Person', '@id': personId, name: 'Sheraz Zafar', givenName: 'Sheraz', familyName: 'Zafar',
+  url: `${siteUrl}/`, mainEntityOfPage: `${siteUrl}/about/`,
+  image: `${siteUrl}/assets/sheraz-portrait.png`, jobTitle: profileRole, description: profileDescription,
+  email: `mailto:${contactEmail}`,
+  address: { '@type': 'PostalAddress', addressCountry: 'PK' },
+  sameAs: Object.values(profileLinks),
+  hasOccupation: { '@type': 'Occupation', name: 'Software Engineer', skills: 'React, Next.js, TypeScript, Node.js, NestJS, Python, Django, FastAPI, Laravel, PostgreSQL, Redis, Docker, LangChain, RAG' },
+  knowsAbout: ['SaaS product engineering', 'Full-stack engineering', 'Next.js', 'React', 'TypeScript', 'Node.js', 'Python', 'Laravel', 'PostgreSQL', 'Backend architecture', 'Applied AI', 'Retrieval-augmented generation', 'Real-time systems', 'Production reliability'],
+};
+
+export const website = { '@type': 'WebSite', '@id': websiteId, url: `${siteUrl}/`, name: 'Sheraz Zafar', description: profileDescription, inLanguage: 'en', publisher: { '@id': personId } };
+
 export const profileStructuredData = { '@context': 'https://schema.org', '@graph': [
-  { '@type': 'Person', '@id': personId, name: 'Sheraz Zafar', url: `${siteUrl}/`, image: `${siteUrl}/assets/sheraz-portrait.png`, jobTitle: profileRole, description: profileDescription, sameAs: Object.values(profileLinks), knowsAbout: ['SaaS product engineering', 'Full-stack engineering', 'Workflow design', 'Backend systems', 'Applied AI', 'Real-time systems', 'Production reliability'] },
-  { '@type': 'WebSite', '@id': websiteId, url: `${siteUrl}/`, name: 'Sheraz Zafar', description: profileDescription, inLanguage: 'en', publisher: { '@id': personId } },
+  person,
+  website,
   { '@type': 'ProfilePage', '@id': `${siteUrl}/#profile`, url: `${siteUrl}/`, name: profileTitle, description: profileDescription, mainEntity: { '@id': personId }, isPartOf: { '@id': websiteId } },
+  { '@type': 'FAQPage', '@id': `${siteUrl}/#questions`, isPartOf: { '@id': websiteId }, about: { '@id': personId },
+    mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ] };

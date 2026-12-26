@@ -1,44 +1,47 @@
 # Sheraz Zafar
 
-> Sheraz Zafar is an independent Senior Software & Systems Engineer based in Pakistan, available for selected remote contracts worldwide.
+> Sheraz Zafar is an independent Senior Software & Systems Engineer based in Pakistan with 5+ years of experience. He builds production SaaS with Next.js, React, Node.js and PostgreSQL, adds AI and retrieval (RAG) features to existing products, and fixes reliability problems. He is available for selected remote contracts worldwide, subject to availability and time-zone fit.
 
-## Professional focus
+## Key facts
 
-Product and SaaS engineering, AI integration and retrieval systems, production reliability, real-time workflows, backend APIs, and end-to-end product delivery.
+- Name: Sheraz Zafar
+- Role: Senior Software & Systems Engineer (full stack), independent contractor
+- Location: Pakistan, working remotely worldwide
+- Frontend: React, Next.js, TypeScript
+- Backend: Node.js, NestJS, Laravel/PHP, Python, Django, FastAPI
+- Data and infrastructure: PostgreSQL, MongoDB, Redis, Docker, AWS, Azure
+- AI: OpenAI APIs, LangChain, Pinecone, RAG, document extraction
+- Email: sherazzafar148@gmail.com
 
-## Experience
+## Main pages
 
-5+ years of software engineering across SaaS, AI-enabled workflows, integrations, realtime features, and production systems. Technologies used across projects include React, Next.js, TypeScript, Node.js, NestJS, Laravel/PHP, Python/Django, PostgreSQL, MongoDB, Redis, Docker, and cloud platforms.
+- [About Sheraz Zafar](https://www.sherazdevsolutions.com/about/): Work history, skills and contact details.
+- [Hire Sheraz Zafar](https://www.sherazdevsolutions.com/hire/): Engagement types, how it works and the project inquiry form.
+- [Homepage](https://www.sherazdevsolutions.com/): Overview, selected work and answers to common questions.
 
 ## Services
 
-- [Product engineering for SaaS teams](https://www.sherazdevsolutions.com/services/product-engineering/): Own a defined product area from technical discovery through implementation and handover.
-- [AI integration and retrieval systems](https://www.sherazdevsolutions.com/services/ai-integration/): Add document intelligence, retrieval, extraction, and model-assisted workflows to product applications.
-- [Production reliability and systems engineering](https://www.sherazdevsolutions.com/services/production-reliability/): Investigate production behavior across APIs, data, queues, realtime features, integrations, and deployment.
+- [SaaS product engineering](https://www.sherazdevsolutions.com/services/product-engineering/): Interface, API and data work for one agreed product area.
+- [AI integration and retrieval](https://www.sherazdevsolutions.com/services/ai-integration/): Document extraction, cited retrieval and AI workflows in an existing product.
+- [Production reliability](https://www.sherazdevsolutions.com/services/production-reliability/): Investigating and fixing webhooks, queues, realtime state and integrations.
 
-## Contact
+## Client and product work
 
-- [Hire Sheraz: remote contract options and contact](https://www.sherazdevsolutions.com/hire/)
-- [Portfolio](https://www.sherazdevsolutions.com/)
-- Email: sherazzafar148@gmail.com
-- [LinkedIn](https://www.linkedin.com/in/sheraz-zafar-3a166321b/)
+- [Logistics quote comparison](https://www.sherazdevsolutions.com/case-studies/logistics-quote-comparison/): Anonymized client delivery. The public example uses fictional quotes.
+- [Multi-location POS reporting](https://www.sherazdevsolutions.com/case-studies/pos-saas-reporting/): Owned the frontend for seven production reporting screens. The backend was shared team work.
+
+## Open source, prototypes and analysis
+
+These are not client deployments.
+
+- [Cited document retrieval](https://www.sherazdevsolutions.com/case-studies/cited-document-retrieval/): Runnable reference that cites a source or abstains.
+- [Realtime session recovery](https://www.sherazdevsolutions.com/case-studies/realtime-session-recovery/): Runnable simulation of token refresh and WebSocket reconnection.
+- [Wildlife detection](https://www.sherazdevsolutions.com/case-studies/wildlife-detection/): Implemented computer-vision prototype.
+- [Payment and inventory consistency](https://www.sherazdevsolutions.com/case-studies/order-inventory-consistency/): Illustrative engineering analysis with a tested state model.
+- [SaaS reliability reference](https://github.com/sheraz-zafar/saas-reliability-reference): Synthetic Next.js and PostgreSQL workspace.
+
+## Profiles
+
 - [GitHub](https://github.com/sheraz-zafar)
-
+- [LinkedIn](https://www.linkedin.com/in/sheraz-zafar-3a166321b/)
 - [Fiverr profile and client reviews](https://www.fiverr.com/sherazzafar176)
-
-## Confidentiality
-
-Project names and descriptions are generalized where client work is confidential. This site does not claim unverified outcomes, client endorsements, or project status.
-
-## Illustrative engineering analysis
-
-- [Payment and inventory consistency](https://www.sherazdevsolutions.com/case-studies/order-inventory-consistency/): A generalized, illustrative analysis of order state, payment outcomes, inventory reservations, failure modes, and trade-offs. It is not a client project report, shipped implementation, or production architecture.
-
-## Public engineering evidence
-
-- [Logistics quote comparison](https://www.sherazdevsolutions.com/case-studies/logistics-quote-comparison/): Anonymized client delivery; public demonstration uses fictional quotes.
-- [Cited document retrieval](https://www.sherazdevsolutions.com/case-studies/cited-document-retrieval/): Runnable reference, not a client deployment.
-
-- [Realtime Session Recovery Lab case study](https://www.sherazdevsolutions.com/case-studies/realtime-session-recovery/): Runnable simulation of token refresh and WebSocket reconnection.
-- [Realtime Session Recovery Lab source](https://github.com/sheraz-zafar/realtime-session-recovery-lab): Public code and tests for the simulation.
-- [Wildlife detection investigation](https://www.sherazdevsolutions.com/case-studies/wildlife-detection/): A documented camera-to-event pipeline investigation, not a production deployment claim.

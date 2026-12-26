@@ -3,19 +3,19 @@ import { siteUrl } from '../lib/site';
 
 export const dynamic = 'force-static';
 
+// Everything here is public profile content, so search, AI answer engines and
+// AI training/grounding crawlers are all welcome. '*' already covers them; the
+// named entries make the decision explicit and hard to undo by accident.
+const aiCrawlers = [
+  'OAI-SearchBot', 'ChatGPT-User', 'GPTBot',
+  'Claude-SearchBot', 'Claude-User', 'ClaudeBot',
+  'PerplexityBot', 'Perplexity-User',
+  'Google-Extended', 'Applebot-Extended',
+];
+
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      { userAgent: '*', allow: '/' },
-      { userAgent: 'OAI-SearchBot', allow: '/' },
-      { userAgent: 'ChatGPT-User', allow: '/' },
-      { userAgent: 'Claude-SearchBot', allow: '/' },
-      { userAgent: 'Claude-User', allow: '/' },
-      // Google-Extended covers model training and non-Search grounding. Googlebot remains allowed.
-      { userAgent: 'Google-Extended', disallow: '/' },
-      { userAgent: 'GPTBot', disallow: '/' },
-      { userAgent: 'ClaudeBot', disallow: '/' },
-    ],
+    rules: ['*', ...aiCrawlers].map((userAgent) => ({ userAgent, allow: '/', disallow: '/api/' })),
     sitemap: `${siteUrl}/sitemap.xml`,
   };
 }
