@@ -5,7 +5,7 @@ import { NavLinks } from './nav-links';
 
 export function SiteHeader() {
   return (
-    <header className="no-print bg-background sticky top-0 z-40 border-b">
+    <header className="site-header no-print bg-background sticky top-0 z-40 border-b">
       <div className="shell flex h-18 items-center gap-4 md:gap-8">
         <Link href="/" className="flex items-center gap-3 text-lg font-semibold tracking-tight" aria-label="Sheraz Zafar, home">
           <img src="/assets/sz-monogram.svg" width="32" height="32" alt="" />

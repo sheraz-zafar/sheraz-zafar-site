@@ -113,7 +113,7 @@ export function Architecture({ title, steps }: { title: string; steps: readonly 
 /** Left-to-right system diagram on wide screens, top-to-bottom on phones. */
 export function SystemMap({ caption, stages }: { caption: string; stages: readonly { name: string; parts: readonly { title: string; detail: string }[] }[] }) {
   return <figure>
-    <ol className="grid gap-6 lg:grid-cols-4 lg:gap-4">
+    <ol data-reveal-items className="grid gap-6 lg:grid-cols-4 lg:gap-4">
       {stages.map(({ name, parts }, i) => <li key={name} className="bg-mist relative rounded-lg border p-5">
         <h3 className="text-lg font-semibold">{name}</h3>
         <ul className="mt-4 space-y-3">{parts.map(({ title, detail }) => <li key={title} className="rounded-md border bg-white p-4"><strong>{title}</strong><p className="mt-1 text-sm">{detail}</p></li>)}</ul>

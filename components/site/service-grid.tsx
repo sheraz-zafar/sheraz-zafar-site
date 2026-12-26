@@ -12,12 +12,12 @@ const icons: Record<ServiceKey, LucideIcon> = {
 /** One ruled table of services: three columns on desktop, two on tablets, one on phones. */
 export function ServiceGrid({ heading: Heading = 'h3' }: { heading?: 'h2' | 'h3' }) {
   return (
-    <div className="overflow-hidden rounded-lg border">
+    <div data-reveal className="overflow-hidden rounded-lg border">
       <ul className="bg-border grid gap-px sm:grid-cols-2 lg:grid-cols-3">
         {serviceList.map(({ key, area, href, short, tools }) => {
           const Icon = icons[key];
           return <li key={key} className="group hover:bg-mist relative flex flex-col bg-white p-6 transition-colors sm:max-lg:last:col-span-2 md:p-8">
-            <Icon aria-hidden="true" strokeWidth={1.75} className="text-primary size-7" />
+            <Icon aria-hidden="true" strokeWidth={1.75} className="text-primary size-7 transition-transform duration-300 group-hover:-translate-y-1" />
             <Heading className="mt-5 text-xl"><Link href={href} className="group-hover:text-primary transition-colors after:absolute after:inset-0">{area}</Link></Heading>
             <p className="mt-2">{short}</p>
             <p className="text-muted-foreground mt-auto pt-5 text-[0.9375rem]">{tools}</p>

@@ -17,7 +17,7 @@ export function ContactSection({ id, source, title, intro }: { id: string; sourc
             <dt className="text-muted-foreground">LinkedIn</dt><dd><a href={profileLinks.linkedin} className="underline underline-offset-4">Sheraz Zafar</a></dd>
           </dl>
         </div>
-        <div className="on-light self-start p-6 md:p-9">
+        <div data-reveal className="on-light self-start p-6 md:p-9">
         {formReady ? <ContactForm source={source} /> : (
           <div>
             <h3 className="text-2xl">Email me about your project</h3>

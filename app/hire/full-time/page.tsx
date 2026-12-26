@@ -31,7 +31,7 @@ export default function FullTimePage() {
     ] }} />
     <PageHero trail={[{ href: '/hire/', label: 'Hire' }]} current="Full-time" title="Your next senior engineer works remotely"
       lead={<p>I’m Sheraz Zafar, a senior full-stack engineer and team lead with 5+ years in software. I’m open to full-time remote roles with companies in any country.</p>}
-      aside={<Portrait />}>
+      aside={<Portrait className="md:max-w-sm lg:max-w-none" />}>
       <div className="mt-8 flex flex-wrap gap-3">
         <Button asChild size="xl" variant="light"><a href={`mailto:${contactEmail}?subject=${encodeURIComponent('Full-time remote role')}`} data-analytics-contact="email">Email me the role</a></Button>
         <Button asChild size="xl" variant="outline-light"><Link href="/about/">See my resume</Link></Button>

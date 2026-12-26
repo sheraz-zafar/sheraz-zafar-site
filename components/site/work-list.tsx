@@ -4,7 +4,7 @@ import type { Project } from '@/lib/content';
 
 export function WorkList({ projects, heading: Heading = 'h3' }: { projects: readonly Project[]; heading?: 'h3' | 'h4' }) {
   return (
-    <ul className="border-t">
+    <ul data-reveal-items className="border-t">
       {projects.map((project) => (
         <li key={project.name} className="grid gap-x-10 gap-y-3 border-b py-7 md:grid-cols-[1.3fr_1fr]">
           <div>
