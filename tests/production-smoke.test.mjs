@@ -103,13 +103,17 @@ test('all indexable pages have unique titles, self canonicals, index directives,
     '/case-studies/logistics-quote-comparison/',
     '/case-studies/cited-document-retrieval/',
     '/case-studies/realtime-session-recovery/',
-    '/case-studies/wildlife-detection/',
+    '/case-studies/property-valuation-platform/',
+    '/case-studies/live-market-dashboard/',
+    '/case-studies/digital-key-delivery/',
     '/services/product-engineering/',
     '/services/ai-integration/',
     '/services/production-reliability/',
     '/case-studies/order-inventory-consistency/',
   ];
   const titles = new Set();
+  const retired = await fetch(new URL('/case-studies/wildlife-detection/', baseUrl), { redirect: 'manual' });
+  assert.equal(retired.status, 404, 'removed case study returns 404');
 
   for (const route of routes) {
     const html = await page(route);
@@ -140,7 +144,8 @@ test('all indexable pages have unique titles, self canonicals, index directives,
       if (route.includes('ai-integration')) {
         assert.ok(html.includes('href="https://github.com/sheraz-zafar/cited-document-retrieval-reference"'));
         assert.ok(html.includes('Run the cited document retrieval reference on GitHub'));
-        assert.ok(html.includes('href="/case-studies/wildlife-detection/"'));
+        assert.ok(html.includes('href="/case-studies/cited-document-retrieval/"'));
+        assert.ok(!html.includes('href="/case-studies/wildlife-detection/"'), 'removed case study is not linked');
       } else {
         assert.ok(html.includes('href="/case-studies/order-inventory-consistency/"'));
         assert.ok(html.includes('/lib/order-inventory-model.mjs'));
@@ -207,7 +212,7 @@ test('robots and sitemap point crawlers to the canonical host', async () => {
   const sitemap = await (await fetch(new URL('/sitemap.xml', baseUrl))).text();
   assert.match(sitemap, /https:\/\/www\.sherazdevsolutions\.com\/services\/product-engineering\//);
   assert.match(sitemap, /https:\/\/www\.sherazdevsolutions\.com\/case-studies\/order-inventory-consistency\//);
-  assert.match(sitemap, /https:\/\/www\.sherazdevsolutions\.com\/case-studies\/wildlife-detection\//);
+  assert.doesNotMatch(sitemap, /https:\/\/www\.sherazdevsolutions\.com\/case-studies\/wildlife-detection\//);
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
   assert.ok(urls.includes('https://www.sherazdevsolutions.com/hire/'));
   assert.ok(urls.includes('https://www.sherazdevsolutions.com/case-studies/realtime-session-recovery/'));
@@ -220,10 +225,11 @@ test('robots and sitemap point crawlers to the canonical host', async () => {
     '/services/cloud-devops/', '/services/product-engineering/', '/services/ai-integration/',
     '/services/production-reliability/', '/case-studies/', '/case-studies/logistics-quote-comparison/',
     '/case-studies/pos-saas-reporting/', '/case-studies/cited-document-retrieval/',
-    '/case-studies/realtime-session-recovery/', '/case-studies/wildlife-detection/',
+    '/case-studies/realtime-session-recovery/', '/case-studies/property-valuation-platform/',
+    '/case-studies/live-market-dashboard/', '/case-studies/digital-key-delivery/',
     '/case-studies/order-inventory-consistency/',
   ];
-  assert.equal(urls.length, 22);
+  assert.equal(urls.length, 24);
   assert.deepEqual(urls.toSorted(), expectedPaths.map(path => 'https://www.sherazdevsolutions.com' + path).toSorted());
   assert.doesNotMatch(sitemap, /\/resume[\/<]/, 'exclude redirect aliases');
   const dated = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)];
@@ -409,6 +415,9 @@ test('homepage leads with varied engineering evidence, with POS retained as supp
     '/case-studies/logistics-quote-comparison/',
     '/case-studies/realtime-session-recovery/',
     '/case-studies/pos-saas-reporting/',
+    '/case-studies/property-valuation-platform/',
+    '/case-studies/live-market-dashboard/',
+    '/case-studies/digital-key-delivery/',
   ]);
   assert.match(evidence, /Client delivery, anonymized\. The figures here are fictional/);
   assert.match(evidence, /Open-source simulation with tests\. Not a customer deployment/);
@@ -417,13 +426,16 @@ test('homepage leads with varied engineering evidence, with POS retained as supp
   const work = await page('/case-studies/');
   assert.match(evidence, /href="\/case-studies\/"/);
   for (const path of [
-    '/case-studies/wildlife-detection/', '/case-studies/logistics-quote-comparison/',
+    '/case-studies/property-valuation-platform/', '/case-studies/live-market-dashboard/',
+    '/case-studies/digital-key-delivery/', '/case-studies/logistics-quote-comparison/',
     '/case-studies/realtime-session-recovery/', '/case-studies/cited-document-retrieval/',
     'https://github.com/sheraz-zafar/saas-reliability-reference', '/case-studies/pos-saas-reporting/',
     '/case-studies/order-inventory-consistency/',
   ]) assert.ok(work.includes(`href="${path}"`), `${path} discoverable from work index`);
-  assert.match(work, /Production deployment is not claimed/);
-  assert.match(work, /Implemented prototype/);
+  assert.doesNotMatch(work, /href="\/case-studies\/wildlife-detection\/"/);
+  assert.doesNotMatch(evidence, /href="\/case-studies\/wildlife-detection\/"/);
+  assert.match(work, /Client delivery, name changed/);
+  assert.match(work, /Client MVP, name changed/);
   assert.match(work, /Client delivery, anonymized/);
   assert.match(work, /Open-source lab/);
   assert.match(work, /Synthetic reference on GitHub/);
