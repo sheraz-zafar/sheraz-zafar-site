@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Breadcrumb } from '@/components/site/breadcrumb';
+import { FaqList, faqSchema } from '@/components/site/faq-list';
 import { JsonLd } from '@/components/site/json-ld';
+import { serviceFaqs } from '@/lib/content';
 import { breadcrumbs, pageMetadata } from '@/lib/metadata';
 import { personId, profileLinks, profileRole } from '@/lib/profile';
 import { services, type ServiceKey } from '@/lib/services';
@@ -42,6 +44,7 @@ export default async function ServicePage({ params }: Props) {
       areaServed: 'Worldwide',
     }} />
     <JsonLd data={{ '@context': 'https://schema.org', ...breadcrumbs(path, [['Services', '/services/'], [item.title, path]]) }} />
+    <JsonLd data={{ '@context': 'https://schema.org', ...faqSchema(`${url}#questions`, serviceFaqs[service]) }} />
     <Breadcrumb trail={[{ href: '/services/', label: 'Services' }]} current={item.title} />
     <h1 className="mt-8 max-w-4xl text-4xl md:text-6xl">{item.title}</h1>
     <p className="mt-6 max-w-[62ch] text-xl">{item.summary}</p>
@@ -57,6 +60,7 @@ export default async function ServicePage({ params }: Props) {
     </section>
     <section className={row}><h2 className={h2}>What’s not included</h2><div className="prose-copy"><p>{item.boundary}</p></div></section>
     <section className={row}><h2 className={h2}>Engineering evidence</h2><div className="prose-copy"><p>{item.evidenceNote}</p><ul>{item.evidence.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></div></section>
+    <section className={row} id="questions"><h2 className={h2}>Common questions</h2><FaqList faqs={serviceFaqs[service]} /></section>
     <section className={row}><h2 className={h2}>How to start</h2><div className="prose-copy"><p>{item.start}</p><Button asChild className="mt-6 h-12 px-6 text-base"><Link href="/hire/#project-inquiry" data-analytics-contact="form">Tell me about your project</Link></Button></div></section>
   </main>;
 }

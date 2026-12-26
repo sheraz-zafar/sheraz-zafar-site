@@ -17,6 +17,17 @@ type CaseMeta = {
   genre?: string;
 };
 
+// First publication, from the repository history.
+const published: Record<string, string> = {
+  'logistics-quote-comparison': '2026-12-09',
+  'pos-saas-reporting': '2026-12-09',
+  'cited-document-retrieval': '2026-12-09',
+  'realtime-session-recovery': '2026-12-09',
+  'wildlife-detection': '2026-11-23',
+  'order-inventory-consistency': '2026-11-18',
+};
+const modified = '2026-12-26';
+
 const casePath = (slug: string) => `/case-studies/${slug}/`;
 
 export function evidenceCaseMetadata({ slug, title, description }: CaseMeta): Metadata {
@@ -42,7 +53,7 @@ export function EvidenceCase({ meta, status, lead, role, stack, boundary, childr
       '@graph': [
         {
           '@type': 'TechArticle', '@id': url + '#article', url, headline: meta.title,
-          description: meta.description, mainEntityOfPage: url, image: socialImage.url, inLanguage: 'en',
+          description: meta.description, mainEntityOfPage: url, image: socialImage.url, datePublished: published[meta.slug], dateModified: modified, inLanguage: 'en',
           author: { '@type': 'Person', '@id': personId, name: 'Sheraz Zafar', url: siteUrl + '/' },
           isPartOf: { '@id': websiteId },
           ...(meta.citation && { citation: meta.citation }),

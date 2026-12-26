@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Breadcrumb } from '@/components/site/breadcrumb';
 import { ContactSection } from '@/components/site/contact-section';
+import { FaqList, faqSchema } from '@/components/site/faq-list';
 import { JsonLd } from '@/components/site/json-ld';
+import { hireFaqs } from '@/lib/content';
 import { breadcrumbs, pageMetadata } from '@/lib/metadata';
 import { person, personId, profileLinks, websiteId } from '@/lib/profile';
 import { siteUrl } from '@/lib/site';
@@ -41,6 +43,7 @@ export default function HirePage() {
             breadcrumb: { '@id': `${hireUrl}#breadcrumbs` }, mainEntity: { '@id': `${hireUrl}#service` } },
           breadcrumbs('/hire/', [['Hire Sheraz Zafar', '/hire/']]),
           person,
+          faqSchema(`${hireUrl}#questions`, hireFaqs),
           { '@type': 'Service', '@id': `${hireUrl}#service`, url: hireUrl,
             name: 'Independent software and systems engineering', provider: { '@id': personId },
             serviceType: ['SaaS product development', 'Backend architecture and integrations', 'Applied AI integration', 'Production reliability'],
@@ -87,6 +90,11 @@ export default function HirePage() {
             <li><a href="https://github.com/sheraz-zafar/saas-reliability-reference">SaaS Reliability Reference on GitHub</a>: a synthetic Next.js and PostgreSQL workspace for checking tenant boundaries, roles and job recovery. It is not a commercial deployment.</li>
           </ul>
           <p>For everything else, see <a href={profileLinks.github}>my GitHub repositories</a>, <a href={profileLinks.linkedin}>my LinkedIn profile</a>, <a href={profileLinks.fiverr}>my Fiverr profile and client reviews</a>, or <Link href="/about/">my full work history</Link>, which you can save as a PDF.</p></div>
+        </section>
+
+        <section id="questions" className="mt-16 grid gap-x-16 gap-y-6 border-t pt-10 lg:grid-cols-[1fr_2fr]">
+          <h2 className="text-3xl">Common questions</h2>
+          <FaqList faqs={hireFaqs} />
         </section>
       </div>
       <ContactSection id="project-inquiry" source="hire" title="Tell me what you need to ship or fix" intro="A few sentences are enough to start. Budget and timing are optional." />

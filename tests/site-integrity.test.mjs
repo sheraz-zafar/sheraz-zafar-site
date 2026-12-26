@@ -36,14 +36,19 @@ test('each page has one h1, a unique title and description, and its own canonica
   }
 });
 
-test('FAQ schema matches the visible answers', () => {
-  const html = pages.get('/');
-  const visible = html.replace(/<script[\s\S]*?<\/script>/g, '');
-  const faq = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
-    .flatMap(([, json]) => JSON.parse(json)['@graph']).find((node) => node['@type'] === 'FAQPage');
-  assert.ok(faq.mainEntity.length > 0);
-  for (const { name, acceptedAnswer } of faq.mainEntity) {
-    assert.ok(visible.includes(name), name);
-    assert.ok(visible.includes(acceptedAnswer.text), acceptedAnswer.text);
+test('FAQ schema matches the visible answers on every page that has it', () => {
+  const decode = (text) => text.replaceAll('&amp;', '&').replaceAll('&#x27;', "'").replaceAll('&quot;', '"');
+  let found = 0;
+  for (const [path, html] of pages) {
+    const visible = decode(html.replace(/<script[\s\S]*?<\/script>/g, ''));
+    const faqs = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+      .flatMap(([, json]) => { const data = JSON.parse(json); return data['@graph'] ?? [data]; })
+      .filter((node) => node['@type'] === 'FAQPage');
+    for (const { name, acceptedAnswer } of faqs.flatMap((faq) => faq.mainEntity)) {
+      found += 1;
+      assert.ok(visible.includes(name), `${path}: ${name}`);
+      assert.ok(visible.includes(acceptedAnswer.text), `${path}: ${acceptedAnswer.text}`);
+    }
   }
+  assert.ok(found >= 20);
 });

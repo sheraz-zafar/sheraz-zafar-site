@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { AskPanel } from '@/components/site/ask-panel';
 import { ContactSection } from '@/components/site/contact-section';
+import { FaqList } from '@/components/site/faq-list';
 import { JsonLd } from '@/components/site/json-ld';
 import { WorkList } from '@/components/site/work-list';
 import { faqs, journey, projects } from '@/lib/content';
@@ -31,23 +32,38 @@ export default function Home() {
   return <main id="top">
     <JsonLd data={profileStructuredData} />
 
-    <section className="hero shell grid gap-10 pt-10 pb-16 md:pt-14 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:pb-20">
+    <section className="hero shell grid gap-8 pt-6 pb-14 md:grid-cols-[1.45fr_1fr] md:gap-10 md:pt-14 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:pb-20">
       <div className="flex flex-col">
-        <h1 className="text-[2.35rem] sm:text-5xl xl:text-[4.1rem]">Independent Senior Software &amp; Systems Engineer for Remote Contracts.</h1>
+        <h1 className="text-[2.1rem] sm:text-5xl md:text-[2.6rem] lg:text-5xl xl:text-[4.1rem]">Independent Senior Software &amp; Systems Engineer for Remote Contracts.</h1>
         <p className="mt-6 text-xl font-medium md:text-2xl">I design workflows. I build the systems behind them.</p>
         <p className="mt-4 max-w-[60ch]">I’m Sheraz Zafar. I build and maintain production SaaS with Next.js and Node.js, and help teams with backend architecture and AI integration. I take on selected remote contracts, subject to availability and time-zone fit.</p>
-        <div className="mt-8 flex flex-wrap gap-3 lg:mb-10">
+        <div className="mt-8 flex flex-wrap gap-3 md:mb-10">
           <Button asChild className="h-12 px-6 text-base"><Link href="/hire/">Hire me for remote contract work</Link></Button>
           <Button asChild variant="outline" className="border-foreground h-12 px-6 text-base shadow-none"><a href="#case-studies">See the work</a></Button>
         </div>
-        <dl className="mt-10 grid gap-x-8 gap-y-4 border-t pt-6 sm:grid-cols-2 lg:mt-auto">
+        <dl className="mt-10 grid gap-x-8 gap-y-4 border-t pt-6 sm:grid-cols-2 md:mt-auto">
           {facts.map(([term, detail]) => <div key={term}><dt className="text-muted-foreground text-sm">{term}</dt><dd className="font-medium">{detail}</dd></div>)}
         </dl>
       </div>
-      <picture className="relative order-first aspect-square overflow-hidden sm:aspect-[4/3] lg:order-none lg:aspect-auto lg:min-h-[36rem]">
+      <picture className="relative order-first aspect-[16/10] overflow-hidden sm:aspect-[2/1] md:order-none md:aspect-[4/5] md:self-start lg:aspect-auto lg:min-h-[36rem] lg:self-stretch">
         <source media="(max-width: 680px)" srcSet="/assets/sheraz-portrait-720.webp" type="image/webp" />
-        <Image src="/assets/sheraz-portrait-960.webp" alt="Sheraz Zafar, senior software and systems engineer" fill fetchPriority="high" loading="eager" sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover object-[50%_20%]" />
+        <Image src="/assets/sheraz-portrait-960.webp" alt="Sheraz Zafar, senior software and systems engineer" fill fetchPriority="high" loading="eager" sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover object-[50%_12%] md:object-[50%_20%]" />
       </picture>
+    </section>
+
+    <section className="border-t" aria-label="Where to start">
+      <div className="shell grid md:grid-cols-2">
+        <div className="py-10 md:border-r md:py-12 md:pr-10 lg:pr-16">
+          <h2 className="text-2xl">Recruiters and employers</h2>
+          <p className="mt-3 max-w-[48ch]">Work history, skills and selected projects on one page. Save it as a PDF to share with your team.</p>
+          <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2"><Link href="/about/" className="text-link underline underline-offset-4">View work history</Link><a href={profileLinks.linkedin} className="text-link underline underline-offset-4">LinkedIn profile</a></p>
+        </div>
+        <div className="border-t py-10 md:border-t-0 md:py-12 md:pl-10 lg:pl-16">
+          <h2 className="text-2xl">Founders and product teams</h2>
+          <p className="mt-3 max-w-[48ch]">Describe what you need to ship or fix. I’ll reply by email about fit, scope and a sensible first step.</p>
+          <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2"><Link href="/hire/#project-inquiry" data-analytics-contact="form" className="text-link underline underline-offset-4">Send a project brief</Link><a href={profileLinks.fiverr} className="text-link underline underline-offset-4">Client reviews on Fiverr</a></p>
+        </div>
+      </div>
     </section>
 
     <AskPanel />
@@ -139,17 +155,7 @@ export default function Home() {
 
     <section className="shell grid gap-10 py-20 md:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-20" id="questions" aria-labelledby="questions-heading">
       <h2 id="questions-heading" className="text-4xl md:text-[2.75rem]">Questions people ask before hiring</h2>
-      <div className="border-t">
-        {faqs.map(({ q, a, links }) => (
-          <details key={q} className="group border-b">
-            <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">{q}<span aria-hidden="true" className="text-muted-foreground text-2xl leading-none font-normal group-open:rotate-45">+</span></summary>
-            <div className="max-w-[65ch] pb-6">
-              <p>{a}</p>
-              {links && <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1">{links.map(({ href, label }) => <Link key={href} href={href} className="text-link underline underline-offset-4">{label}</Link>)}</p>}
-            </div>
-          </details>
-        ))}
-      </div>
+      <FaqList faqs={faqs} />
     </section>
 
     <ContactSection id="contact" source="home" title="Tell me what’s hard right now" intro="A few sentences about the product and the problem are enough. I’ll reply by email to discuss fit and next steps." />

@@ -19,7 +19,7 @@ export default function WildlifeDetectionCaseStudy() {
     </CaseSection>
     <CaseSection title="How the pipeline is separated" wide>
       <figure>
-        <div className="overflow-x-auto"><img src="/assets/wildlife-detection-architecture.svg" width="1200" height="420" className="h-auto w-full min-w-[44rem]" alt="Wildlife detection architecture from camera stream through detection, event persistence, recording, storage, notification and dashboard" /></div>
+        <div className="overflow-x-auto" tabIndex={0}><img src="/assets/wildlife-detection-architecture.svg" width="1200" height="420" className="h-auto w-full min-w-[44rem]" alt="Wildlife detection architecture from camera stream through detection, event persistence, recording, storage, notification and dashboard" /></div>
         <figcaption className="text-muted-foreground mt-4 text-sm">Technical components and data movement, without private implementation details.</figcaption>
       </figure>
     </CaseSection>

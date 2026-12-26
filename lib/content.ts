@@ -144,3 +144,28 @@ export const askExamples = [
   'Can I hire him directly?',
   'Does he know COBOL?',
 ];
+
+export const hireFaqs: Faq[] = [
+  { q: 'Can I hire Sheraz as a freelance Next.js or Node.js developer?', a: 'Yes. Sheraz takes freelance and contract work directly, mainly with Next.js, React, TypeScript, Node.js and PostgreSQL. He also has a Fiverr profile with client reviews.' },
+  { q: 'Can he join an existing codebase?', a: 'Yes. He works inside existing products: adding a feature, connecting an integration, or fixing a production problem without a rewrite.' },
+  { q: 'What if the problem is still unclear?', a: 'Start with paid technical discovery. You get a workflow map, the main risks and a proposed first implementation, and you can decide what to build after that.' },
+  { q: 'What does Sheraz need to get started?', a: 'A short description of the problem, your current stack and what a useful first result looks like. Do not send credentials or private customer data in the first message.' },
+];
+
+export const serviceFaqs: Record<string, Faq[]> = {
+  'product-engineering': [
+    { q: 'Can you extend our SaaS product without rewriting it?', a: 'Yes. I work inside the existing product and scope the change to one agreed area. A broader rebuild is a separate decision with its own scope.' },
+    { q: 'Do you handle both frontend and backend?', a: 'Yes. I work across React and Next.js interfaces, Node.js or NestJS APIs and PostgreSQL, so one person can follow the workflow from the screen to the stored data.' },
+    { q: 'What do we have at the end?', a: 'The agreed code changes, validation notes, and a short handover covering decisions, open risks and next steps.' },
+  ],
+  'ai-integration': [
+    { q: 'Can you add RAG to an application we already run?', a: 'Yes. A first slice can be a Python ingestion workflow, a searchable index that keeps source metadata, and an API connected to a review screen in your product.' },
+    { q: 'How do you stop the system from making up answers?', a: 'No setup removes that risk completely. I design for it: answers link to their source, weak evidence returns “insufficient evidence”, and uncertain cases go to a person.' },
+    { q: 'Do you guarantee a level of accuracy?', a: 'No. Accuracy depends on your documents and the model provider. We agree on test questions first, then measure against them.' },
+  ],
+  'production-reliability': [
+    { q: 'What kinds of production problems do you fix?', a: 'Duplicate webhook effects, stalled background jobs, stale realtime state, fragile integrations, and mismatches between an API and its database.' },
+    { q: 'Do you provide 24/7 on-call support?', a: 'No. I take on focused investigations and fixes. Round-the-clock incident response and uptime guarantees are not part of the standard scope.' },
+    { q: 'What should we send first?', a: 'A cleaned-up incident timeline, what you expected, what happened instead, and any relevant logs or traces with private data removed.' },
+  ],
+};
