@@ -5,10 +5,12 @@
 ## Key facts
 
 - Name: Sheraz Zafar
-- Role: Senior Full-Stack & Systems Engineer; Team Lead at Epicmetry since a promotion from Senior Full-Stack Engineer
+- Role: Senior Full-Stack & Systems Engineer; Team Lead at Airmob (contract), previously Senior Full-Stack Engineer and Team Lead at Epicmetry
 - Available for: full-time remote jobs and remote contracts, worldwide
 - Education: Bachelor of Science in Computer Science, Preston University, 2020
 - Location: Pakistan, working remotely worldwide
+- Languages: TypeScript, JavaScript, Python, PHP, Go, Rust, Kotlin
+- Mobile: React Native, Flutter, Kotlin
 - Frontend: React, Next.js, TypeScript
 - Backend: Node.js, NestJS, Express, Laravel/PHP, Python, Django, FastAPI
 - Data and infrastructure: PostgreSQL, MySQL, MongoDB, Redis, Docker, AWS, Azure
@@ -19,12 +21,20 @@
 
 - [About Sheraz Zafar](https://www.sherazdevsolutions.com/about/): Work history, skills, education and contact details.
 - [Hire Sheraz Zafar](https://www.sherazdevsolutions.com/hire/): Full-time and contract availability, how it works and the inquiry form.
+- [Hire Sheraz Zafar full-time](https://www.sherazdevsolutions.com/hire/full-time/): For recruiters and employers hiring remotely.
+- [Expertise](https://www.sherazdevsolutions.com/expertise/): Every language, framework and tool, with links to proof.
 - [Homepage](https://www.sherazdevsolutions.com/): Overview, selected work and answers to common questions.
 
 ## Services
 
 - [SaaS product engineering](https://www.sherazdevsolutions.com/services/product-engineering/): Interface, API and data work for one agreed product area.
 - [AI integration and retrieval](https://www.sherazdevsolutions.com/services/ai-integration/): Document extraction, cited retrieval and AI workflows in an existing product.
+- [Backend and API development](https://www.sherazdevsolutions.com/services/backend-development/): Node.js, Python, PHP, Go and Rust backends, databases and integrations.
+- [Mobile apps](https://www.sherazdevsolutions.com/services/mobile-apps/): React Native, Flutter and Kotlin apps with their backends.
+- [Voice AI](https://www.sherazdevsolutions.com/services/voice-ai/): Phone assistants with Vapi, Ultravox, Twilio, Vonage and Telnyx.
+- [Realtime systems](https://www.sherazdevsolutions.com/services/realtime-systems/): WebSockets, Socket.IO, WebRTC and Redis.
+- [Computer vision](https://www.sherazdevsolutions.com/services/computer-vision/): YOLO detection, cameras, alerts and dashboards.
+- [Cloud and DevOps](https://www.sherazdevsolutions.com/services/cloud-devops/): AWS, Azure, Docker, CI/CD and monitoring.
 - [Production reliability](https://www.sherazdevsolutions.com/services/production-reliability/): Investigating and fixing webhooks, queues, realtime state and integrations.
 
 ## Client and product work

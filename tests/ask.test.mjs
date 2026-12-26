@@ -21,7 +21,7 @@ test('questions land on the passage that supports them', () => {
   assert.match(ask('Can I hire him directly?', passages).passage.text, /hire Sheraz directly/);
   assert.match(ask('How much does he cost?', passages).passage.text, /budget/);
   assert.match(ask('Is he open to full-time roles?', passages).passage.text, /full-time remote/);
-  assert.match(ask('Has he led a team?', passages).passage.text, /leads the engineering team/i);
+  assert.match(ask('Has he led a team?', passages).passage.text, /Team Lead at Airmob/);
   assert.match(ask('What degree does he have?', passages).passage.text, /Computer Science/);
   assert.match(ask('Has he used Twilio?', passages).passage.text, /Twilio/);
   assert.match(ask('Did he work at Voho?', passages).passage.text, /Voho Ltd/);

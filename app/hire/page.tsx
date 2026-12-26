@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Breadcrumb } from '@/components/site/breadcrumb';
 import { ContactSection } from '@/components/site/contact-section';
 import { FaqList, faqSchema } from '@/components/site/faq-list';
 import { JsonLd } from '@/components/site/json-ld';
+import { PageHero } from '@/components/site/page-hero';
 import { hireFaqs } from '@/lib/content';
 import { breadcrumbs, pageMetadata } from '@/lib/metadata';
 import { person, personId, profileLinks, websiteId } from '@/lib/profile';
@@ -23,7 +23,7 @@ const facts = [
   ['Experience', '5+ years in software engineering'],
   ['Education', 'BS Computer Science, Preston University, 2020'],
   ['Main stack', 'Next.js, React, TypeScript, Node.js, PostgreSQL'],
-  ['Also', 'Python, FastAPI, Django, Laravel, Redis, Docker, RAG'],
+  ['Also', 'Python, PHP, Go, Rust, Kotlin, Flutter, AI, voice, vision, AWS, Azure'],
 ];
 
 const steps = [
@@ -51,21 +51,19 @@ export default function HirePage() {
             areaServed: 'Worldwide', description },
         ],
       }} />
-      <div className="shell py-12 md:py-16">
-        <Breadcrumb current="Hire Sheraz Zafar" />
-        <div className="mt-8 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
-          <div>
-            <h1 className="text-4xl md:text-[3.5rem]">Hire a Senior <span className="whitespace-nowrap">Full-Stack</span> &amp; SaaS Engineer, Full-Time or Contract.</h1>
-            <p className="mt-6 text-xl font-medium md:text-2xl">Build the next SaaS feature. Keep the rest working.</p>
-            <p className="mt-4 max-w-[62ch]">I’m Sheraz Zafar, a senior full-stack and systems engineer based in Pakistan. You can hire me for a full-time remote job or a remote contract, wherever your company is. I build and maintain production SaaS, and help with backend architecture and AI integration.</p>
-            <Button asChild className="mt-8 h-12 px-6 text-base"><a href="#project-inquiry" data-analytics-contact="form">Send a role or project brief</a></Button>
-          </div>
-          <dl className="bg-muted self-start p-7 md:p-8">
+      <PageHero tone="sun" current="Hire Sheraz Zafar"
+        title={<>Hire a Senior <span className="whitespace-nowrap">Full-Stack</span> Engineer, Full-Time or Contract.</>}
+        lead={<><p className="font-semibold">Build the next feature. Keep the rest working.</p><p className="mt-4 text-lg">I’m Sheraz Zafar, a senior full-stack and systems engineer based in Pakistan. You can hire me for a full-time remote job or a remote contract, wherever your company is.</p></>}
+        aside={<dl className="self-start bg-white p-7 md:p-8">
             {facts.map(([term, detail]) => <div key={term} className="border-b py-3 first:pt-0 last:border-0 last:pb-0"><dt className="text-muted-foreground text-sm">{term}</dt><dd className="font-medium">{detail}</dd></div>)}
-          </dl>
+          </dl>}>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button asChild className="bg-ink hover:bg-ink/85 h-12 px-6 text-base"><a href="#project-inquiry" data-analytics-contact="form">Send a role or project brief</a></Button>
+          <Button asChild variant="outline" className="border-ink hover:bg-white h-12 bg-transparent px-6 text-base shadow-none"><Link href="/hire/full-time/">I’m hiring full-time</Link></Button>
         </div>
-
-        <section className="mt-20 grid gap-x-16 gap-y-6 border-t pt-10 lg:grid-cols-[1fr_2fr]">
+      </PageHero>
+      <div className="shell pb-16 md:pb-20">
+        <section className="grid gap-x-16 gap-y-6 pt-16 lg:grid-cols-[1fr_2fr]">
           <h2 className="text-3xl">Where I can help</h2>
           <div className="prose-copy"><ul>
             <li><strong>Ship a feature:</strong> reporting, customer workflows, permissions, or document automation. We agree on a first slice and acceptance checks before building.</li>

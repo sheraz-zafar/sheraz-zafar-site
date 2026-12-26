@@ -83,7 +83,7 @@ export function ContactForm({ source = 'home' }: { source?: 'home' | 'hire' } = 
       <div className="grid gap-2 sm:col-span-2"><Label htmlFor="problem">What are you trying to solve?</Label><Textarea id="problem" name="problem" required maxLength={3000} rows={5} placeholder="The product, the problem, and what a useful first result would look like." onChange={resetSubmissionKey} className="min-h-36 bg-white text-base md:text-base" /></div>
       <div className="grid gap-2"><Label htmlFor="budget">Budget range (optional)</Label>{select('budget', ['Prefer not to say', 'Under $5,000', '$5,000–$15,000', '$15,000–$40,000', '$40,000+', 'To be discussed'], 'Prefer not to say')}</div>
       <div className="grid gap-2"><Label htmlFor="timeline">Timeline (optional)</Label>{select('timeline', ['Flexible / to be discussed', 'Within 2 weeks', 'Within a month', '1–3 months', 'Researching options'], 'Flexible / to be discussed')}</div>
-      <p className="text-muted-foreground text-sm sm:col-span-2">Your inquiry is emailed to me and you’ll get a confirmation. The site does not store form submissions.</p>
+      <p className="text-sm sm:col-span-2">Your inquiry is emailed to me and you’ll get a confirmation. The site does not store form submissions.</p>
       {status && <p className={`border-l-4 bg-white px-4 py-3 sm:col-span-2 ${status.kind === 'success' ? 'border-ring' : 'border-destructive text-destructive'}`} role={status.kind === 'error' ? 'alert' : 'status'} aria-live="polite">{status.message}</p>}
       <Button type="submit" disabled={sending} className="h-12 px-7 text-base sm:col-span-2 sm:w-fit">{sending ? 'Sending…' : 'Send inquiry'}</Button>
     </form>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { Breadcrumb } from '@/components/site/breadcrumb';
 import { JsonLd } from '@/components/site/json-ld';
+import { PageHero } from '@/components/site/page-hero';
 import { WorkList } from '@/components/site/work-list';
 import { projects } from '@/lib/content';
 import { breadcrumbs, pageMetadata } from '@/lib/metadata';
@@ -14,18 +14,19 @@ export const metadata: Metadata = pageMetadata({ title, description, path: '/cas
 export default function CaseStudiesPage() {
   const url = `${siteUrl}/case-studies/`;
   const written = projects.filter((p) => p.href);
-  return <main className="shell py-12 md:py-16">
+  return <main>
     <JsonLd data={{ '@context': 'https://schema.org', '@graph': [
       { '@type': 'CollectionPage', '@id': url, url, name: title, description, about: { '@id': personId }, isPartOf: { '@id': websiteId },
         mainEntity: { '@type': 'ItemList', itemListElement: written.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: p.href!.startsWith('/') ? siteUrl + p.href : p.href })) } },
       breadcrumbs('/case-studies/', [['Work', '/case-studies/']]),
     ] }} />
-    <Breadcrumb current="Work" />
-    <h1 className="mt-8 max-w-4xl text-4xl md:text-6xl">Work by Sheraz Zafar</h1>
-    <p className="mt-6 max-w-[62ch] text-lg">Client delivery first, then public code and analysis you can inspect. Client names, data and private plans are left out.</p>
+    <PageHero tone="cobalt" current="Work" title="Work by Sheraz Zafar"
+      lead={<p>Client delivery first, then public code and analysis you can inspect. Client names, data and private plans are left out.</p>} />
+    <div className="shell pb-16 md:pb-20">
     <h2 className="mt-16 mb-6 text-3xl">Client and product work</h2>
     <WorkList projects={projects.filter((p) => p.kind === 'delivery')} />
     <h2 className="mt-16 mb-6 text-3xl">Open source, prototypes and analysis</h2>
     <WorkList projects={projects.filter((p) => p.kind === 'public')} />
+    </div>
   </main>;
 }
