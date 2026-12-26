@@ -42,7 +42,7 @@ export const projects: Project[] = [
   {
     name: 'Infrastructure monitoring', kind: 'delivery', status: 'Initial build, details withheld',
     summary: 'A first version of VPS monitoring with host heartbeats, status alerts and an operator dashboard.',
-    contribution: 'I built the system and fixed rejected telemetry by tracing a mismatch between agent payloads and API validation.',
+    contribution: 'I built the system and traced rejected telemetry to a mismatch between agent payloads and API validation.',
     stack: 'Monitoring agents, telemetry API, operator dashboard',
   },
   {
@@ -84,7 +84,7 @@ export const journey: Job[] = [
   { dates: 'Nov 2026 to present', company: 'Airmob', role: 'Team Lead (contract)', body: 'Leads the engineering team across projects. The Epicmetry team moved to Airmob, a company in the same group, and Sheraz continued as team lead.', points: [] },
   { dates: 'Nov 2024 to Nov 2026', company: 'Epicmetry', role: 'Senior Full-Stack Engineer, then Team Lead', body: 'Promoted to Team Lead. Work covered multiple projects, including an enterprise partner portal, camera monitoring, a football fan product and operational reporting.', points: [
     'Coordinated delivery of an enterprise partner portal. Implemented role-based navigation, authenticated partner profiles, signed image uploads and content administration; verified builds and supported handover.',
-    'Built camera registration and monitoring interfaces. Integrated detection webhooks so operators could review face-detection events in the monitoring UI.',
+    'Built camera registration and monitoring interfaces. Integrated detection webhooks so operators could review events in the monitoring UI.',
     'Owned web frontend delivery for a football fan product, including multilingual admin features and coordination with the mobile developer.',
     'Delivered seven operational reports with filters, drill-down and CSV export. Traced mismatched totals across source systems and tested reconciliation across date boundaries.',
   ] },
@@ -113,6 +113,10 @@ export const capabilities = [
   { name: 'Cloud and operations', items: 'Docker, Linux, Nginx, AWS, Azure, CI/CD, production debugging' },
   { name: 'Also used', items: 'Go and Rust for backend work; Kotlin, React Native and Flutter for mobile' },
 ];
+
+// Counted order by order in December 2026. Orders are not separate projects:
+// several are milestones of one product.
+export const trackRecord = '52 completed Fiverr orders for 18 clients. 11 of them ordered again.';
 
 export const faqs: Faq[] = [
   {
@@ -143,6 +147,11 @@ export const faqs: Faq[] = [
     q: 'Does Sheraz have team lead experience?',
     a: 'Yes. Sheraz is Team Lead at Airmob on contract. He was promoted to Team Lead at Epicmetry, a company in the same group, where he also delivered frontend and integration work himself.',
     links: [{ href: '/about/#experience', label: 'Work history' }],
+  },
+  {
+    q: 'How many clients has Sheraz worked with on Fiverr?',
+    a: 'By December 2026 Sheraz had completed 52 Fiverr orders for 18 clients, and 11 of those clients came back and ordered again. Some orders are milestones of the same project. His other jobs and contracts are not in this count.',
+    links: [{ href: 'https://www.fiverr.com/sherazzafar176', label: 'Fiverr profile and reviews' }],
   },
   {
     q: 'Can Sheraz build and maintain a SaaS product?',

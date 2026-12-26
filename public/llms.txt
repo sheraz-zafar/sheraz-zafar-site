@@ -7,6 +7,7 @@
 - Name: Sheraz Zafar
 - Role: Senior Full-Stack & Systems Engineer; Team Lead at Airmob (contract), previously Senior Full-Stack Engineer and Team Lead at Epicmetry
 - Available for: full-time remote jobs and remote contracts, worldwide
+- Freelance record: 52 completed Fiverr orders for 18 clients, 11 of them repeat clients (December 2026)
 - Education: Bachelor of Science in Computer Science, Preston University, 2020
 - Location: Pakistan, working remotely worldwide
 - Languages: TypeScript, JavaScript, Python, PHP, Go, Rust, Kotlin

@@ -8,7 +8,7 @@ import { ContactSection } from '@/components/site/contact-section';
 import { FaqList } from '@/components/site/faq-list';
 import { JsonLd } from '@/components/site/json-ld';
 import { WorkList } from '@/components/site/work-list';
-import { faqs, journey, projects } from '@/lib/content';
+import { faqs, journey, projects, trackRecord } from '@/lib/content';
 import { pageMetadata } from '@/lib/metadata';
 import { profileDescription, profileLinks, profileStructuredData, profileTitle } from '@/lib/profile';
 import { compareFixtureQuotes, formatFixtureUSD, syntheticQuotes } from './case-studies/logistics-quote-comparison/quote-fixture';
@@ -103,7 +103,8 @@ export default function Home() {
         <h2 className="text-4xl md:text-5xl">Need something shipped?</h2>
         <p className="mt-5 max-w-[44ch] text-lg">Tell me what’s stuck or missing. I’ll reply by email with whether I fit, what I’d do first and what I need from you.</p>
         <Button asChild className="bg-ink hover:bg-ink/85 mt-8 h-12 px-6 text-base"><Link href="/hire/">See how contracts work</Link></Button>
-        <p className="mt-5"><a href={profileLinks.fiverr} className="underline underline-offset-4">Client reviews on Fiverr</a></p>
+        <p className="mt-8 max-w-[34ch] text-lg font-semibold">{trackRecord}</p>
+        <p className="mt-2"><a href={profileLinks.fiverr} className="underline underline-offset-4">Client reviews on Fiverr</a></p>
       </div>
     </section>
 
