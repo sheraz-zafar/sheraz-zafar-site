@@ -20,10 +20,10 @@ export default function PropertyValuationPlatform() {
     </CaseSection>
     <CaseSection title="How the system fits together" wide>
       <SystemMap caption="Simplified diagram. The client’s private architecture is not shown." stages={[
-        { tone: 'mint', name: 'Search', parts: [{ title: 'Search filters', detail: 'Location and property details the user picks.' }, { title: 'Request check', detail: 'Identical requests share one provider call.' }] },
-        { tone: 'sky', name: 'Data', parts: [{ title: 'Provider API', detail: 'Outside source of listings and sales.' }, { title: 'Cache', detail: 'Saves repeat calls, which cost time and credits.' }] },
-        { tone: 'lilac', name: 'Rules', parts: [{ title: 'Qualify comparables', detail: 'Drop records that are stale or cannot be compared.' }, { title: 'Value the property', detail: 'Calculate from the selected comparables only.' }] },
-        { tone: 'sun', name: 'Result', parts: [{ title: 'Property page', detail: 'Shows the figure with the sales behind it.' }, { title: 'Fallback state', detail: 'Says so when a listing is no longer available.' }] },
+        { name: 'Search', parts: [{ title: 'Search filters', detail: 'Location and property details the user picks.' }, { title: 'Request check', detail: 'Identical requests share one provider call.' }] },
+        { name: 'Data', parts: [{ title: 'Provider API', detail: 'Outside source of listings and sales.' }, { title: 'Cache', detail: 'Saves repeat calls, which cost time and credits.' }] },
+        { name: 'Rules', parts: [{ title: 'Qualify comparables', detail: 'Drop records that are stale or cannot be compared.' }, { title: 'Value the property', detail: 'Calculate from the selected comparables only.' }] },
+        { name: 'Result', parts: [{ title: 'Property page', detail: 'Shows the figure with the sales behind it.' }, { title: 'Fallback state', detail: 'Says so when a listing is no longer available.' }] },
       ]} />
     </CaseSection>
     <CaseSection title="Decisions that shaped it">

@@ -9,11 +9,11 @@ import { navigation } from './navigation';
 export function MobileNav() {
   return (
     <Sheet>
-      <SheetTrigger asChild><Button variant="outline" size="icon" className="md:hidden" aria-label="Open menu"><MenuIcon /></Button></SheetTrigger>
+      <SheetTrigger asChild><Button variant="outline" size="icon-lg" className="md:hidden" aria-label="Open menu"><MenuIcon /></Button></SheetTrigger>
       <SheetContent className="p-6">
         <SheetTitle>Menu</SheetTitle>
         <SheetDescription className="sr-only">Site pages</SheetDescription>
-        <nav aria-label="Mobile navigation" className="flex flex-col text-2xl font-medium">
+        <nav aria-label="Mobile navigation" className="flex flex-col text-xl font-semibold">
           {[...navigation, { label: 'Hire me', href: '/hire/' }].map(({ href, label }) => (
             <SheetClose asChild key={href}><Link href={href} className="border-b py-4">{label}</Link></SheetClose>
           ))}

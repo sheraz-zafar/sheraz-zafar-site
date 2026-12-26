@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CapabilityMural } from '@/components/site/capability-mural';
+import { ServiceGrid } from '@/components/site/service-grid';
 import { JsonLd } from '@/components/site/json-ld';
 import { PageHero } from '@/components/site/page-hero';
 import { breadcrumbs, pageMetadata } from '@/lib/metadata';
@@ -19,8 +19,8 @@ export default function ServicesPage() {
         mainEntity: { '@type': 'ItemList', itemListElement: serviceList.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: siteUrl + s.href })) } },
       breadcrumbs('/services/', [['Services', '/services/']]),
     ] }} />
-    <PageHero tone="ink" current="Services" title="Remote software engineering services"
+    <PageHero current="Services" title="Remote software engineering services"
       lead={<p>Nine kinds of work, one engineer. Need two or three together? That’s where I’m most useful, because nothing gets lost between specialists.</p>} />
-    <CapabilityMural heading="h2" />
+    <div className="shell py-12 md:py-16"><ServiceGrid heading="h2" /></div>
   </main>;
 }

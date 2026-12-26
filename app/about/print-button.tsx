@@ -3,5 +3,5 @@
 import { Button } from '@/components/ui/button';
 
 export function PrintButton() {
-  return <Button variant="outline" onClick={() => window.print()} className="no-print border-foreground h-12 px-6 text-base shadow-none">Print or save as PDF</Button>;
+  return <Button variant="outline-light" size="xl" onClick={() => window.print()} className="no-print">Print or save as PDF</Button>;
 }

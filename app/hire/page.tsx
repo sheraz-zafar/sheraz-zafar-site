@@ -52,20 +52,20 @@ export default function HirePage() {
             areaServed: 'Worldwide', description },
         ],
       }} />
-      <PageHero tone="sun" current="Hire Sheraz Zafar"
+      <PageHero current="Hire Sheraz Zafar"
         title={<>Hire a Senior <span className="whitespace-nowrap">Full-Stack</span> Engineer, Full-Time or Contract.</>}
         lead={<><p className="font-semibold">Build the next feature. Keep the rest working.</p><p className="mt-4 text-lg">I’m Sheraz Zafar, a senior full-stack and systems engineer based in Pakistan. You can hire me for a full-time remote job or a remote contract, wherever your company is.</p></>}
-        aside={<dl className="self-start bg-white p-7 md:p-8">
+        aside={<dl className="on-light self-start p-6 md:p-8">
             {facts.map(([term, detail]) => <div key={term} className="border-b py-3 first:pt-0 last:border-0 last:pb-0"><dt className="text-muted-foreground text-sm">{term}</dt><dd className="font-medium">{detail}</dd></div>)}
           </dl>}>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild className="bg-ink hover:bg-ink/85 h-12 px-6 text-base"><a href="#project-inquiry" data-analytics-contact="form">Send a role or project brief</a></Button>
-          <Button asChild variant="outline" className="border-ink hover:bg-white h-12 bg-transparent px-6 text-base shadow-none"><Link href="/hire/full-time/">I’m hiring full-time</Link></Button>
+          <Button asChild size="xl" variant="light"><a href="#project-inquiry" data-analytics-contact="form">Send a role or project brief</a></Button>
+          <Button asChild size="xl" variant="outline-light"><Link href="/hire/full-time/">I’m hiring full-time</Link></Button>
         </div>
       </PageHero>
-      <div className="shell pb-16 md:pb-20">
-        <section className="grid gap-x-16 gap-y-6 pt-16 lg:grid-cols-[1fr_2fr]">
-          <h2 className="text-3xl">Where I can help</h2>
+      <div className="shell">
+        <section className="split">
+          <h2>Where I can help</h2>
           <div className="prose-copy"><ul>
             <li><strong>Ship a feature:</strong> reporting, customer workflows, permissions, or document automation. We agree on a first slice and acceptance checks before building.</li>
             <li><strong>Ongoing SaaS maintenance:</strong> diagnose production bugs, fix fragile integrations, add regression coverage, and leave clear handover notes.</li>
@@ -74,15 +74,15 @@ export default function HirePage() {
           </ul><p><Link href="/services/">Read what each service includes</Link></p></div>
         </section>
 
-        <section className="mt-16 grid gap-x-16 gap-y-6 border-t pt-10 lg:grid-cols-[1fr_2fr]">
-          <h2 className="text-3xl">How a contract works</h2>
+        <section className="split">
+          <h2>How a contract works</h2>
           <ol className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
             {steps.map(([name, body], i) => <li key={name}><h3 className="text-xl">{i + 1}. {name}</h3><p className="mt-2">{body}</p></li>)}
           </ol>
         </section>
 
-        <section className="mt-16 grid gap-x-16 gap-y-6 border-t pt-10 lg:grid-cols-[1fr_2fr]">
-          <h2 className="text-3xl">Check my work first</h2>
+        <section className="split">
+          <h2>Check my work first</h2>
           <div className="prose-copy"><ul>
             <li><Link href="/case-studies/pos-saas-reporting/">Multi-location POS reporting</Link>: I owned the frontend for seven production reporting screens.</li>
             <li><Link href="/case-studies/logistics-quote-comparison/">Logistics quote comparison</Link>: I built the extraction and deterministic comparison features. The public example uses fictional quotes.</li>
@@ -92,8 +92,8 @@ export default function HirePage() {
           <p>For everything else, see <a href={profileLinks.github}>my GitHub repositories</a>, <a href={profileLinks.linkedin}>my LinkedIn profile</a>, <a href={profileLinks.fiverr}>my Fiverr profile and client reviews</a>, or <Link href="/about/">my full work history</Link>, which you can save as a PDF.</p></div>
         </section>
 
-        <section id="questions" className="mt-16 grid gap-x-16 gap-y-6 border-t pt-10 lg:grid-cols-[1fr_2fr]">
-          <h2 className="text-3xl">Common questions</h2>
+        <section id="questions" className="split">
+          <h2>Common questions</h2>
           <FaqList faqs={hireFaqs} />
         </section>
       </div>

@@ -20,7 +20,7 @@ export const profileDescription = 'Sheraz Zafar is a senior full-stack engineer 
 export const person = {
   '@type': 'Person', '@id': personId, name: 'Sheraz Zafar', givenName: 'Sheraz', familyName: 'Zafar',
   url: `${siteUrl}/`, mainEntityOfPage: `${siteUrl}/about/`,
-  image: `${siteUrl}/assets/sheraz-portrait.png`, jobTitle: profileRole, description: profileDescription,
+  image: { '@type': 'ImageObject', '@id': `${siteUrl}/#portrait`, url: `${siteUrl}/assets/sheraz-portrait.png`, width: 1254, height: 1254, caption: 'Sheraz Zafar' }, jobTitle: profileRole, description: profileDescription,
   email: `mailto:${contactEmail}`,
   address: { '@type': 'PostalAddress', addressCountry: 'PK' },
   disambiguatingDescription: 'Software engineer and team lead from Pakistan, sherazdevsolutions.com',
@@ -36,7 +36,7 @@ export const website = { '@type': 'WebSite', '@id': websiteId, url: `${siteUrl}/
 export const profileStructuredData = { '@context': 'https://schema.org', '@graph': [
   person,
   website,
-  { '@type': 'ProfilePage', '@id': `${siteUrl}/#profile`, url: `${siteUrl}/`, name: profileTitle, description: profileDescription, mainEntity: { '@id': personId }, isPartOf: { '@id': websiteId } },
+  { '@type': 'ProfilePage', '@id': `${siteUrl}/#profile`, url: `${siteUrl}/`, name: profileTitle, description: profileDescription, dateModified: '2026-12-26', primaryImageOfPage: { '@id': `${siteUrl}/#portrait` }, mainEntity: { '@id': personId }, isPartOf: { '@id': websiteId } },
   { '@type': 'FAQPage', '@id': `${siteUrl}/#questions`, isPartOf: { '@id': websiteId }, about: { '@id': personId },
     mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ] };

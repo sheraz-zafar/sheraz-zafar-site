@@ -20,10 +20,10 @@ export default function DigitalKeyDelivery() {
     </CaseSection>
     <CaseSection title="How the system fits together" wide>
       <SystemMap caption="Simplified diagram. The client’s private architecture is not shown." stages={[
-        { tone: 'coral', name: 'Order', parts: [{ title: 'Incoming webhook', detail: 'A sales channel reports a new order.' }] },
-        { tone: 'lilac', name: 'Backend', parts: [{ title: 'Validate', detail: 'Check the event before acting on it.' }, { title: 'Recognise repeats', detail: 'The same order must not start a second delivery.' }] },
-        { tone: 'mint', name: 'Database', parts: [{ title: 'Assign one key', detail: 'Pick and mark a key in one transaction.' }, { title: 'Order record', detail: 'Links the key to its order.' }] },
-        { tone: 'sun', name: 'Operations', parts: [{ title: 'Response', detail: 'Returns the outcome to the channel.' }, { title: 'Admin dashboard', detail: 'Stock and orders update live.' }] },
+        { name: 'Order', parts: [{ title: 'Incoming webhook', detail: 'A sales channel reports a new order.' }] },
+        { name: 'Backend', parts: [{ title: 'Validate', detail: 'Check the event before acting on it.' }, { title: 'Recognise repeats', detail: 'The same order must not start a second delivery.' }] },
+        { name: 'Database', parts: [{ title: 'Assign one key', detail: 'Pick and mark a key in one transaction.' }, { title: 'Order record', detail: 'Links the key to its order.' }] },
+        { name: 'Operations', parts: [{ title: 'Response', detail: 'Returns the outcome to the channel.' }, { title: 'Admin dashboard', detail: 'Stock and orders update live.' }] },
       ]} />
     </CaseSection>
     <CaseSection title="Decisions that shaped it">
