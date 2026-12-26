@@ -88,6 +88,18 @@ export const projects: Project[] = [
     stack: 'Next.js, PostgreSQL', href: 'https://github.com/sheraz-zafar/saas-reliability-reference',
   },
   {
+    name: 'Reliability Field Labs', kind: 'public', status: 'Open source on GitHub',
+    summary: 'Small tested programs for failures that show up after launch: overload, replayed events, unsaved drafts and late replies.',
+    contribution: 'I maintain the code and tests in Go, Rust, Kotlin, React Native and Flutter. They use synthetic data, not client code.',
+    stack: 'Go, Rust, Kotlin, React Native, Flutter', href: 'https://github.com/sheraz-zafar/reliability-field-labs',
+  },
+  {
+    name: 'Webhook Replay Lab', kind: 'public', status: 'Open source on GitHub',
+    summary: 'Replays duplicate and out-of-order webhooks in the browser, so you can see which ones should change anything.',
+    contribution: 'I maintain the lab and its tests. It runs in memory and is not a payment system.',
+    stack: 'Rust, WebAssembly', href: 'https://github.com/sheraz-zafar/webhook-replay-lab',
+  },
+  {
     name: 'Payment and inventory consistency', kind: 'public', status: 'Interactive analysis',
     summary: 'Explore what should happen when a payment callback is late or repeated while the last item is reserved.',
     contribution: 'I wrote the analysis and a small tested state model. It is illustrative, not a client system.',
@@ -285,21 +297,22 @@ const cv = (label: string): LinkRef => ({ href: '/about/#experience', label });
 export const expertise: { group: string; items: Tech[] }[] = [
   { group: 'Programming languages', items: [
     { name: 'TypeScript and JavaScript', use: 'Web apps, APIs, realtime clients and tooling', seen: { href: '/case-studies/realtime-session-recovery/', label: 'Realtime recovery lab' } },
-    { name: 'Python', use: 'AI pipelines, document extraction, computer vision, APIs' },
+    { name: 'Python', use: 'AI pipelines, document extraction, computer vision, APIs', seen: { href: 'https://github.com/sheraz-zafar/voice-turn-lab', label: 'Voice Turn Lab on GitHub' } },
     { name: 'PHP', use: 'Laravel applications and existing business systems' },
-    { name: 'Go', use: 'Small, fast backend services' },
-    { name: 'Rust', use: 'Backend work where memory safety and speed matter' },
-    { name: 'Kotlin', use: 'Native Android' },
+    { name: 'Go', use: 'Small, fast backend services', seen: { href: 'https://github.com/sheraz-zafar/reliability-field-labs/blob/main/gate.go', label: 'Go overload control on GitHub' } },
+    { name: 'Rust', use: 'Backend work where memory safety and speed matter', seen: { href: 'https://github.com/sheraz-zafar/webhook-replay-lab', label: 'Rust Webhook Replay Lab' } },
+    { name: 'Kotlin', use: 'Native Android', seen: { href: 'https://github.com/sheraz-zafar/reliability-field-labs/blob/main/DraftSync.kt', label: 'Kotlin draft sync on GitHub' } },
+    { name: 'Java', use: 'Concurrency and Java 21 virtual threads', seen: { href: 'https://github.com/sheraz-zafar/java-virtual-thread-admission-lab', label: 'Java Virtual Thread Lab' } },
   ] },
   { group: 'Web and mobile', items: [
     { name: 'React and Next.js', use: 'Products, admin panels, reporting and this website', seen: { href: '/case-studies/pos-saas-reporting/', label: 'POS reporting' } },
-    { name: 'React Native', use: 'iOS and Android apps for teams that know React' },
-    { name: 'Flutter', use: 'Custom interfaces shared across iOS and Android' },
+    { name: 'React Native', use: 'iOS and Android apps for teams that know React', seen: { href: 'https://github.com/sheraz-zafar/reliability-field-labs/blob/main/SearchScreen.tsx', label: 'React Native search on GitHub' } },
+    { name: 'Flutter', use: 'Custom interfaces shared across iOS and Android', seen: { href: 'https://github.com/sheraz-zafar/reliability-field-labs/blob/main/QuantityRepair.dart', label: 'Flutter optimistic updates on GitHub' } },
   ] },
   { group: 'Backend frameworks', items: [
     { name: 'Node.js and Express', use: 'APIs, integrations and background jobs', seen: cv('Playeon video service') },
     { name: 'NestJS', use: 'Structured, multi-tenant backends', seen: { href: '/case-studies/digital-key-delivery/', label: 'Digital key delivery' } },
-    { name: 'Django and FastAPI', use: 'Python products and AI services' },
+    { name: 'Django and FastAPI', use: 'Python products and AI services', seen: { href: 'https://github.com/sheraz-zafar/reliability-field-labs/tree/main/django-outbox-lab', label: 'Django outbox lab on GitHub' } },
     { name: 'Laravel', use: 'PHP products, admin systems and APIs' },
   ] },
   { group: 'AI, voice and vision', items: [

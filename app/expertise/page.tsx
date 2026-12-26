@@ -25,7 +25,7 @@ export default function ExpertisePage() {
       breadcrumbs('/expertise/', [['Expertise', '/expertise/']]),
     ] }} />
     <PageHero tone="ink" current="Expertise" title="From the browser to the Raspberry Pi"
-      lead={<p>Seven programming languages, and the frameworks, databases, clouds and hardware around them. Where my work is described on this site, there’s a link so you can check it.</p>} />
+      lead={<p>Eight programming languages, and the frameworks, databases, clouds and hardware around them. Where my work is described on this site, there’s a link so you can check it.</p>} />
     {expertise.map(({ group, items }, i) => (
       <section key={group} className="grid border-b lg:grid-cols-[1fr_2.4fr]">
         <div className={cn('px-5 py-7 md:px-10 lg:py-12 lg:pl-[max(2.5rem,calc((100vw-78rem)/2+2.5rem))]', tones[groupTones[i]])}><h2 className="text-3xl">{group}</h2></div>

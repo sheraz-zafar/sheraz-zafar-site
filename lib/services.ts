@@ -159,8 +159,9 @@ export const services = {
     boundary: 'Store accounts, review decisions and developer fees sit with you and the app stores.',
     start: 'Send the main user journey and whether you already have a backend. I will suggest the framework that fits.',
     expertise: 'React Native shares skills and code with a React web team. Flutter suits a custom interface on both platforms. Kotlin is for native Android work. Node.js, Laravel or Django sits behind any of them.',
-    evidenceNote: 'My strongest public evidence is in web and backend work. For a football fan product I owned the web frontend and coordinated with the mobile developer. For mobile work, ask me to walk through relevant code on a call.',
+    evidenceNote: 'My strongest public evidence is in web and backend work. For a football fan product I owned the web frontend and coordinated with the mobile developer. My React Native, Flutter and Kotlin code is on GitHub as small tested examples, and I can walk you through it on a call.',
     evidence: [
+      { href: 'https://github.com/sheraz-zafar/reliability-field-labs#mobile-labs', label: 'Read the mobile examples on GitHub' },
       { href: '/about/#experience', label: 'Read my work history' },
       { href: '/expertise/', label: 'See every language and framework I work with' },
     ],
