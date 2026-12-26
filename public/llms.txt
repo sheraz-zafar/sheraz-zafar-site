@@ -42,6 +42,9 @@
 
 - [Logistics quote comparison](https://www.sherazdevsolutions.com/case-studies/logistics-quote-comparison/): Anonymized client delivery. The public example uses fictional quotes.
 - [Multi-location POS reporting](https://www.sherazdevsolutions.com/case-studies/pos-saas-reporting/): Owned the frontend for seven production reporting screens. The backend was shared team work.
+- [Property valuation platform](https://www.sherazdevsolutions.com/case-studies/property-valuation-platform/): Client delivery, project name changed. Comparable-sale filtering, valuation rules, stale data and caching.
+- [Live market dashboard](https://www.sherazdevsolutions.com/case-studies/live-market-dashboard/): Client delivery, project name changed. One shared live price state over WebSockets.
+- [Digital key delivery](https://www.sherazdevsolutions.com/case-studies/digital-key-delivery/): Client MVP, project name changed. Webhook intake and one-key-per-order stock assignment.
 
 ## Open source, prototypes and analysis
 

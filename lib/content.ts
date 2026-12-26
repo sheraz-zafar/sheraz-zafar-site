@@ -28,6 +28,24 @@ export const projects: Project[] = [
     stack: 'React, reporting APIs, CSV exports', href: '/case-studies/pos-saas-reporting/',
   },
   {
+    name: 'Fairmark, property valuation platform', kind: 'delivery', status: 'Client delivery, name changed',
+    summary: 'Property search and valuation from comparable sales, built to stay sensible when the outside data is old or missing.',
+    contribution: 'I built the comparable-sale filtering, the valuation rules, stale-record handling, caching and request deduplication.',
+    stack: 'PostgreSQL, caching, external property data API', href: '/case-studies/property-valuation-platform/',
+  },
+  {
+    name: 'Tickline, live market dashboard', kind: 'delivery', status: 'Client delivery, name changed',
+    summary: 'One live price feed shown in several places on a dashboard, without the numbers drifting apart.',
+    contribution: 'I built the shared price state, WebSocket reconnection, watchlist fixes and the loading, error and fallback states.',
+    stack: 'WebSockets, external market data, responsive web dashboard', href: '/case-studies/live-market-dashboard/',
+  },
+  {
+    name: 'Keyshelf, digital key delivery', kind: 'delivery', status: 'Client MVP, name changed',
+    summary: 'An order arrives by webhook and gets one digital key from stock. The hard rule is that no key goes out twice.',
+    contribution: 'I built the backend, webhook intake and admin dashboard, and deployed them to a server.',
+    stack: 'NestJS, Next.js, PostgreSQL, WebSockets, webhooks', href: '/case-studies/digital-key-delivery/',
+  },
+  {
     name: 'Partner operations portal', kind: 'delivery', status: 'Product delivery, details withheld',
     summary: 'Partner onboarding, role-based access, knowledge resources, support workflows and admin screens.',
     contribution: 'I coordinated implementation decisions and delivery quality while contributing to the product workflow.',
@@ -280,7 +298,7 @@ export const expertise: { group: string; items: Tech[] }[] = [
   ] },
   { group: 'Backend frameworks', items: [
     { name: 'Node.js and Express', use: 'APIs, integrations and background jobs', seen: cv('Playeon video service') },
-    { name: 'NestJS', use: 'Structured, multi-tenant backends' },
+    { name: 'NestJS', use: 'Structured, multi-tenant backends', seen: { href: '/case-studies/digital-key-delivery/', label: 'Digital key delivery' } },
     { name: 'Django and FastAPI', use: 'Python products and AI services' },
     { name: 'Laravel', use: 'PHP products, admin systems and APIs' },
   ] },

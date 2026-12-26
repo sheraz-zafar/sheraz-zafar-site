@@ -7,7 +7,8 @@ import { PageHero } from '@/components/site/page-hero';
 import { breadcrumbs, pageMetadata, socialImage } from '@/lib/metadata';
 import { personId, websiteId } from '@/lib/profile';
 import { siteUrl } from '@/lib/site';
-import type { Tone } from '@/lib/tones';
+import { tones, type Tone } from '@/lib/tones';
+import { cn } from '@/lib/utils';
 
 type CaseMeta = {
   slug: string;
@@ -25,10 +26,14 @@ const published: Record<string, string> = {
   'cited-document-retrieval': '2026-12-09',
   'realtime-session-recovery': '2026-12-09',
   'order-inventory-consistency': '2026-11-18',
+  'property-valuation-platform': '2026-12-26',
+  'live-market-dashboard': '2026-12-26',
+  'digital-key-delivery': '2026-12-26',
 };
 const caseTones: Record<string, Tone> = {
   'logistics-quote-comparison': 'lilac', 'pos-saas-reporting': 'cobalt', 'cited-document-retrieval': 'mint',
   'realtime-session-recovery': 'pink', 'order-inventory-consistency': 'coral',
+  'property-valuation-platform': 'mint', 'live-market-dashboard': 'sky', 'digital-key-delivery': 'coral',
 };
 const modified = '2026-12-26';
 
@@ -112,9 +117,26 @@ export function Architecture({ title, steps }: { title: string; steps: readonly 
   </figure>;
 }
 
+/** Left-to-right system diagram on wide screens, top-to-bottom on phones. */
+export function SystemMap({ caption, stages }: { caption: string; stages: readonly { tone: Tone; name: string; parts: readonly { title: string; detail: string }[] }[] }) {
+  return <figure>
+    <ol className="grid gap-6 lg:grid-cols-4 lg:gap-4">
+      {stages.map(({ tone, name, parts }, i) => <li key={name} className={cn('relative p-5', tones[tone])}>
+        <h3 className="text-lg font-semibold">{name}</h3>
+        <ul className="mt-4 space-y-3">{parts.map(({ title, detail }) => <li key={title} className="text-ink bg-white p-4"><strong>{title}</strong><p className="mt-1 text-sm">{detail}</p></li>)}</ul>
+        {i < stages.length - 1 && <svg aria-hidden="true" viewBox="0 0 24 24" className="text-ink absolute -bottom-6 left-8 z-10 size-6 lg:top-5 lg:-right-5 lg:bottom-auto lg:left-auto lg:-rotate-90"><path d="M12 2v18m-6-6 6 6 6-6" stroke="currentColor" strokeWidth="2.5" fill="none" /></svg>}
+      </li>)}
+    </ol>
+    <figcaption className="text-muted-foreground mt-4 text-sm">{caption}</figcaption>
+  </figure>;
+}
+
 const cases = [
   ['logistics-quote-comparison', 'Logistics quote comparison'],
   ['pos-saas-reporting', 'Production POS reporting'],
+  ['property-valuation-platform', 'Fairmark, property valuation platform'],
+  ['live-market-dashboard', 'Tickline, live market dashboard'],
+  ['digital-key-delivery', 'Keyshelf, digital key delivery'],
   ['cited-document-retrieval', 'Cited document retrieval reference'],
   ['realtime-session-recovery', 'Realtime session recovery lab'],
   ['order-inventory-consistency', 'Payment and inventory analysis'],

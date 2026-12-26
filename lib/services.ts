@@ -23,6 +23,7 @@ export const services = {
     expertise: 'For React and Next.js interfaces backed by TypeScript, Node.js or NestJS APIs and PostgreSQL, I can trace the workflow across the UI, API contracts and persisted state. Fit includes checkout, permissions and operational workflows where a change touches several layers.',
     evidenceNote: 'The POS case documents my frontend delivery for seven reporting screens while keeping shared backend responsibilities explicit. The logistics case documents quote extraction and comparison with a fictional worked example. The payment and inventory model is a separate illustration, not production validation.',
     evidence: [
+      { href: '/case-studies/property-valuation-platform/', label: 'Read the property valuation case study' },
       { href: '/case-studies/pos-saas-reporting/', label: 'Review the production POS reporting case study' },
       { href: '/case-studies/logistics-quote-comparison/', label: 'Review the logistics comparison case study' },
       ...paymentEvidence,
@@ -82,6 +83,7 @@ export const services = {
     expertise: 'Node.js, NestJS and Express; Python with Django or FastAPI; PHP with Laravel; and Go or Rust where they fit better. PostgreSQL, MySQL, MongoDB and Redis for data. REST, webhooks and queues for everything between systems.',
     evidenceNote: 'My work history covers Express APIs for a video service and backend services for AI voice and document tools. The public SaaS reference lets you run and inspect tenant boundaries, roles and job recovery yourself.',
     evidence: [
+      { href: '/case-studies/digital-key-delivery/', label: 'Read the digital key delivery case study' },
       { href: 'https://github.com/sheraz-zafar/saas-reliability-reference', label: 'Run the multi-tenant SaaS reference on GitHub' },
       { href: '/case-studies/logistics-quote-comparison/', label: 'Read the logistics data extraction case study' },
       { href: '/about/#experience', label: 'See where I did this work' },
@@ -121,6 +123,7 @@ export const services = {
     expertise: 'WebSockets, Socket.IO, WebRTC, server-sent events and Redis Pub/Sub, with TypeScript and Node.js on both ends.',
     evidenceNote: 'I contributed to joining and live-room flows for an AI-moderated group product using WebRTC and Socket.IO. My open-source lab reproduces token expiry and stale sessions so you can watch the recovery work.',
     evidence: [
+      { href: '/case-studies/live-market-dashboard/', label: 'Read the live market dashboard case study' },
       { href: '/case-studies/realtime-session-recovery/', label: 'Read the realtime session recovery case study' },
       { href: 'https://github.com/sheraz-zafar/realtime-session-recovery-lab', label: 'Run the recovery lab on GitHub' },
     ],
