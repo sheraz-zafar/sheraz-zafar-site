@@ -5,7 +5,7 @@ import { ContactSection } from '@/components/site/contact-section';
 import { FaqList, faqSchema } from '@/components/site/faq-list';
 import { JsonLd } from '@/components/site/json-ld';
 import { PageHero } from '@/components/site/page-hero';
-import { hireFaqs } from '@/lib/content';
+import { hireFaqs, trackRecord } from '@/lib/content';
 import { breadcrumbs, pageMetadata } from '@/lib/metadata';
 import { person, personId, profileLinks, websiteId } from '@/lib/profile';
 import { siteUrl } from '@/lib/site';
@@ -21,6 +21,7 @@ const facts = [
   ['Location', 'Pakistan, working remotely worldwide'],
   ['Available for', 'Full-time remote jobs, and contracts for discovery, features, investigations or ongoing work'],
   ['Experience', '5+ years in software engineering'],
+  ['Freelance record', trackRecord],
   ['Education', 'BS Computer Science, Preston University, 2020'],
   ['Main stack', 'Next.js, React, TypeScript, Node.js, PostgreSQL'],
   ['Also', 'Python, PHP, Go, Rust, Kotlin, Flutter, AI, voice, vision, AWS, Azure'],

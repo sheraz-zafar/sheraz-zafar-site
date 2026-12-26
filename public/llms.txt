@@ -7,6 +7,7 @@
 - Name: Sheraz Zafar
 - Role: Senior Full-Stack & Systems Engineer; Team Lead at Airmob (contract), previously Senior Full-Stack Engineer and Team Lead at Epicmetry
 - Available for: full-time remote jobs and remote contracts, worldwide
+- Freelance record: 52 completed Fiverr orders for 18 clients, 11 of them repeat clients (December 2026)
 - Education: Bachelor of Science in Computer Science, Preston University, 2020
 - Location: Pakistan, working remotely worldwide
 - Languages: TypeScript, JavaScript, Python, PHP, Go, Rust, Kotlin
@@ -41,6 +42,9 @@
 
 - [Logistics quote comparison](https://www.sherazdevsolutions.com/case-studies/logistics-quote-comparison/): Anonymized client delivery. The public example uses fictional quotes.
 - [Multi-location POS reporting](https://www.sherazdevsolutions.com/case-studies/pos-saas-reporting/): Owned the frontend for seven production reporting screens. The backend was shared team work.
+- [Property valuation platform](https://www.sherazdevsolutions.com/case-studies/property-valuation-platform/): Client delivery, project name changed. Comparable-sale filtering, valuation rules, stale data and caching.
+- [Live market dashboard](https://www.sherazdevsolutions.com/case-studies/live-market-dashboard/): Client delivery, project name changed. One shared live price state over WebSockets.
+- [Digital key delivery](https://www.sherazdevsolutions.com/case-studies/digital-key-delivery/): Client MVP, project name changed. Webhook intake and one-key-per-order stock assignment.
 
 ## Open source, prototypes and analysis
 
@@ -48,7 +52,6 @@ These are not client deployments.
 
 - [Cited document retrieval](https://www.sherazdevsolutions.com/case-studies/cited-document-retrieval/): Runnable reference that cites a source or abstains.
 - [Realtime session recovery](https://www.sherazdevsolutions.com/case-studies/realtime-session-recovery/): Runnable simulation of token refresh and WebSocket reconnection.
-- [Wildlife detection](https://www.sherazdevsolutions.com/case-studies/wildlife-detection/): Implemented computer-vision prototype.
 - [Payment and inventory consistency](https://www.sherazdevsolutions.com/case-studies/order-inventory-consistency/): Illustrative engineering analysis with a tested state model.
 - [SaaS reliability reference](https://github.com/sheraz-zafar/saas-reliability-reference): Synthetic Next.js and PostgreSQL workspace.
 

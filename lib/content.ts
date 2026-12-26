@@ -28,6 +28,24 @@ export const projects: Project[] = [
     stack: 'React, reporting APIs, CSV exports', href: '/case-studies/pos-saas-reporting/',
   },
   {
+    name: 'Fairmark, property valuation platform', kind: 'delivery', status: 'Client delivery, name changed',
+    summary: 'Property search and valuation from comparable sales, built to stay sensible when the outside data is old or missing.',
+    contribution: 'I built the comparable-sale filtering, the valuation rules, stale-record handling, caching and request deduplication.',
+    stack: 'PostgreSQL, caching, external property data API', href: '/case-studies/property-valuation-platform/',
+  },
+  {
+    name: 'Tickline, live market dashboard', kind: 'delivery', status: 'Client delivery, name changed',
+    summary: 'One live price feed shown in several places on a dashboard, without the numbers drifting apart.',
+    contribution: 'I built the shared price state, WebSocket reconnection, watchlist fixes and the loading, error and fallback states.',
+    stack: 'WebSockets, external market data, responsive web dashboard', href: '/case-studies/live-market-dashboard/',
+  },
+  {
+    name: 'Keyshelf, digital key delivery', kind: 'delivery', status: 'Client MVP, name changed',
+    summary: 'An order arrives by webhook and gets one digital key from stock. The hard rule is that no key goes out twice.',
+    contribution: 'I built the backend, webhook intake and admin dashboard, and deployed them to a server.',
+    stack: 'NestJS, Next.js, PostgreSQL, WebSockets, webhooks', href: '/case-studies/digital-key-delivery/',
+  },
+  {
     name: 'Partner operations portal', kind: 'delivery', status: 'Product delivery, details withheld',
     summary: 'Partner onboarding, role-based access, knowledge resources, support workflows and admin screens.',
     contribution: 'I coordinated implementation decisions and delivery quality while contributing to the product workflow.',
@@ -40,15 +58,9 @@ export const projects: Project[] = [
     stack: 'Python, LangChain, Pinecone, OpenAI, RAG',
   },
   {
-    name: 'Multi-tenant resilience platform', kind: 'delivery', status: 'Client MVP, anonymized',
-    summary: 'Tenant and incident workflows with telemetry and health dashboards. Recovery validation was a follow-on design, not a shipped feature.',
-    contribution: 'I built the authentication, workflows and dashboards, and prepared the Docker-based client handover.',
-    stack: 'NestJS, Next.js, PostgreSQL, Docker',
-  },
-  {
     name: 'Infrastructure monitoring', kind: 'delivery', status: 'Initial build, details withheld',
     summary: 'A first version of VPS monitoring with host heartbeats, status alerts and an operator dashboard.',
-    contribution: 'I built the system and fixed rejected telemetry by tracing a mismatch between agent payloads and API validation.',
+    contribution: 'I built the system and traced rejected telemetry to a mismatch between agent payloads and API validation.',
     stack: 'Monitoring agents, telemetry API, operator dashboard',
   },
   {
@@ -76,18 +88,6 @@ export const projects: Project[] = [
     stack: 'Next.js, PostgreSQL', href: 'https://github.com/sheraz-zafar/saas-reliability-reference',
   },
   {
-    name: 'Wildlife detection pipeline', kind: 'public', status: 'Implemented prototype',
-    summary: 'Turns camera detections into recorded events a person can review. Production deployment is not claimed.',
-    contribution: 'I built the camera, detection, deduplication, recording, storage, notification, API and dashboard components.',
-    stack: 'YOLO, FastAPI, Next.js, SQLite, Docker', href: '/case-studies/wildlife-detection/',
-  },
-  {
-    name: 'Camera that follows movement', kind: 'public', status: 'Hardware prototype',
-    summary: 'A Raspberry Pi pan/tilt camera that detects and tracks a moving subject.',
-    contribution: 'I integrated detection and tracking, calibrated the hardware and wrote the rules for how the camera responds.',
-    stack: 'YOLO, Raspberry Pi',
-  },
-  {
     name: 'Payment and inventory consistency', kind: 'public', status: 'Interactive analysis',
     summary: 'Explore what should happen when a payment callback is late or repeated while the last item is reserved.',
     contribution: 'I wrote the analysis and a small tested state model. It is illustrative, not a client system.',
@@ -102,7 +102,7 @@ export const journey: Job[] = [
   { dates: 'Nov 2026 to present', company: 'Airmob', role: 'Team Lead (contract)', body: 'Leads the engineering team across projects. The Epicmetry team moved to Airmob, a company in the same group, and Sheraz continued as team lead.', points: [] },
   { dates: 'Nov 2024 to Nov 2026', company: 'Epicmetry', role: 'Senior Full-Stack Engineer, then Team Lead', body: 'Promoted to Team Lead. Work covered multiple projects, including an enterprise partner portal, camera monitoring, a football fan product and operational reporting.', points: [
     'Coordinated delivery of an enterprise partner portal. Implemented role-based navigation, authenticated partner profiles, signed image uploads and content administration; verified builds and supported handover.',
-    'Built camera registration and monitoring interfaces. Integrated detection webhooks so operators could review face-detection events in the monitoring UI.',
+    'Built camera registration and monitoring interfaces. Integrated detection webhooks so operators could review events in the monitoring UI.',
     'Owned web frontend delivery for a football fan product, including multilingual admin features and coordination with the mobile developer.',
     'Delivered seven operational reports with filters, drill-down and CSV export. Traced mismatched totals across source systems and tested reconciliation across date boundaries.',
   ] },
@@ -131,6 +131,10 @@ export const capabilities = [
   { name: 'Cloud and operations', items: 'Docker, Linux, Nginx, AWS, Azure, CI/CD, production debugging' },
   { name: 'Also used', items: 'Go and Rust for backend work; Kotlin, React Native and Flutter for mobile' },
 ];
+
+// Counted order by order in December 2026. Orders are not separate projects:
+// several are milestones of one product.
+export const trackRecord = '52 completed Fiverr orders for 18 clients. 11 of them ordered again.';
 
 export const faqs: Faq[] = [
   {
@@ -161,6 +165,11 @@ export const faqs: Faq[] = [
     q: 'Does Sheraz have team lead experience?',
     a: 'Yes. Sheraz is Team Lead at Airmob on contract. He was promoted to Team Lead at Epicmetry, a company in the same group, where he also delivered frontend and integration work himself.',
     links: [{ href: '/about/#experience', label: 'Work history' }],
+  },
+  {
+    q: 'How many clients has Sheraz worked with on Fiverr?',
+    a: 'By December 2026 Sheraz had completed 52 Fiverr orders for 18 clients, and 11 of those clients came back and ordered again. Some orders are milestones of the same project. His other jobs and contracts are not in this count.',
+    links: [{ href: 'https://www.fiverr.com/sherazzafar176', label: 'Fiverr profile and reviews' }],
   },
   {
     q: 'Can Sheraz build and maintain a SaaS product?',
@@ -276,7 +285,7 @@ const cv = (label: string): LinkRef => ({ href: '/about/#experience', label });
 export const expertise: { group: string; items: Tech[] }[] = [
   { group: 'Programming languages', items: [
     { name: 'TypeScript and JavaScript', use: 'Web apps, APIs, realtime clients and tooling', seen: { href: '/case-studies/realtime-session-recovery/', label: 'Realtime recovery lab' } },
-    { name: 'Python', use: 'AI pipelines, document extraction, computer vision, APIs', seen: { href: '/case-studies/wildlife-detection/', label: 'Wildlife detection' } },
+    { name: 'Python', use: 'AI pipelines, document extraction, computer vision, APIs' },
     { name: 'PHP', use: 'Laravel applications and existing business systems' },
     { name: 'Go', use: 'Small, fast backend services' },
     { name: 'Rust', use: 'Backend work where memory safety and speed matter' },
@@ -289,15 +298,15 @@ export const expertise: { group: string; items: Tech[] }[] = [
   ] },
   { group: 'Backend frameworks', items: [
     { name: 'Node.js and Express', use: 'APIs, integrations and background jobs', seen: cv('Playeon video service') },
-    { name: 'NestJS', use: 'Structured, multi-tenant backends', seen: { href: '/case-studies/', label: 'Multi-tenant platform MVP' } },
-    { name: 'Django and FastAPI', use: 'Python products and AI services', seen: { href: '/case-studies/wildlife-detection/', label: 'Wildlife detection API' } },
+    { name: 'NestJS', use: 'Structured, multi-tenant backends', seen: { href: '/case-studies/digital-key-delivery/', label: 'Digital key delivery' } },
+    { name: 'Django and FastAPI', use: 'Python products and AI services' },
     { name: 'Laravel', use: 'PHP products, admin systems and APIs' },
   ] },
   { group: 'AI, voice and vision', items: [
     { name: 'OpenAI APIs and LangChain', use: 'Extraction, assistants and document questions', seen: cv('Voho Ltd') },
     { name: 'RAG and Pinecone', use: 'Search and answers that cite the page they came from', seen: { href: '/case-studies/cited-document-retrieval/', label: 'Cited retrieval' } },
     { name: 'Vapi and Ultravox', use: 'AI voice assistants for phone calls', seen: cv('Voho Ltd') },
-    { name: 'YOLO', use: 'Object detection and tracking from cameras', seen: { href: '/case-studies/wildlife-detection/', label: 'Wildlife detection' } },
+    { name: 'YOLO', use: 'Object detection and tracking from cameras' },
     { name: 'FFmpeg', use: 'Video and audio processing' },
   ] },
   { group: 'Data and realtime', items: [
@@ -309,7 +318,7 @@ export const expertise: { group: string; items: Tech[] }[] = [
   ] },
   { group: 'Cloud and hardware', items: [
     { name: 'AWS and Azure', use: 'Hosting, storage and deployment' },
-    { name: 'Docker, Linux and CI/CD', use: 'Repeatable builds, releases and handovers', seen: { href: '/case-studies/', label: 'Client platform handover' } },
-    { name: 'Raspberry Pi', use: 'Cameras and motors controlled by software', seen: { href: '/case-studies/', label: 'Camera that follows movement' } },
+    { name: 'Docker, Linux and CI/CD', use: 'Repeatable builds, releases and handovers' },
+    { name: 'Raspberry Pi', use: 'Cameras and motors controlled by software' },
   ] },
 ];
