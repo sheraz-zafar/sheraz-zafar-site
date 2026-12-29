@@ -163,7 +163,9 @@ test('all indexable pages have unique titles, self canonicals, index directives,
       const graph = schemas.find(schema => Array.isArray(schema['@graph']))['@graph'];
       assert.ok(graph.some(entity => entity['@type'] === 'Person' && entity.name === 'Sheraz Zafar'));
       assert.ok(graph.some(entity => entity['@type'] === 'WebSite'));
-      assert.ok(graph.some(entity => entity['@type'] === 'ProfilePage'));
+      const profilePage = graph.find(entity => entity['@type'] === 'ProfilePage');
+      assert.ok(profilePage);
+      assert.match(profilePage.dateModified, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$/, 'ProfilePage dateModified is a full ISO 8601 datetime with a timezone');
       if (!process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER || !process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) {
         assert.doesNotMatch(html, /googletagmanager\.com\/gtag|gtag\('config'/i, 'analytics is not emitted without provider configuration');
       }
