@@ -36,7 +36,7 @@ export const website = { '@type': 'WebSite', '@id': websiteId, url: `${siteUrl}/
 export const profileStructuredData = { '@context': 'https://schema.org', '@graph': [
   person,
   website,
-  { '@type': 'ProfilePage', '@id': `${siteUrl}/#profile`, url: `${siteUrl}/`, name: profileTitle, description: profileDescription, dateModified: '2026-12-26', primaryImageOfPage: { '@id': `${siteUrl}/#portrait` }, mainEntity: { '@id': personId }, isPartOf: { '@id': websiteId } },
+  { '@type': 'ProfilePage', '@id': `${siteUrl}/#profile`, url: `${siteUrl}/`, name: profileTitle, description: profileDescription, dateModified: '2026-12-26T00:00:00+05:00', primaryImageOfPage: { '@id': `${siteUrl}/#portrait` }, mainEntity: { '@id': personId }, isPartOf: { '@id': websiteId } },
   { '@type': 'FAQPage', '@id': `${siteUrl}/#questions`, isPartOf: { '@id': websiteId }, about: { '@id': personId },
     mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ] };
